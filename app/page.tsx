@@ -78,7 +78,7 @@ const taskLinks = [
   {
     title: "Build My Itinerary",
     body: "Turn your ideas into a simple, realistic plan.",
-    href: "/itinerary-kits",
+    href: "/itinerary-kits#route-finder",
     icon: CalendarDays,
   },
 ] as const;
@@ -597,3 +597,4 @@ export default function HomePage() {
     </>
   );
 }
+
