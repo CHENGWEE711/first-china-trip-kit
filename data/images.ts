@@ -531,6 +531,29 @@ export const destinationVisuals: Record<string, DestinationVisuals> = {
   shenzhen: { cardImage: phaseDShenzhenCard, heroImage: phaseDShenzhenHero, attractionImages: [phaseDShenzhenCard, cityImages.shenzhen], foodImage: phaseDShenzhenFood, transportImage: phaseDShenzhenTransport },
 };
 
+export type HomeCitySlide = {
+  slug: string;
+  name: string;
+  landmark: string;
+  image: ContentImage;
+};
+
+export const homeCitySlides: HomeCitySlide[] = [
+  { slug: "shanghai", name: "Shanghai", landmark: "The Bund & Pudong skyline", image: cityImages.shanghai },
+  { slug: "beijing", name: "Beijing", landmark: "The Great Wall", image: classicChinaDay3 },
+  { slug: "guangzhou", name: "Guangzhou", landmark: "Canton Tower & Pearl River", image: phaseDGuangzhouHero },
+  { slug: "shenzhen", name: "Shenzhen", landmark: "Shenzhen Bay at dusk", image: image(
+    "/images/cities/home-carousel/shenzhen-bay-dusk.webp",
+    "Aerial view of the Shenzhen Bay skyline at dusk with illuminated streets and coastal mountains",
+    "unsplash-home-shenzhen-bay-dusk-weichao-deng",
+    undefined, "center 50%",
+  ) },
+  { slug: "chengdu", name: "Chengdu", landmark: "Giant pandas", image: cityImages.chengdu },
+  { slug: "xian", name: "Xi’an", landmark: "The Bell Tower", image: beijingXianFiveDayHero },
+  { slug: "hangzhou", name: "Hangzhou", landmark: "West Lake", image: classicChinaDay8 },
+  { slug: "suzhou", name: "Suzhou", landmark: "Historic canals", image: publicPageImages.homeHero },
+];
+
 export const itineraryVisuals: Record<string, ItineraryVisuals> = {
   "3-days-in-shanghai": { cardImage: cityImages.shanghai, heroImage: shanghaiStreet, routeImages: [cityImages.shanghai, foodStall, shanghaiStreet] },
   "3-days-in-beijing": { cardImage: beijingStreet, heroImage: cityImages.beijing, routeImages: [beijingStreet, beijingMarket, cityImages.beijing] },

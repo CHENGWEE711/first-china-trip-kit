@@ -31,7 +31,9 @@ import { SEOJsonLd } from "@/components/SEOJsonLd";
 import { TrackedLink } from "@/components/TrackedLink";
 import { cities } from "@/data/cities";
 import { guides } from "@/data/guides";
-import { publicPageImages } from "@/data/images";
+import { homeCitySlides } from "@/data/images";
+import imageCredits from "@/data/image-credits.json";
+import { CityPhotoCarousel } from "@/components/CityPhotoCarousel";
 import { itineraries } from "@/data/itineraries";
 import { buildMetadata } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site";
@@ -271,22 +273,22 @@ export default function HomePage() {
               Check my arrival readiness
             </TrackedLink>
           </div>
-          <figure className="min-w-0">
-            <div className="relative aspect-[5/3] overflow-hidden rounded-[24px] bg-mist sm:rounded-[30px]">
-              <Image
-                src={publicPageImages.homeHero.src}
-                alt={publicPageImages.homeHero.alt}
-                fill
-                priority
-                loading="eager"
-                fetchPriority="high"
-                sizes="(min-width: 1024px) 55vw, 100vw"
-                style={{ objectPosition: publicPageImages.homeHero.position }}
-                className="object-cover"
-              />
-            </div>
-            <figcaption className="mt-2 text-sm italic leading-normal text-ink/65">Suzhou, China</figcaption>
-          </figure>
+          <CityPhotoCarousel slides={homeCitySlides.map((slide) => {
+            const credit = imageCredits.find((item) => item.creditId === slide.image.creditId);
+            if (!credit?.licenseChecked || !credit.license || !credit.licenseUrl) {
+              throw new Error(`Missing verified photo credit: ${slide.image.creditId}`);
+            }
+            return {
+              ...slide,
+              credit: {
+                photographer: credit.photographer,
+                platform: credit.sourcePlatform,
+                sourcePage: credit.sourcePage,
+                license: credit.license,
+                licenseUrl: credit.licenseUrl,
+              },
+            };
+          })} />
         </Container>
       </section>
 

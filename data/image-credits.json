@@ -34,12 +34,13 @@
     "sourcePage": "https://unsplash.com/photos/canton-tower-stands-tall-over-a-hazy-cityscape-and-river-kMzMK36LCeA",
     "photographer": "Andy Wang",
     "downloadDate": "2026-07-14",
-    "usage": "Guangzhou destination Hero",
+    "usage": "Guangzhou destination Hero; Homepage city carousel",
     "license": "Unsplash License",
     "licenseUrl": "https://unsplash.com/license",
     "licenseChecked": true,
     "originalWidth": 5366,
-    "originalHeight": 4025
+    "originalHeight": 4025,
+    "verificationDate": "2026-12-29"
   },
   {
     "creditId": "phase-d-pexels-guangzhou-heritage-street",
@@ -156,8 +157,11 @@
     "sourcePage": "https://unsplash.com/photos/shanghais-skyline-looms-over-a-river-qJMHCMgDgyI",
     "photographer": "Declan Sun",
     "downloadDate": "2026-07-12",
-    "usage": "Shanghai destination and itinerary",
-    "licenseChecked": true
+    "usage": "Shanghai destination and itinerary; Homepage city carousel",
+    "licenseChecked": true,
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "verificationDate": "2026-12-29"
   },
   {
     "creditId": "unsplash-beijing-forbidden-city",
@@ -186,8 +190,11 @@
     "sourcePage": "https://unsplash.com/photos/a-panda-bear-sitting-on-the-ground-eating-bamboo-hET5-AazvoE",
     "photographer": "Iewek Gnos",
     "downloadDate": "2026-07-12",
-    "usage": "Chengdu destination",
-    "licenseChecked": true
+    "usage": "Chengdu destination; Homepage city carousel",
+    "licenseChecked": true,
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "verificationDate": "2026-12-29"
   },
   {
     "creditId": "unsplash-suzhou-garden",
@@ -386,8 +393,11 @@
     "sourcePage": "https://www.pexels.com/photo/charming-canal-scene-in-suzhou-china-36466099/",
     "photographer": "Garrison Gao",
     "downloadDate": "2026-07-12",
-    "usage": "Suzhou canal and itinerary",
-    "licenseChecked": true
+    "usage": "Suzhou canal and itinerary; Homepage city carousel",
+    "licenseChecked": true,
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "verificationDate": "2026-12-29"
   },
   {
     "creditId": "pexels-19954017",
@@ -478,8 +488,11 @@
     "sourcePage": "https://unsplash.com/photos/great-wall-of-china-e7nDDmyZH54",
     "photographer": "Johannes Plenio",
     "downloadDate": "2026-07-12",
-    "usage": "10-day classic China itinerary hero and day 3: Great Wall",
-    "licenseChecked": true
+    "usage": "10-day classic China itinerary hero and day 3: Great Wall; Homepage city carousel",
+    "licenseChecked": true,
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "verificationDate": "2026-12-29"
   },
   {
     "creditId": "unsplash-classic-day5-terracotta-warriors",
@@ -519,9 +532,11 @@
     "sourcePage": "https://unsplash.com/photos/a-building-sitting-on-top-of-a-lake-next-to-a-forest-42Ah4zCgT-w",
     "photographer": "Luobing",
     "downloadDate": "2026-07-12",
-    "verificationDate": "2026-07-14",
-    "usage": "10-day classic China itinerary day 8: Hangzhou West Lake",
-    "licenseChecked": true
+    "verificationDate": "2026-12-29",
+    "usage": "10-day classic China itinerary day 8: Hangzhou West Lake; Homepage city carousel",
+    "licenseChecked": true,
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
   },
   {
     "creditId": "unsplash-classic-day9-shanghai-museum",
@@ -586,10 +601,11 @@
     "sourcePage": "https://unsplash.com/photos/bell-tower-of-xian-with-a-large-roof-yiKNbPqEWDU",
     "photographer": "Jun Huang",
     "downloadDate": "2026-07-13",
-    "usage": "5-day Beijing and Xi'an itinerary hero",
+    "usage": "5-day Beijing and Xi'an itinerary hero; Homepage city carousel",
     "license": "Unsplash License",
     "licenseUrl": "https://unsplash.com/license",
-    "licenseChecked": true
+    "licenseChecked": true,
+    "verificationDate": "2026-12-29"
   },
   {
     "creditId": "wikimedia-terracotta-army-xiquinhosilva",
@@ -1521,5 +1537,20 @@
     "assetType": "internal",
     "sourceOwner": "First China Trip Kit",
     "generatedBy": "scripts/generate-arrival-setup-bundle-package.py"
+  },
+  {
+    "creditId": "unsplash-home-shenzhen-bay-dusk-weichao-deng",
+    "localFile": "/images/cities/home-carousel/shenzhen-bay-dusk.webp",
+    "sourcePlatform": "Unsplash",
+    "sourcePage": "https://unsplash.com/photos/an-aerial-view-of-a-city-at-night-kB7st-2JvTU",
+    "photographer": "Weichao Deng",
+    "downloadDate": "2026-12-29",
+    "verificationDate": "2026-12-29",
+    "usage": "Homepage city carousel: Shenzhen Bay skyline at dusk",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "licenseChecked": true,
+    "originalWidth": 9085,
+    "originalHeight": 5487
   }
 ]
