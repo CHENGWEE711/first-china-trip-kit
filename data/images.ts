@@ -56,10 +56,10 @@ export const editorialImages = {
 
 export const publicPageImages = {
   homeHero: image(
-    "/images/cities/phase-d/suzhou-pingjiang-canal-hero.webp",
-    "Traveler overlooking lantern-lined canals and whitewashed houses on Suzhou's Pingjiang Road",
-    "phase-d-unsplash-suzhou-pingjiang-canal",
-    "A real traveler overlooks the lantern-lined canals and whitewashed houses of Suzhou's Pingjiang Road.",
+    "/images/cities/details/suzhou-canal-lanterns.webp",
+    "Traditional houses and red lanterns beside a canal in Suzhou",
+    "pexels-36466099",
+    "A lantern-lined canal, historic houses and stone bridge in Suzhou.",
     "center 50%",
   ),
 };

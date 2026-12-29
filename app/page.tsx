@@ -239,11 +239,11 @@ export default function HomePage() {
       <section id="home-hero" data-testid="home-hero" className="bg-paper">
         <Container
           size="wide"
-          className="grid items-center gap-8 py-9 sm:gap-10 sm:py-12 lg:grid-cols-[minmax(0,0.84fr)_minmax(0,1.16fr)] lg:gap-10 lg:px-8 lg:py-12 xl:gap-12 xl:py-14"
+          className="grid items-center gap-8 py-9 sm:gap-10 sm:py-12 lg:grid-cols-[minmax(0,0.90fr)_minmax(0,1.10fr)] lg:gap-10 lg:px-8 lg:pb-8 lg:pt-12 xl:gap-12 xl:pt-14"
         >
           <div className="flex flex-col justify-center lg:py-4">
-            <h1 className="max-w-3xl text-[clamp(2.6rem,5.4vw,5rem)] leading-[1.03] tracking-[-0.035em] text-[#183b2f]">
-              Your first China trip, made easy.
+            <h1 className="max-w-3xl text-[clamp(2.6rem,4.8vw,4.5rem)] leading-[1.03] tracking-[-0.035em] text-[#183b2f]">
+              <span className="xl:block">Your first China</span>{" "}<span className="xl:block">trip, made easy.</span>
             </h1>
             <p className="mt-5 max-w-[34rem] text-base leading-relaxed text-ink/80 sm:text-lg md:text-xl">
               Check entry rules, set up payments, choose the right cities and build a trip you feel ready for.
