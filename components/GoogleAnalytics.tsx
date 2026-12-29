@@ -3,6 +3,7 @@ import { isAnalyticsDebugEnabled, isPreviewDeployment, isProductionDeployment } 
 
 export function GoogleAnalytics() {
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
+  const manualPageViews = process.env.NEXT_PUBLIC_GA_MANUAL_PAGEVIEWS === "true";
   const enablePreviewDebug = isPreviewDeployment && isAnalyticsDebugEnabled;
   const requiresPreviewDebug =
     process.env.VERCEL_ENV !== "production" && !isProductionDeployment;
@@ -24,11 +25,11 @@ export function GoogleAnalytics() {
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
-          gtag('config', ${JSON.stringify(gaId)}, ${JSON.stringify(enablePreviewDebug ? { debug_mode: true } : {})});
+          gtag('config', ${JSON.stringify(gaId)}, ${JSON.stringify({ ...(enablePreviewDebug ? { debug_mode: true } : {}), ...(manualPageViews ? { send_page_view: false } : {}) })});
         `,
         }}
       />
-      <GoogleAnalyticsPageView />
+      {manualPageViews && <GoogleAnalyticsPageView />}
     </>
   );
 }

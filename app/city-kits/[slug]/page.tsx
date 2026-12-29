@@ -9,7 +9,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { ExternalLink } from "lucide-react";
 import { ChecklistCTA } from "@/components/ChecklistCTA";
-import { ButtonLink } from "@/components/ButtonLink";
+import { TrackedLink } from "@/components/TrackedLink";
 import { CityPlanYourStay } from "@/components/CityPlanYourStay";
 import { FAQSection } from "@/components/FAQSection";
 import { FeedbackCTA } from "@/components/FeedbackCTA";
@@ -43,8 +43,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return buildMetadata({
-    title: `${meta.kitTitle} | First China Trip Kit`,
-    description: `A practical ${city.cityName} City Kit for first-time visitors with recommended days, hotel areas, attractions, food, transport tips, common mistakes, and Chinese addresses.`,
+    title: city.seoTitle,
+    description: city.seoDescription,
     path: `/city-kits/${city.slug}`,
     image: city.heroImage.src,
     imageAlt: city.heroImage.alt,
@@ -144,15 +144,7 @@ export default async function CityKitDetailPage({ params }: PageProps) {
       "how-to-book-high-speed-trains-in-china",
     ];
   const relatedGuides = guides.filter((guide) => relatedGuideSlugs.includes(guide.slug)).slice(0, 3);
-  const suggestedPlan = relatedItineraries.length
-    ? relatedItineraries
-    : itineraries
-        .filter((itinerary) =>
-          ["10-days-classic-china-itinerary", "240-hour-visa-free-china-itinerary"].includes(
-            itinerary.slug,
-          ),
-        )
-        .slice(0, 2);
+
 
   return (
     <>
@@ -163,7 +155,7 @@ export default async function CityKitDetailPage({ params }: PageProps) {
           <div aria-hidden="true" className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(10,26,22,.86) 0%, rgba(10,26,22,.70) 48%, rgba(10,26,22,.25) 100%), linear-gradient(0deg, rgba(10,26,22,.58), transparent 75%)" }} />
           <div className="editorial-container relative flex min-h-[460px] md:min-h-[560px] items-end py-14">
             <div className="max-w-3xl">
-              <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-2 text-sm text-white/90"><Link href="/city-kits" className="underline decoration-white/30 underline-offset-4 hover:text-white">Destinations</Link><span aria-hidden="true">/</span><span>{city.cityName}</span></nav>
+              <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-2 text-sm text-white/90"><Link href="/" className="underline decoration-white/30 underline-offset-4 hover:text-white">Home</Link><span aria-hidden="true">/</span><Link href="/city-kits" className="underline decoration-white/30 underline-offset-4 hover:text-white">Destinations</Link><span aria-hidden="true">/</span><span>{city.cityName}</span></nav>
               <p className="mb-3 text-sm font-bold uppercase tracking-widest text-mist">First-trip destination guide · {city.chineseName}</p>
               <h1 className="text-4xl leading-[1.06] sm:text-5xl text-white md:text-6xl">{meta.kitTitle}</h1>
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/90">{city.intro}</p>
@@ -364,16 +356,19 @@ export default async function CityKitDetailPage({ params }: PageProps) {
       <section className="px-4 py-12">
         <div className="mx-auto max-w-7xl">
           <div className="mb-6 max-w-3xl">
-            <p className="mb-2 text-sm font-bold uppercase text-ember">Related itineraries</p>
             <h2 className="text-3xl font-bold leading-tight text-ink">
-              Routes that include {city.cityName}
+              {relatedItineraries.length ? "Routes that include "+city.cityName : "Build a trip around "+city.cityName}
             </h2>
           </div>
-          <div className="grid gap-5 md:grid-cols-3">
-            {suggestedPlan.map((itinerary) => (
-              <ItineraryCard key={itinerary.id} itinerary={itinerary} />
-            ))}
-          </div>
+          {relatedItineraries.length > 0 ? (
+            <div className="grid gap-5 md:grid-cols-3">{relatedItineraries.map(itinerary=><ItineraryCard key={itinerary.id} itinerary={itinerary}/>)}</div>
+          ) : (
+            <div className="rounded-lg border border-ink/10 bg-mist p-5">
+              <p className="text-ink/75">Our seven multi-day kits do not currently include {city.cityName}. Start with this city's own day-by-day plan, then use the duration planner to design your wider trip.</p>
+              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2"><a href="#city-itinerary" className="inline-flex min-h-11 items-center font-bold text-jade underline">Use this city's plan</a><TrackedLink href="/tools/china-trip-duration-planner" eventName="city_duration_planner_clicked" eventParams={{city_slug:city.slug}} className="inline-flex min-h-11 items-center font-bold text-jade underline">Plan your travel days</TrackedLink></div>
+            </div>
+          )}
+          <TrackedLink href="/itinerary-kits#route-finder" eventName="city_route_finder_clicked" eventParams={{city_slug:city.slug}} className="mt-5 inline-flex min-h-11 items-center font-bold text-jade underline">Compare all China itineraries</TrackedLink>
         </div>
       </section>
 
@@ -388,9 +383,9 @@ export default async function CityKitDetailPage({ params }: PageProps) {
               phrase cards before your first day in China.
             </p>
           </div>
-          <ButtonLink href="/store#inside-the-guide" variant="primary" className="w-full md:w-auto">
-            View Store
-          </ButtonLink>
+          <TrackedLink href="/store#preview-pages" eventName="guide_paid_cta_clicked" eventParams={{city_slug:city.slug,placement:"city_kit_paid_guide"}} className="inline-flex min-h-12 items-center justify-center rounded-md bg-ember px-5 py-3 text-center font-bold text-white hover:bg-ember-hover">
+            Preview the $7 guide
+          </TrackedLink>
         </div>
       </section>
 
@@ -416,4 +411,5 @@ export default async function CityKitDetailPage({ params }: PageProps) {
     </>
   );
 }
+
 

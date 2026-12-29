@@ -108,9 +108,9 @@ const cityEntries: CityWithoutVisuals[] = [
         chinese: "上海市浦东新区 上海浦东国际机场",
       },
     ],
-    seoTitle: "Shanghai Travel Guide for First-Time Visitors | First China Trip Kit",
+    seoTitle: "Shanghai Travel Guide: 3-Day Plan, Bund & Metro",
     seoDescription:
-      "Plan 3 to 4 days in Shanghai with top attractions, local foods, transport tips, hotel areas, common mistakes, and useful Chinese addresses.",
+      "Plan your first Shanghai trip: the Bund, Yu Garden, neighborhoods, 3-day itinerary, hotel areas, airport transfers, metro tips and Chinese addresses.",
   },
   {
     id: "city-beijing",
@@ -182,9 +182,9 @@ const cityEntries: CityWithoutVisuals[] = [
         chinese: "北京市怀柔区渤海镇慕田峪村 慕田峪长城",
       },
     ],
-    seoTitle: "Beijing Travel Guide for Foreign Visitors | First China Trip Kit",
+    seoTitle: "Beijing Travel Guide: Great Wall, Forbidden City & Hotels",
     seoDescription:
-      "A practical Beijing guide covering the Forbidden City, Great Wall, local foods, best hotel areas, transport tips, and mistakes to avoid.",
+      "Plan a first Beijing trip with the Forbidden City, Great Wall, hutongs, practical day-by-day plans, hotel areas, transport and ticket-booking reminders.",
   },
   {
     id: "city-xian",
@@ -255,9 +255,9 @@ const cityEntries: CityWithoutVisuals[] = [
         chinese: "陕西省西安市雁塔区小寨东路91号 陕西历史博物馆",
       },
     ],
-    seoTitle: "Xi'an Travel Guide: Terracotta Warriors, Food, and Itinerary Tips",
+    seoTitle: "Xi'an Travel Guide: Terracotta Warriors & City Wall",
     seoDescription:
-      "Plan a 2 to 3 day Xi'an trip with Terracotta Warriors logistics, city wall ideas, local foods, hotel areas, and Chinese addresses.",
+      "Plan 2–3 days in Xi'an with the Terracotta Warriors, city wall, local food, hotel areas, transport from the station and useful Chinese addresses.",
   },
   {
     id: "city-chengdu",
@@ -328,9 +328,9 @@ const cityEntries: CityWithoutVisuals[] = [
         chinese: "四川省成都市锦江区中纱帽街8号 成都远洋太古里",
       },
     ],
-    seoTitle: "Chengdu Travel Guide for Pandas, Hot Pot, and Easy Day Trips",
+    seoTitle: "Chengdu Travel Guide: Pandas, Hot Pot & Itinerary",
     seoDescription:
-      "Plan Chengdu with panda base tips, Sichuan food recommendations, best hotel areas, metro advice, and mistakes first-time visitors should avoid.",
+      "Plan your first Chengdu trip with panda-base logistics, hot pot, tea houses, local neighborhoods, hotel areas, metro advice and a day-by-day plan.",
   },
   {
     id: "city-hangzhou",
@@ -401,9 +401,9 @@ const cityEntries: CityWithoutVisuals[] = [
         chinese: "浙江省杭州市上城区 河坊街",
       },
     ],
-    seoTitle: "Hangzhou Travel Guide: West Lake, Tea Fields, and Shanghai Add-On Tips",
+    seoTitle: "Hangzhou Travel Guide: West Lake, Tea & Itinerary",
     seoDescription:
-      "A practical Hangzhou guide for foreign visitors with West Lake planning, tea culture, food, transport, hotels, and useful Chinese addresses.",
+      "Explore Hangzhou's West Lake, tea hills and temples. Find a practical day-by-day plan, hotel areas, transport from Shanghai and Chinese addresses.",
   },
   {
     id: "city-suzhou",
@@ -474,9 +474,9 @@ const cityEntries: CityWithoutVisuals[] = [
         chinese: "江苏省苏州市姑苏区留园路338号 留园",
       },
     ],
-    seoTitle: "Suzhou Travel Guide: Gardens, Canals, and Shanghai Day Trip Planning",
+    seoTitle: "Suzhou Travel Guide: Gardens, Canals & Shanghai Day Trip",
     seoDescription:
-      "Plan Suzhou with classical garden highlights, canal walks, food ideas, transport from Shanghai, hotel areas, and common mistakes.",
+      "Plan a Suzhou day trip or overnight stay: classical gardens, Pingjiang Road, canal lanes, local food, stations, hotel areas and Chinese addresses.",
   },
   {
     id: "city-guangzhou",
@@ -547,9 +547,9 @@ const cityEntries: CityWithoutVisuals[] = [
         chinese: "广东省广州市越秀区 北京路步行街",
       },
     ],
-    seoTitle: "Guangzhou Travel Guide: Cantonese Food, Transport, and First-Time Tips",
+    seoTitle: "Guangzhou Travel Guide: Dim Sum, Canton Tower & Metro",
     seoDescription:
-      "Discover Guangzhou with dim sum recommendations, Canton Tower ideas, best hotel areas, metro advice, and Chinese addresses for travelers.",
+      "Discover Guangzhou on your first trip: Cantonese food, Canton Tower, heritage streets, metro and arrival tips, hotel areas and Chinese addresses.",
   },
   {
     id: "city-shenzhen",
@@ -620,9 +620,9 @@ const cityEntries: CityWithoutVisuals[] = [
         chinese: "广东省深圳市南山区蛇口 海上世界",
       },
     ],
-    seoTitle: "Shenzhen Travel Guide for Modern China, Design, and Hong Kong Add-Ons",
+    seoTitle: "Shenzhen Travel Guide: Modern China & Hong Kong Links",
     seoDescription:
-      "Plan Shenzhen with modern attractions, food areas, metro tips, border notes, hotel districts, and useful Chinese addresses.",
+      "Plan Shenzhen with modern attractions, parks, technology districts, hotel areas, metro tips and practical rail or border planning with Hong Kong.",
   },
 ];
 
@@ -638,3 +638,4 @@ export function getCityBySlug(slug: string) {
   return cities.find((city) => city.slug === slug);
 }
 import { destinationVisuals, type ContentImage } from "@/data/images";
+

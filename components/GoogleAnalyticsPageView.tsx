@@ -6,7 +6,7 @@ import { trackEvent } from "@/lib/analytics";
 
 export function GoogleAnalyticsPageView() {
   const pathname = usePathname();
-  const previousPath = useRef(pathname);
+  const previousPath = useRef<string | null>(null);
 
   useEffect(() => {
     if (previousPath.current === pathname) {
@@ -15,7 +15,7 @@ export function GoogleAnalyticsPageView() {
 
     previousPath.current = pathname;
     trackEvent("page_view", {
-      page_location: window.location.href,
+      page_location: window.location.origin + pathname,
       page_path: pathname,
       page_title: document.title,
     });

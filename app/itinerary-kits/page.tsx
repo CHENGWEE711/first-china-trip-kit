@@ -8,9 +8,9 @@ import { itineraryKitSlugs } from "@/data/kits";
 import { buildMetadata, itineraryCollectionJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "China Itinerary Kits by Trip Length | First China Trip Kit",
+  title: "China Itinerary Planner: 3–10 Day Routes & Budgets",
   description:
-    "Browse practical China Itinerary Kits for Shanghai, Beijing, Beijing and Xi'an, Shanghai Hangzhou Suzhou, classic China, and 240-hour visa-free route planning.",
+    "Find a first China itinerary by days, interests and estimated budget. Compare seven routes, high-speed rail transfers, city plans and travel cost calculators.",
   path: "/itinerary-kits",
 });
 

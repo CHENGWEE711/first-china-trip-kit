@@ -169,9 +169,9 @@ export default function StorePage() {
               <ProductActionButton
                 canBuy
                 className="mt-0 w-full sm:w-auto"
-                eventNames={checklistPayhipUrl ? ["checklist_download_clicked", "payhip_checklist_clicked"] : ["checklist_download_clicked"]}
-                href={checklistPayhipUrl || "/thank-you"}
-                isExternal={Boolean(checklistPayhipUrl)}
+                eventNames={["checklist_download_clicked"]}
+                href="/china-first-time-visitor-checklist.pdf"
+                download
                 label="Download Free Checklist"
                 placement="store_hero"
                 productId="china-first-trip-checklist"
@@ -570,3 +570,4 @@ export default function StorePage() {
     </>
   );
 }
+
