@@ -129,7 +129,8 @@ test("Time-sensitive Guide content uses current sources and cautious claims", ()
   assert.equal(americans.lastVerified, "2026-12-29");
   assert.match(americans.quickAnswer, /U\.S\. passports are not included.*50-country unilateral 30-day visa-free list/i);
   assert.ok(americans.officialSourceLinks.some((link) => link.href.includes("t20250920_11712385")));
-  assert.ok(americans.officialSourceLinks.some((link) => link.href.includes("t20241224_11516392")));
+  assert.ok(americans.officialSourceLinks.some((link) => link.href === "https://cs.mfa.gov.cn/lh/lhqz_149493/cjwd/"));
+  assert.ok(americans.officialSourceLinks.some((link) => link.href === "https://en.nia.gov.cn/n147418/n147463/c183412/content.html"));
   assert.equal(transit.lastVerified, "2026-12-29");
   assert.match(transit.quickAnswer, /57 eligible nationalities.*65 entry ports.*24 provincial-level regions/i);
   assert.match(esim.importantNotice, /no provider, app or VPN is guaranteed/i);

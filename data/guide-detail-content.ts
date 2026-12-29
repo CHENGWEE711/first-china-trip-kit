@@ -1060,6 +1060,11 @@ export const guideDetailContent: Record<string, GuideDetailContent> = {
         href: "https://us.china-embassy.gov.cn/eng/lsfw/zj/notice/202509/t20250920_11712385.htm",
         note: "Specific official visa application process and L-visa document guidance for applicants in the United States.",
       },
+      {
+        label: "National Immigration Administration: current visa-free transit policy",
+        href: "https://en.nia.gov.cn/n147418/n147463/c183412/content.html",
+        note: "Official English conditions for 240-hour transit including eligible U.S. ordinary passports, ports, permitted areas, and confirmed onward tickets.",
+      },
     ],
     relatedGuideSlugs: [
       "china-240-hour-visa-free-transit-guide",

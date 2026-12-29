@@ -46,7 +46,9 @@ test("Original platform links are unique and no unverifiable engagement is fabri
   const urls = new Set();
   for (const slug of slugs) {
     const videos = CITY_VIDEO_LINKS[slug];
-    assert.equal(videos.length, 3);
+    assert.equal(videos.length, 4);
+    assert.equal(videos.filter(v => v.platform === "Douyin").length, 2);
+    assert.equal(videos.filter(v => v.platform === "Douyin" && v.likes !== null).length, 1);
     assert.equal(videos.filter(v => v.platform === "YouTube").length, 2);
     for (const v of videos) {
       assert.ok(!urls.has(v.url));
@@ -54,8 +56,16 @@ test("Original platform links are unique and no unverifiable engagement is fabri
       if (v.platform === "Douyin") {
         assert.match(v.url, /^https:\/\/www\.douyin\.com\/video\/\d{19}$/);
         assert.equal(v.views, null);
-        assert.equal(v.likes, null);
         assert.equal(v.sourceCheck, "public-index");
+        if (v.likes === null) {
+          assert.equal(v.metricPrecision, undefined);
+          assert.equal(v.snapshotNote, undefined);
+        } else {
+          assert.ok(Number.isInteger(v.likes) && v.likes > 0);
+          assert.equal(v.metricPrecision, "rounded");
+          assert.match(v.snapshotNote, /Index crawled about \d+ months before editorial review/);
+          assert.equal(v.reviewedAt, "2026-12-29");
+        }
       } else {
         assert.match(v.url, /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/);
         assert.ok(v.views >= v.likes && v.likes > 0);
@@ -63,7 +73,7 @@ test("Original platform links are unique and no unverifiable engagement is fabri
       assert.ok(v.publishedAt <= v.reviewedAt);
     }
   }
-  assert.equal(urls.size, 24);
+  assert.equal(urls.size, 32);
 });
 
 test("All navigation anchors resolve to city sections, photos are credited and addresses can be copied", () => {

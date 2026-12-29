@@ -78,7 +78,7 @@ test("Every Phase E low-width photography asset now clears 1400px without interp
   }
 });
 
-test("Classic China provenance uses exact Unsplash photo pages with a fresh verification date", () => {
+test("Classic China provenance uses exact Unsplash photo pages with a documented verification date", () => {
   const credits = JSON.parse(read("data/image-credits.json"));
   const ids = [
     "unsplash-classic-day1-beijing-hutong",
@@ -92,7 +92,10 @@ test("Classic China provenance uses exact Unsplash photo pages with a fresh veri
     assert.match(credit.sourcePage, /^https:\/\/unsplash\.com\/photos\//);
     assert.doesNotMatch(credit.sourcePage, /\/s\/photos\//);
     assert.ok(credit.photographer, `${id} photographer`);
-    assert.equal(credit.verificationDate, "2026-07-14");
+    assert.equal(credit.licenseChecked, true, `${id} license`);
+    assert.match(credit.verificationDate, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(credit.verificationDate >= "2026-07-14" && credit.verificationDate >= credit.downloadDate, `${id} documented verification`);
+    assert.ok(credit.verificationDate <= new Date().toISOString().slice(0, 10), `${id} no future verification date`);
   }
 });
 
