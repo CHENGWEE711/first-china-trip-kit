@@ -25,7 +25,7 @@ export const TRANSIT_ELIGIBLE_COUNTRIES = [
   "RO", "RU", "RS", "SK", "SI", "ES", "SE", "CH", "UA", "GB",
   "AR", "BR", "CA", "CL", "MX", "US",
   "AU", "NZ",
-  "BN", "ID", "JP", "QA", "SG", "KR", "AE",
+  "BN", "ID", "JP", "KG", "VN", "QA", "SG", "KR", "AE",
 ] as const;
 
 export type TransitEligibleCountryIso2 =
@@ -86,6 +86,8 @@ const TRANSIT_COUNTRY_NAMES: Record<
   BN: { name: "Brunei", region: "Asia" },
   ID: { name: "Indonesia", region: "Asia" },
   JP: { name: "Japan", region: "Asia" },
+  KG: { name: "Kyrgyzstan", region: "Asia" },
+  VN: { name: "Vietnam", region: "Asia" },
   QA: { name: "Qatar", region: "Asia" },
   SG: { name: "Singapore", region: "Asia" },
   KR: { name: "South Korea", region: "Asia" },
@@ -97,14 +99,15 @@ export const TRANSIT_ELIGIBLE_COUNTRY_RECORDS: TransitEligibleCountry[] =
     iso2,
     ...TRANSIT_COUNTRY_NAMES[iso2],
     ...(iso2 === "ID" ? { effectiveFrom: "2025-06-12" } : {}),
-    officialSourceUrl: VISA_OFFICIAL_SOURCE_URLS.currentPolicyAnnouncement,
+    ...(iso2 === "KG" || iso2 === "VN" ? { effectiveFrom: "2026-08-20" } : {}),
+    officialSourceUrl: iso2 === "KG" || iso2 === "VN" ? VISA_OFFICIAL_SOURCE_URLS.transitExpansion2026 : VISA_OFFICIAL_SOURCE_URLS.currentTransitPolicyInterpretation,
     lastVerifiedAt: VISA_POLICY_LAST_VERIFIED_AT,
   }));
 
-if (TRANSIT_ELIGIBLE_COUNTRIES.length !== 55) {
+if (TRANSIT_ELIGIBLE_COUNTRIES.length !== 57) {
   throw new Error("Transit country dataset count mismatch");
 }
 
-if (new Set(TRANSIT_ELIGIBLE_COUNTRIES).size !== 55) {
+if (new Set(TRANSIT_ELIGIBLE_COUNTRIES).size !== 57) {
   throw new Error("Transit country dataset contains duplicate ISO codes");
 }

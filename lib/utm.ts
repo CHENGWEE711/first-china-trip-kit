@@ -15,14 +15,21 @@ const emptyAttribution: UtmAttribution = {
   utm_content: "",
 };
 
+// Campaign values are identifiers, not free-text or user data.
+export function sanitizeCampaignValue(value: unknown): string {
+  if (typeof value !== "string") return "";
+  const clean = value.trim();
+  return clean.length <= 100 && /^[A-Za-z0-9_ .-]+$/.test(clean) ? clean : "";
+}
+
 export function readUtmParams(search: string): UtmAttribution {
   const params = new URLSearchParams(search);
 
   return {
-    utm_source: params.get("utm_source")?.trim() || "",
-    utm_medium: params.get("utm_medium")?.trim() || "",
-    utm_campaign: params.get("utm_campaign")?.trim() || "",
-    utm_content: params.get("utm_content")?.trim() || "",
+    utm_source: sanitizeCampaignValue(params.get("utm_source")),
+    utm_medium: sanitizeCampaignValue(params.get("utm_medium")),
+    utm_campaign: sanitizeCampaignValue(params.get("utm_campaign")),
+    utm_content: sanitizeCampaignValue(params.get("utm_content")),
   };
 }
 
@@ -38,7 +45,7 @@ export function captureUtmAttribution() {
   const current = readUtmParams(window.location.search);
 
   if (hasUtmAttribution(current)) {
-    window.sessionStorage.setItem(UTM_STORAGE_KEY, JSON.stringify(current));
+    try { window.sessionStorage.setItem(UTM_STORAGE_KEY, JSON.stringify(current)); } catch { /* Private browsing/storage denial must not block signup. */ }
     return current;
   }
 
@@ -52,7 +59,14 @@ export function getStoredUtmAttribution(): UtmAttribution {
 
   try {
     const stored = window.sessionStorage.getItem(UTM_STORAGE_KEY);
-    return stored ? { ...emptyAttribution, ...JSON.parse(stored) } : emptyAttribution;
+    if (!stored) return emptyAttribution;
+    const parsed = JSON.parse(stored) as Partial<UtmAttribution>;
+    return {
+      utm_source: sanitizeCampaignValue(parsed.utm_source),
+      utm_medium: sanitizeCampaignValue(parsed.utm_medium),
+      utm_campaign: sanitizeCampaignValue(parsed.utm_campaign),
+      utm_content: sanitizeCampaignValue(parsed.utm_content),
+    };
   } catch {
     return emptyAttribution;
   }

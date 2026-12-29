@@ -22,7 +22,7 @@ test("Visa-Free Transit Hub has independent canonical metadata, schema, sitemap 
   expect(schemaTypes).toEqual(expect.arrayContaining(["WebPage", "WebApplication", "BreadcrumbList", "FAQPage"]));
   expect(schemaTypes).not.toContain("GovernmentService");
   const webpage = structuredData.find((entry) => entry?.["@type"] === "WebPage");
-  expect(webpage?.dateModified).toBe("2026-07-19");
+  expect(webpage?.dateModified).toBe("2026-12-29");
   expect(webpage?.isBasedOn).toEqual(expect.arrayContaining([expect.stringMatching(/^https:\/\/(?:en\.)?nia\.gov\.cn\//)]));
   const faq = structuredData.find((entry) => entry?.["@type"] === "FAQPage");
   expect(faq?.mainEntity).toHaveLength(20);
@@ -63,7 +63,7 @@ test("current-policy copy retains the verified safeguards and rejects stale acti
       .join("\n"),
   );
 
-  expect(mainCopy).toMatch(/55 eligible nationalities/i);
+  expect(mainCopy).toMatch(/57 eligible nationalities/i);
   expect(mainCopy).toMatch(/65 eligible ports/i);
   expect(mainCopy).toMatch(/24 province-level regions/i);
   expect(mainCopy).toMatch(/00:00 on the day following the day of entry/i);

@@ -8,12 +8,13 @@ import {
   CheckCircle2,
   Clock3,
   Landmark,
-  MapPinned,
+  MapPin,
   MoonStar,
   Mountain,
   PlaneTakeoff,
-  Route,
+  CalendarDays,
   ShieldCheck,
+  Smartphone,
   TrainFront,
   Utensils,
   WalletCards,
@@ -30,10 +31,13 @@ import { SEOJsonLd } from "@/components/SEOJsonLd";
 import { TrackedLink } from "@/components/TrackedLink";
 import { cities } from "@/data/cities";
 import { guides } from "@/data/guides";
-import { publicPageImages } from "@/data/images";
+import { homeCitySlides } from "@/data/images";
+import imageCredits from "@/data/image-credits.json";
+import { CityPhotoCarousel } from "@/components/CityPhotoCarousel";
 import { itineraries } from "@/data/itineraries";
 import { buildMetadata } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site";
+import { payhipUrls } from "@/lib/payhip";
 
 export const metadata: Metadata = buildMetadata({
   title: "First China Trip Kit | Visas, Payments, Apps & Itineraries",
@@ -55,31 +59,27 @@ const featuredGuideSlugs = [
 const taskLinks = [
   {
     title: "Can I Enter Visa-Free?",
-    body: "Check the passport, port, onward-route and permitted-area questions that matter.",
-    result: "Open the eligibility checklist",
+    body: "Check your passport and route before booking.",
     href: "/visa-free-transit",
-    icon: ShieldCheck,
+    icon: PlaneTakeoff,
   },
   {
     title: "Set Up Payments & Apps",
-    body: "Prepare mobile payment, essential apps and arrival-day backups before flying.",
-    result: "Use the payment setup guide",
+    body: "Get mobile payments and essential apps ready.",
     href: "/payments-and-apps",
-    icon: WalletCards,
+    icon: Smartphone,
   },
   {
     title: "Choose My First Cities",
-    body: "Compare eight city bases by pace, interests, transport and realistic stay length.",
-    result: "Compare destination kits",
+    body: "Find the right cities for your first China trip.",
     href: "/city-kits",
-    icon: MapPinned,
+    icon: MapPin,
   },
   {
     title: "Build My Itinerary",
-    body: "Start from a route with sensible transfers instead of stacking too many stops.",
-    result: "Browse practical itineraries",
-    href: "/itinerary-kits",
-    icon: Route,
+    body: "Turn your ideas into a simple, realistic plan.",
+    href: "/itinerary-kits#route-finder",
+    icon: CalendarDays,
   },
 ] as const;
 
@@ -186,7 +186,7 @@ const experienceLinks = [
 ] as const;
 
 export default function HomePage() {
-  const paymentGuideBuyUrl = process.env.NEXT_PUBLIC_PAYMENT_APPS_GUIDE_BUY_URL || "";
+  const paymentGuideBuyUrl = payhipUrls.paymentGuide;
   const featuredGuides = featuredGuideSlugs.flatMap((slug) =>
     guides.filter((guide) => guide.slug === slug),
   );
@@ -238,85 +238,63 @@ export default function HomePage() {
     <>
       <SEOJsonLd data={homeJsonLd} />
 
-      <section id="home-hero" data-testid="home-hero" className="border-b border-ink/10 bg-paper">
+      <section id="home-hero" data-testid="home-hero" className="bg-paper">
         <Container
           size="wide"
-          className="grid lg:min-h-[720px] lg:grid-cols-[minmax(0,0.95fr)_minmax(500px,1.05fr)]"
+          className="grid items-center gap-8 py-9 sm:gap-10 sm:py-12 lg:grid-cols-[minmax(0,0.90fr)_minmax(0,1.10fr)] lg:gap-10 lg:px-8 lg:pb-8 lg:pt-12 xl:gap-12 xl:pt-14"
         >
-          <div className="order-2 flex flex-col justify-center py-11 sm:py-14 lg:order-1 lg:py-20 lg:pr-14 xl:pr-20">
-            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-ember">
-              Your first trip to China, made clear
-            </p>
-            <h1 className="mt-5 max-w-3xl text-[43px] leading-[1.02] text-ink sm:text-5xl md:text-6xl lg:text-[64px]">
-              China Looks Incredible. Your First Trip Doesn&apos;t Have to Feel Complicated.
+          <div className="flex flex-col justify-center lg:py-4">
+            <h1 className="max-w-3xl text-[clamp(2.6rem,4.8vw,4.5rem)] leading-[1.03] tracking-[-0.035em] text-[#183b2f]">
+              <span className="xl:block">Your first China</span>{" "}<span className="xl:block">trip, made easy.</span>
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/68 md:text-xl">
-              Practical help with visas, payments, apps, transport and itineraries—plus real
-              inspiration for deciding where to go.
+            <p className="mt-5 max-w-[34rem] text-base leading-relaxed text-ink/80 sm:text-lg md:text-xl">
+              Check entry rules, set up payments, choose the right cities and build a trip you feel ready for.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 sm:mt-9">
               <TrackedLink
                 href="/start-here"
                 eventName="hero_primary_cta_clicked"
-                eventParams={{
-                  item_name: "Plan Your First China Trip",
-                  section: "homepage_hero",
-                }}
-                className={`${buttonClassName("primary")} w-full sm:w-fit`}
+                eventParams={{ item_name: "Plan Your First China Trip", section: "homepage_hero" }}
+                className={`${buttonClassName("primary")} min-h-12 rounded-[10px] px-6 py-3.5 text-base shadow-none max-[399px]:w-full`}
               >
                 <span>Plan Your First China Trip</span>
-                <ArrowRight aria-hidden="true" size={18} />
+                <ArrowRight aria-hidden="true" size={20} />
               </TrackedLink>
               <TrackedLink
                 href="/payments-and-apps"
                 eventName="homepage_task_clicked"
-                eventParams={{
-                  item_name: "Set Up Payments & Apps",
-                  section: "homepage_hero",
-                }}
-                className={`${buttonClassName("secondary", "bg-surface")} w-full sm:w-fit`}
+                eventParams={{ item_name: "Set Up Payments & Apps", section: "homepage_hero" }}
+                className="inline-flex min-h-11 items-center text-[15px] font-semibold text-jade underline decoration-jade/60 underline-offset-4 hover:decoration-jade"
               >
-                <span>Set Up Payments &amp; Apps</span>
-                <ArrowRight aria-hidden="true" size={18} />
+                Set Up Payments &amp; Apps
               </TrackedLink>
             </div>
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-ink/10 pt-5 text-sm font-semibold text-ink/62">
-              {["Visa checks", "Payments", "City choices", "Itineraries"].map((item) => (
-                <span key={item} className="inline-flex items-center gap-2">
-                  <CheckCircle2 aria-hidden="true" size={16} className="text-jade" />
-                  {item}
-                </span>
-              ))}
-            </div>
+            <TrackedLink href="/tools/china-arrival-readiness-checker" eventName="homepage_readiness_clicked" className="mt-2 inline-flex min-h-11 w-fit items-center text-sm font-medium text-jade underline decoration-jade/60 underline-offset-4 hover:decoration-jade sm:mt-3 sm:text-[15px]">
+              Check my arrival readiness
+            </TrackedLink>
           </div>
-          <figure className="relative order-1 -mx-4 aspect-[4/3] overflow-hidden bg-jade sm:-mx-6 lg:order-2 lg:mx-0 lg:aspect-auto lg:min-h-[720px]">
-            <Image
-              src={publicPageImages.homeHero.src}
-              alt={publicPageImages.homeHero.alt}
-              fill
-              priority
-              loading="eager"
-              fetchPriority="high"
-              sizes="(min-width: 1024px) 52vw, 100vw"
-              style={{ objectPosition: publicPageImages.homeHero.position }}
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent" />
-            <figcaption className="absolute inset-x-0 bottom-0 px-5 py-5 text-sm leading-relaxed text-white/90 sm:px-7">
-              Suzhou&apos;s Pingjiang Road—one real glimpse of how modern trip planning opens the
-              door to a much older China.
-            </figcaption>
-          </figure>
+          <CityPhotoCarousel slides={homeCitySlides.map((slide) => {
+            const credit = imageCredits.find((item) => item.creditId === slide.image.creditId);
+            if (!credit?.licenseChecked || !credit.license || !credit.licenseUrl) {
+              throw new Error(`Missing verified photo credit: ${slide.image.creditId}`);
+            }
+            return {
+              ...slide,
+              credit: {
+                photographer: credit.photographer,
+                platform: credit.sourcePlatform,
+                sourcePage: credit.sourcePage,
+                license: credit.license,
+                licenseUrl: credit.licenseUrl,
+              },
+            };
+          })} />
         </Container>
       </section>
 
-      <Section id="home-tasks" variant="warm" spacing="compact">
-        <SectionHeader
-          eyebrow="Choose your next step"
-          title="What do you need help with?"
-          description="Start with the decision blocking your trip. Each path leads to a real tool, guide or planning page."
-        />
-        <div data-testid="homepage-task-grid" className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <Section id="home-tasks" variant="light" spacing="compact" className="!pt-4 sm:!pt-6" containerSize="wide" containerClassName="lg:px-8">
+        <h2 className="mb-6 text-3xl leading-tight text-[#183b2f] sm:mb-7 sm:text-4xl lg:text-5xl">Plan your trip, step by step</h2>
+        <div data-testid="homepage-task-grid" className="grid overflow-hidden rounded-[12px] border border-jade/40 sm:grid-cols-2 lg:grid-cols-4">
           {taskLinks.map((item, index) => {
             const Icon = item.icon;
             return (
@@ -325,71 +303,24 @@ export default function HomePage() {
                 href={item.href}
                 eventName="homepage_task_clicked"
                 eventParams={{ item_name: item.title, section: "homepage_tasks" }}
-                className="group flex min-h-[270px] flex-col rounded-lg border border-ink/12 bg-surface p-6 shadow-soft transition hover:-translate-y-1 hover:border-ember/35"
+                className={`group relative flex min-w-0 flex-col p-5 text-ink transition-colors hover:bg-mist/80 focus-visible:z-10 focus-visible:outline-offset-[-3px] sm:min-h-[176px] sm:p-6 ${index < 3 ? "border-b border-jade/20" : ""} ${index % 2 === 0 ? "sm:border-r sm:border-jade/20" : ""} ${index >= 2 ? "sm:border-b-0" : ""} ${index < 3 ? "lg:border-b-0 lg:border-r lg:border-jade/20" : ""}`}
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-bold text-ember">0{index + 1}</span>
-                  <span className="grid h-11 w-11 place-items-center rounded-full bg-mist text-jade">
-                    <Icon aria-hidden="true" size={22} />
-                  </span>
+                <Icon aria-hidden="true" size={34} strokeWidth={1.6} className="text-jade" />
+                <h3 className="mt-3 font-sans text-lg font-bold leading-tight tracking-[-0.025em] text-ink sm:text-[19px] xl:text-xl">{item.title}</h3>
+                <div className="mt-2 flex flex-1 items-end gap-3">
+                  <p className="flex-1 text-sm leading-relaxed text-ink/75 sm:text-[15px]">{item.body}</p>
+                  <ArrowRight aria-hidden="true" size={20} className="mb-1 shrink-0 text-jade transition-transform group-hover:translate-x-1" />
                 </div>
-                <h2 className="mt-8 text-2xl leading-tight text-ink">{item.title}</h2>
-                <p className="mt-3 text-[15px] leading-relaxed text-ink/64">{item.body}</p>
-                <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-bold text-ember">
-                  {item.result}
-                  <ArrowRight aria-hidden="true" size={16} className="transition group-hover:translate-x-1" />
-                </span>
               </TrackedLink>
             );
           })}
         </div>
       </Section>
 
-      <Section id="home-popular" variant="light">
+      <Section id="home-trending" variant="light" spacing="compact">
         <SectionHeader
-          eyebrow="Based on current site interest"
-          title="What First-Time Travelers Are Reading"
-          description="A live-direction signal from the site's current small sample—not a claim about long-term popularity."
-        />
-        <div className="grid gap-6 lg:grid-cols-3">
-          {popularItems.map((item, index) => (
-            <TrackedLink
-              key={item.href}
-              href={item.href}
-              eventName="homepage_popular_content_clicked"
-              eventParams={{ item_name: item.title, section: "homepage_popular" }}
-              className="group overflow-hidden rounded-lg border border-ink/10 bg-surface shadow-soft"
-            >
-              <div className="relative aspect-[3/2] overflow-hidden bg-mist">
-                <Image
-                  src={item.image.src}
-                  alt={item.image.alt}
-                  fill
-                  sizes="(min-width: 1024px) 33vw, 100vw"
-                  style={{ objectPosition: item.image.position }}
-                  className="object-cover transition duration-500 group-hover:scale-[1.03]"
-                />
-                <span className="absolute left-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-paper text-sm font-bold text-ember shadow-soft">
-                  {index + 1}
-                </span>
-              </div>
-              <div className="p-6">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-jade">{item.category}</p>
-                <h2 className="mt-3 text-2xl leading-tight text-ink">{item.title}</h2>
-                <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-ember">
-                  Read the guide <ArrowRight aria-hidden="true" size={16} />
-                </span>
-              </div>
-            </TrackedLink>
-          ))}
-        </div>
-      </Section>
-
-      <Section id="home-trending" variant="warm">
-        <SectionHeader
-          eyebrow="Visual inspiration, practical next steps"
-          title="Trending in China"
-          description="Start with two high-interest cities that already have complete planning kits. More hotspot routes will open only when their real pages are ready."
+          title="Discover China in real life"
+          description="Explore eight cities and watch real travel videos before you go."
           actionHref="/city-kits"
           actionLabel="Compare all destinations"
         />
@@ -424,6 +355,43 @@ export default function HomePage() {
                     <ArrowRight aria-hidden="true" size={19} />
                   </span>
                 </div>
+              </div>
+            </TrackedLink>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="home-popular" variant="light">
+        <SectionHeader
+          eyebrow="Practical reading"
+          title="Essential first-trip guides"
+          description="Start with these common travel planning questions."
+        />
+        <div className="grid gap-6 lg:grid-cols-3">
+          {popularItems.map((item) => (
+            <TrackedLink
+              key={item.href}
+              href={item.href}
+              eventName="homepage_popular_content_clicked"
+              eventParams={{ item_name: item.title, section: "homepage_popular" }}
+              className="group overflow-hidden rounded-lg border border-ink/10 bg-surface shadow-soft"
+            >
+              <div className="relative aspect-[3/2] overflow-hidden bg-mist">
+                <Image
+                  src={item.image.src}
+                  alt={item.image.alt}
+                  fill
+                  sizes="(min-width: 1024px) 33vw, 100vw"
+                  style={{ objectPosition: item.image.position }}
+                  className="object-cover transition duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="p-6">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-jade">{item.category}</p>
+                <h2 className="mt-3 text-2xl leading-tight text-ink">{item.title}</h2>
+                <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-ember">
+                  Read the guide <ArrowRight aria-hidden="true" size={16} />
+                </span>
               </div>
             </TrackedLink>
           ))}
@@ -476,7 +444,7 @@ export default function HomePage() {
         <SectionHeader
           eyebrow="Choose by feeling, not just city names"
           title="Explore China Your Way"
-          description="Every experience below opens a real city, guide or itinerary already available on the site."
+          description="Find the experiences you most want to include."
         />
         <div className="grid border-y border-ink/12 sm:grid-cols-2 lg:grid-cols-4">
           {experienceLinks.map((item, index) => {
@@ -490,7 +458,7 @@ export default function HomePage() {
                 className={`group min-h-[230px] border-b border-ink/12 p-6 transition hover:bg-sand/60 sm:border-r ${index % 2 === 1 ? "sm:border-r-0" : ""} ${index >= 6 ? "border-b-0" : ""} ${index % 4 === 3 ? "lg:border-r-0" : "lg:border-r"} ${index >= 4 ? "lg:border-b-0" : "lg:border-b"}`}
               >
                 <Icon aria-hidden="true" size={24} className="text-ember" />
-                <h2 className="mt-8 text-2xl leading-tight text-ink">{item.title}</h2>
+                <h2 className="mt-4 text-2xl leading-tight text-ink">{item.title}</h2>
                 <p className="mt-3 text-sm leading-relaxed text-ink/62">{item.body}</p>
                 <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-jade">
                   Explore <ArrowRight aria-hidden="true" size={15} className="transition group-hover:translate-x-1" />
@@ -612,7 +580,7 @@ export default function HomePage() {
         <SectionHeader
           eyebrow="Featured guides"
           title="Three practical reads for the highest-friction decisions"
-          description="The cards below use each Guide's own editorial data and traceable image—not duplicated homepage content."
+          description="Practical answers to the questions travelers ask before their first trip."
           actionHref="/guides"
           actionLabel="View all guides"
         />
@@ -629,3 +597,4 @@ export default function HomePage() {
     </>
   );
 }
+

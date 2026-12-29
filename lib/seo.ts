@@ -193,7 +193,8 @@ export function cityJsonLd(city: City, path: string, faqs: FAQ[] = []) {
   };
   const faq = faqJsonLd(faqs, path);
 
-  return faq ? [guide, destination, faq] : [guide, destination];
+  const breadcrumb = breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Destinations", path: "/city-kits" }, { name: city.cityName, path }]);
+  return faq ? [guide, destination, breadcrumb, faq] : [guide, destination, breadcrumb];
 }
 
 export function guideJsonLd(guide: Guide, path: string, faqs: FAQ[] = []) {
@@ -301,21 +302,17 @@ export function itineraryJsonLd(itinerary: Itinerary, path: string, faqs: FAQ[] 
   };
   const faq = faqJsonLd(faqs, path);
 
-  return faq ? [article, travelGuide, trip, itemList, faq] : [article, travelGuide, trip, itemList];
+  const breadcrumb = breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Itineraries", path: "/itinerary-kits" }, { name: itinerary.title, path }]);
+  return faq ? [article, travelGuide, trip, itemList, breadcrumb, faq] : [article, travelGuide, trip, itemList, breadcrumb];
 }
 
 export function productJsonLd(product: Product, path: string) {
-  const configuredPaymentAppsGuideBuyUrl =
-    product.id === "china-payment-apps-setup-guide"
-      ? process.env.NEXT_PUBLIC_PAYMENT_APPS_GUIDE_BUY_URL || ""
-      : "";
-  const purchaseUrl =
-    configuredPaymentAppsGuideBuyUrl ||
-    product.externalPurchaseUrl ||
-    product.checkoutUrl ||
-    product.gumroadUrl ||
-    product.payhipUrl ||
-    absoluteUrl(path);
+  const isFreeChecklist = product.id === "china-first-trip-checklist";
+  // Paid products derive this value from the validated Payhip configuration in data/products.
+  const configuredCheckout = product.externalPurchaseUrl || "";
+  const purchaseUrl = isFreeChecklist && product.localDownloadUrl
+    ? absoluteUrl(product.localDownloadUrl)
+    : configuredCheckout;
   const price = product.price.replace(/[^0-9.]/g, "");
   const productSchema: Record<string, unknown> = {
     "@context": "https://schema.org",
@@ -332,10 +329,10 @@ export function productJsonLd(product: Product, path: string) {
       name: siteConfig.name,
     },
     category: "Digital travel guide",
-    isAccessibleForFree: false,
+    isAccessibleForFree: isFreeChecklist,
   };
 
-  if (product.status === "available") {
+  if (product.status === "available" && purchaseUrl) {
     productSchema.offers = {
       "@type": "Offer",
       price: price || "0",

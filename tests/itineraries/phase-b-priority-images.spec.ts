@@ -82,7 +82,7 @@ test("240-hour page shows current policy verification and reachable official sou
     ? page.locator("article > header").getByText(/Rules can change\. Confirm your eligibility and entry port/i)
     : page.getByLabel("Important notice").getByText(/Rules can change\. Confirm your eligibility and entry port/i);
   await expect(notice).toBeVisible();
-  await expect(page.getByText(/55 eligible nationalities, 65 entry ports/i).first()).toBeVisible();
+  await expect(page.getByText(/57 eligible nationalities, 65 entry ports/i).first()).toBeVisible();
   const officialLinks = await page.locator('a[href*="nia.gov.cn"]').evaluateAll((links) =>
     [...new Set(links.map((link) => (link as HTMLAnchorElement).href))],
   );

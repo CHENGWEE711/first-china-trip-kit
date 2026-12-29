@@ -17,13 +17,13 @@ const GUANGDONG_ADDITIONS = [
   "west-kowloon-station-port",
 ] as const;
 
-test("the July 19 policy version separates verification and effective dates", () => {
+test("the December 29 policy version separates verification and effective dates", () => {
   expect(VISA_POLICY_VERSION).toEqual({
-    id: "2026-07-19-v1",
-    verifiedAt: "2026-07-19",
-    transitCountriesEffectiveFrom: "2025-06-12",
+    id: "2026-12-29-v1",
+    verifiedAt: "2026-12-29",
+    transitCountriesEffectiveFrom: "2026-08-20",
     transitPortsEffectiveFrom: "2025-11-05",
-    unilateralListAsOf: "2026-02-17",
+    unilateralListAsOf: "2026-12-03",
   });
   expect(VISA_POLICY_META.policyVersion).toBe(VISA_POLICY_VERSION.id);
   expect(VISA_POLICY_META.lastVerifiedAt).toBe(
@@ -40,14 +40,14 @@ test("the July 19 policy version separates verification and effective dates", ()
   );
 });
 
-test("the transit-country dataset has 55 unique ISO records and Indonesia's effective date", () => {
-  expect(TRANSIT_ELIGIBLE_COUNTRIES).toHaveLength(55);
-  expect(new Set(TRANSIT_ELIGIBLE_COUNTRIES).size).toBe(55);
-  expect(TRANSIT_ELIGIBLE_COUNTRY_RECORDS).toHaveLength(55);
+test("the transit-country dataset has 57 unique ISO records and Indonesia's effective date", () => {
+  expect(TRANSIT_ELIGIBLE_COUNTRIES).toHaveLength(57);
+  expect(new Set(TRANSIT_ELIGIBLE_COUNTRIES).size).toBe(57);
+  expect(TRANSIT_ELIGIBLE_COUNTRY_RECORDS).toHaveLength(57);
   expect(
     new Set(TRANSIT_ELIGIBLE_COUNTRY_RECORDS.map((country) => country.iso2))
       .size,
-  ).toBe(55);
+  ).toBe(57);
   expect(
     TRANSIT_ELIGIBLE_COUNTRY_RECORDS.find((country) => country.iso2 === "ID"),
   ).toMatchObject({
@@ -86,7 +86,7 @@ test("all ports reference known permitted areas and official sources", () => {
     expect(port.officialSourceUrl).toMatch(
       /^https:\/\/(?:en\.)?nia\.gov\.cn\//,
     );
-    expect(port.lastVerifiedAt).toBe("2026-07-19");
+    expect(port.lastVerifiedAt).toBe("2026-12-29");
   }
 });
 
@@ -110,7 +110,7 @@ test("the unilateral dataset has 50 unique countries and explicit expiry rules",
   ).toMatchObject({ validUntil: null });
   expect(
     UNILATERAL_VISA_FREE_COUNTRIES.find((country) => country.iso2 === "RU"),
-  ).toMatchObject({ validUntil: "2027-12-31" });
+  ).toMatchObject({ validUntil: "2028-12-31" });
 
   const standardExpiryCountries = UNILATERAL_VISA_FREE_COUNTRIES.filter(
     (country) => country.iso2 !== "BN" && country.iso2 !== "RU",
@@ -118,7 +118,7 @@ test("the unilateral dataset has 50 unique countries and explicit expiry rules",
   expect(standardExpiryCountries).toHaveLength(48);
   expect(
     standardExpiryCountries.every(
-      (country) => country.validUntil === "2026-12-31",
+      (country) => country.validUntil === "2028-12-31",
     ),
   ).toBe(true);
 });

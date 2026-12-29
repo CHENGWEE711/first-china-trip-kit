@@ -12,7 +12,7 @@ test("Phase 2 creates one Hub route and keeps later V3 phases out of scope", () 
   assert.match(page, /Set Up China Before You Land/);
   assert.match(page, /15 Minute Setup/);
   assert.match(page, /Payment Readiness Score/);
-  assert.match(page, /The First Hour in China/);
+  assert.match(page, /Your arrival-day sequence/);
   assert.match(page, /People Always Ask/);
   assert.doesNotMatch(page, /Visa Hub|AI Planner|Zhangjiajie Hub|Chongqing Hub/i);
   assert.equal(fs.existsSync(path.join(root, "app/visa-hub")), false);

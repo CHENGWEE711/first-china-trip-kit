@@ -105,18 +105,18 @@ function validateVisaPolicyData() {
   const data = loadProjectModule(path.join(root, "data/visa/index.ts"));
 
   assert.deepEqual(version, {
-    id: "2026-07-19-v1",
-    verifiedAt: "2026-07-19",
-    transitCountriesEffectiveFrom: "2025-06-12",
+    id: "2026-12-29-v1",
+    verifiedAt: "2026-12-29",
+    transitCountriesEffectiveFrom: "2026-08-20",
     transitPortsEffectiveFrom: "2025-11-05",
-    unilateralListAsOf: "2026-02-17",
+    unilateralListAsOf: "2026-12-03",
   });
   assert.equal(data.VISA_POLICY_META.policyVersion, version.id);
   assert.equal(data.VISA_POLICY_META.lastVerifiedAt, version.verifiedAt);
 
-  assert.equal(data.TRANSIT_ELIGIBLE_COUNTRIES.length, 55);
+  assert.equal(data.TRANSIT_ELIGIBLE_COUNTRIES.length, 57);
   assertUnique(data.TRANSIT_ELIGIBLE_COUNTRIES, "Transit country ISO codes");
-  assert.equal(data.TRANSIT_ELIGIBLE_COUNTRY_RECORDS.length, 55);
+  assert.equal(data.TRANSIT_ELIGIBLE_COUNTRY_RECORDS.length, 57);
   assertUnique(
     data.TRANSIT_ELIGIBLE_COUNTRY_RECORDS.map((country) => country.iso2),
     "Transit country records",
@@ -217,16 +217,16 @@ function validateVisaPolicyData() {
   assert.ok(brunei, "Brunei must exist in the unilateral dataset");
   assert.ok(russia, "Russia must exist in the unilateral dataset");
   assert.equal(brunei.validUntil, null);
-  assert.equal(russia.validUntil, "2027-12-31");
+  assert.equal(russia.validUntil, "2028-12-31");
   const otherUnilateralCountries = data.UNILATERAL_VISA_FREE_COUNTRIES.filter(
     (country) => country.iso2 !== "BN" && country.iso2 !== "RU",
   );
   assert.equal(otherUnilateralCountries.length, 48);
   assert.ok(
     otherUnilateralCountries.every(
-      (country) => country.validUntil === "2026-12-31",
+      (country) => country.validUntil === "2028-12-31",
     ),
-    "The other 48 unilateral countries must expire on 2026-12-31",
+    "The other 48 unilateral countries must expire on 2028-12-31",
   );
 
   assert.ok(
@@ -258,7 +258,7 @@ function validateVisaPolicyData() {
 try {
   validateVisaPolicyData();
   console.log(
-    "Visa policy data validation passed: version 2026-07-19-v1, 55 transit countries, 65 ports, 24 permitted regions, and 50 unilateral countries.",
+    "Visa policy data validation passed: version 2026-12-29-v1, 57 transit countries, 65 ports, 24 permitted regions, and 50 unilateral countries.",
   );
 } catch (error) {
   console.error("Visa policy data validation failed.");

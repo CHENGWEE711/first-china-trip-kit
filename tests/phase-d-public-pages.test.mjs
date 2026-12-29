@@ -95,9 +95,9 @@ test("Destination alt text identifies the city or a city-specific scene", () => 
   }
 });
 
-test("Homepage uses its own Hero and real target image data without a fallback map", () => {
+test("Homepage uses a verified city photo carousel and real target image data without a fallback map", () => {
   const home = read("app/page.tsx");
-  assert.match(home, /publicPageImages\.homeHero/);
+  assert.match(home, /<CityPhotoCarousel slides=\{homeCitySlides/);
   assert.match(home, /src=\{city\.heroImage\.src\}/);
   assert.match(home, /src=\{item\.image\.src\}/);
   assert.match(home, /<GuideCard/);

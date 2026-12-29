@@ -56,9 +56,9 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 h-16 border-b border-ink/10 bg-paper/95">
-      <div className="editorial-container flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2.5 font-bold text-ink" aria-label={`${siteConfig.name} home`}>
+    <header className="sticky top-0 z-50 h-16 border-b border-white/10 bg-[#183b2f] text-white">
+      <div className="editorial-wide-container flex h-16 items-center justify-between gap-3 lg:px-5">
+        <Link href="/" className="flex items-center gap-2.5 font-bold text-white" aria-label={`${siteConfig.name} home`}>
           <Image
             src="/brand/first-china-trip-kit-logo.svg"
             alt=""
@@ -67,12 +67,12 @@ export function Header() {
             height={40}
             className="h-9 w-9 shrink-0"
           />
-          <span className="text-base sm:text-lg">{siteConfig.name}</span>
+          <span className="font-editorial text-base sm:text-xl">{siteConfig.name}</span>
         </Link>
-        <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-0 xl:flex">
           {navItems.map((item) => {
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
-            return <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={`border-b-2 px-3 py-[21px] text-sm font-semibold transition ${active ? "border-ember text-ink" : "border-transparent text-ink/66 hover:border-ink/20 hover:text-ink"}`}>{item.label}</Link>;
+            return <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={`whitespace-nowrap border-b-2 px-2.5 py-[21px] text-sm font-medium transition ${active ? "border-white text-white" : "border-transparent text-white/90 hover:border-white/50 hover:text-white"}`}>{item.label}</Link>;
           })}
         </nav>
         <div className="flex items-center gap-2">
@@ -80,19 +80,19 @@ export function Header() {
             href="/#free-checklist"
             eventName="checklist_opened"
             eventParams={{ item_name: "Free China First Trip Checklist", section: "header" }}
-            className="hidden min-h-11 items-center rounded-md bg-ember px-4 py-2 text-sm font-semibold text-white transition hover:bg-ember-hover xl:inline-flex"
+            className="hidden min-h-11 items-center rounded-md bg-ember px-4 py-2 text-sm font-semibold text-white transition hover:bg-ember-hover min-[1400px]:inline-flex"
           >
             Get the Free Checklist
           </TrackedLink>
-          <button ref={menuButtonRef} type="button" className="grid h-11 w-11 place-items-center rounded-md border border-ink/15 text-ink transition hover:border-ember/40 hover:text-ember focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 lg:hidden" aria-label={open ? "Close navigation menu" : "Open navigation menu"} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => open ? closeMenu() : setOpen(true)}>
+          <button ref={menuButtonRef} type="button" className="grid h-11 w-11 place-items-center rounded-md border border-white/35 text-white transition hover:border-white hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 xl:hidden" aria-label={open ? "Close navigation menu" : "Open navigation menu"} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => open ? closeMenu() : setOpen(true)}>
             {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </button>
         </div>
       </div>
       {open ? (
         <>
-          <button type="button" aria-label="Close navigation menu overlay" onClick={() => closeMenu()} className="fixed inset-x-0 bottom-0 top-16 z-30 bg-ink/45 lg:hidden" />
-          <nav ref={mobileNavRef} id="mobile-navigation" aria-label="Mobile navigation" className="fixed inset-x-0 top-16 z-40 max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ink/10 bg-paper px-4 pb-[max(24px,env(safe-area-inset-bottom))] pt-4 shadow-editorial lg:hidden">
+          <button type="button" aria-label="Close navigation menu overlay" onClick={() => closeMenu()} className="fixed inset-x-0 bottom-0 top-16 z-30 bg-ink/45 xl:hidden" />
+          <nav ref={mobileNavRef} id="mobile-navigation" aria-label="Mobile navigation" className="fixed inset-x-0 top-16 z-40 max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ink/10 bg-paper text-ink px-4 pb-[max(24px,env(safe-area-inset-bottom))] pt-4 shadow-editorial xl:hidden">
           <div className="editorial-container grid gap-1">
             {navItems.map((item) => {
               const active = pathname === item.href || pathname.startsWith(`${item.href}/`);

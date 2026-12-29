@@ -1,6 +1,7 @@
 import type { FAQ, LinkItem } from "@/data/faqs";
 import type { AppRecommendationGroup } from "@/data/app-recommendations";
 import { chinaTravelAppGroups } from "@/data/app-recommendations";
+import { phase5GuideDetails } from "@/data/phase5-guide-details";
 
 export type GuideDetailContent = {
   importantNotice?: string;
@@ -993,10 +994,10 @@ export const guideDetailContent: Record<string, GuideDetailContent> = {
   "can-americans-travel-to-china-in-2026": {
     importantNotice:
       "Visa and entry rules can change, and admission is decided by Chinese border inspection authorities. Verify the correct visa or visa-free route for your passport, purpose and itinerary before booking non-refundable travel.",
-    lastVerified: "2026-07-19",
+    lastVerified: "2026-12-29",
     verificationLabel: "Entry information last verified",
     quickAnswer:
-      "Yes, U.S. passport holders can plan China travel in 2026. As verified on July 19, 2026, U.S. passports are not included in the National Immigration Administration's current 50-country unilateral 30-day visa-free list, so an ordinary tourism trip generally requires the appropriate visa unless the exact route qualifies under a separate policy such as 240-hour visa-free transit. Verify your passport, purpose, route and official requirements before paying for non-refundable travel.",
+      "Yes, U.S. passport holders can plan China travel in 2027. As verified on December 29, 2026, U.S. passports are not included in the National Immigration Administration's current 50-country unilateral 30-day visa-free list, so an ordinary tourism trip generally requires the appropriate visa unless the exact route qualifies under a separate policy such as 240-hour visa-free transit. Verify your passport, purpose, route and official requirements before paying for non-refundable travel.",
     steps: [
       "Check your passport validity and make sure the passport name matches flights, hotels, trains, and any visa application.",
       "Confirm the correct entry path for your purpose of travel. Most ordinary sightseeing trips should start by checking tourist visa requirements through official consular sources.",
@@ -1028,7 +1029,7 @@ export const guideDetailContent: Record<string, GuideDetailContent> = {
     ],
     faq: [
       {
-        question: "Do Americans need a visa to visit China in 2026?",
+        question: "Do Americans need a visa to visit China in 2027?",
         answer:
           "For ordinary tourism, U.S. travelers should expect to verify visa requirements before booking. Some transit routes may qualify for visa-free transit, but eligibility depends on the current policy and the exact route.",
       },
@@ -1050,14 +1051,19 @@ export const guideDetailContent: Record<string, GuideDetailContent> = {
         note: "Use for U.S. government travel information and advisory context.",
       },
       {
-        label: "Chinese Embassy: visa-free entry FAQ updated February 2026",
-        href: "https://us.china-embassy.gov.cn/eng/lsfw/zj/notice/202412/t20241224_11516392.htm",
+        label: "Ministry of Foreign Affairs: current visa-free entry FAQ",
+        href: "https://cs.mfa.gov.cn/lh/lhqz_149493/cjwd/",
         note: "Current official list and conditions for China's unilateral 30-day visa-free policy.",
       },
       {
         label: "Chinese Embassy: visa application requirements updated September 2025",
         href: "https://us.china-embassy.gov.cn/eng/lsfw/zj/notice/202509/t20250920_11712385.htm",
         note: "Specific official visa application process and L-visa document guidance for applicants in the United States.",
+      },
+      {
+        label: "National Immigration Administration: current visa-free transit policy",
+        href: "https://en.nia.gov.cn/n147418/n147463/c183412/content.html",
+        note: "Official English conditions for 240-hour transit including eligible U.S. ordinary passports, ports, permitted areas, and confirmed onward tickets.",
       },
     ],
     relatedGuideSlugs: [
@@ -1070,9 +1076,9 @@ export const guideDetailContent: Record<string, GuideDetailContent> = {
   "china-240-hour-visa-free-transit-guide": {
     importantNotice:
       "This guide is for trip planning only and is not legal or immigration advice. Rules can change. Confirm your eligibility and entry port with China’s National Immigration Administration or your airline before travel.",
-    lastVerified: "2026-07-19",
+    lastVerified: "2026-12-29",
     quickAnswer:
-      "As last verified on July 19, 2026, China's National Immigration Administration lists 55 eligible nationalities and 65 entry ports across 24 provincial-level regions for the 240-hour visa-free transit policy. Eligible travelers must continue to a third country or region, use a covered port, and stay within the permitted area. Before relying on the policy, verify your passport nationality, routing, confirmed onward transport, entry and exit ports, and every city in your plan.",
+      "As last verified on December 29, 2026, China's National Immigration Administration lists 57 eligible nationalities and 65 entry ports across 24 provincial-level regions for the 240-hour visa-free transit policy. Eligible travelers must continue to a third country or region, use a covered port, and stay within the permitted area. Before relying on the policy, verify your passport nationality, routing, confirmed onward transport, entry and exit ports, and every city in your plan.",
     whoThisGuideIsFor: [
       "Travelers planning a short China stopover of up to 10 days under a transit policy.",
       "Visitors considering Shanghai, Beijing, Guangzhou, Shenzhen, Hangzhou, Suzhou, Chengdu, Xi'an, or another covered area as a short route.",
@@ -1093,7 +1099,7 @@ export const guideDetailContent: Record<string, GuideDetailContent> = {
       {
         title: "Current policy snapshot",
         body:
-          "The official totals checked on July 19, 2026 are 55 eligible nationalities, 65 entry ports, and permitted areas in 24 provincial-level regions. NIA guidance generally calculates the 240-hour period from 00:00 on the day after entry, but the entry port determines the permitted travel area and the exact route still needs to qualify.",
+          "The official totals checked on December 29, 2026 are 57 eligible nationalities, 65 entry ports, and permitted areas in 24 provincial-level regions. NIA guidance generally calculates the 240-hour period from 00:00 on the day after entry, but the entry port determines the permitted travel area and the exact route still needs to qualify.",
         items: [
           "Confirm your passport nationality on the current NIA list.",
           "Confirm both the entry port and the area where you plan to stay.",
@@ -1240,6 +1246,16 @@ export const guideDetailContent: Record<string, GuideDetailContent> = {
       },
     ],
     officialSourceLinks: [
+      {
+        label: "NIA: August 2026 expansion to 57 nationalities",
+        href: "https://en.nia.gov.cn/n147418/n147468/c217849/content.html",
+        note: "Official announcement adding Kyrgyzstan and Vietnam; Hainan visa-free entry is a separate policy.",
+      },
+      {
+        label: "NIA: current visa-free transit policy (English)",
+        href: "https://en.nia.gov.cn/n147418/n147463/c183412/content.html",
+        note: "Current ordinary passport, route, port and permitted-area conditions.",
+      },
       {
         label: "National Immigration Administration: 10 new opening measures",
         href: "https://www.nia.gov.cn/n897453/c1751080/content.html",
@@ -1711,5 +1727,5 @@ export const guideDetailContent: Record<string, GuideDetailContent> = {
 };
 
 export function getGuideDetailContent(slug: string): GuideDetailContent | undefined {
-  return guideDetailContent[slug];
+  return guideDetailContent[slug] || phase5GuideDetails[slug];
 }

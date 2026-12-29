@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { RouteMatcher } from "@/components/RouteMatcher";
 import { ItineraryCard } from "@/components/ItineraryCard";
 import { SEOJsonLd } from "@/components/SEOJsonLd";
 import { PageIntro } from "@/components/PageIntro";
@@ -7,9 +8,9 @@ import { itineraryKitSlugs } from "@/data/kits";
 import { buildMetadata, itineraryCollectionJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "China Itinerary Kits by Trip Length | First China Trip Kit",
+  title: "China Itinerary Planner: 3–10 Day Routes & Budgets",
   description:
-    "Browse practical China Itinerary Kits for Shanghai, Beijing, Beijing and Xi'an, Shanghai Hangzhou Suzhou, classic China, and 240-hour visa-free route planning.",
+    "Find a first China itinerary by days, interests and estimated budget. Compare seven routes, high-speed rail transfers, city plans and travel cost calculators.",
   path: "/itinerary-kits",
 });
 
@@ -29,7 +30,9 @@ export default function ItineraryKitsPage() {
         title="Ready-to-use China routes with practical pacing"
         description="Choose a route by trip length, city mix, transport difficulty, budget level, and the amount of buffer you want for a first China trip."
       />
-      <section className="px-4 py-12">
+      <RouteMatcher />
+      <section className="px-4 py-10">
+        <h2 className="mx-auto mb-5 max-w-7xl text-2xl font-bold text-ink">All seven itineraries</h2>
         <div className="mx-auto grid max-w-7xl gap-5 md:grid-cols-2 xl:grid-cols-3">
           {kitItineraries.map((itinerary, index) => (
             <ItineraryCard key={itinerary.id} itinerary={itinerary} priority={index < 3} />
@@ -39,3 +42,4 @@ export default function ItineraryKitsPage() {
     </>
   );
 }
+

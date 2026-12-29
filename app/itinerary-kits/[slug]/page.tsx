@@ -4,7 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { ExternalLink } from "lucide-react";
-import { ChecklistCTA } from "@/components/ChecklistCTA";
+import { TripPreparationCTA } from "@/components/TripPreparationCTA";
+import { ItineraryBudgetCalculator } from "@/components/ItineraryBudgetCalculator";
+import { cityNames, getRouteProfile, railTimetable, railGuide, palaceTickets } from "@/data/itinerary-planning";
 import { FAQSection } from "@/components/FAQSection";
 import { FeedbackCTA } from "@/components/FeedbackCTA";
 import { ItineraryAffiliateRecommendation } from "@/components/ItineraryAffiliateRecommendation";
@@ -34,7 +36,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return buildMetadata({
-    title: `${itinerary.title} Kit | First China Trip Kit`,
+    title: itinerary.seoTitle,
     description: itinerary.seoDescription,
     path: `/itinerary-kits/${itinerary.slug}`,
     image: itinerary.heroImage.src,
@@ -44,13 +46,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 function Section({
   title,
+  id,
   children,
 }: {
   title: string;
+  id?: string;
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-lg border border-ink/10 bg-paper p-5 shadow-soft">
+    <section id={id} className="scroll-mt-24 rounded-lg border border-ink/10 bg-paper p-5 shadow-soft">
       <h2 className="text-2xl font-bold leading-tight text-ink">{title}</h2>
       <div className="mt-4 text-base leading-relaxed text-ink/70">{children}</div>
     </section>
@@ -116,11 +120,13 @@ export default async function ItineraryKitDetailPage({ params }: PageProps) {
     notFound();
   }
 
+  const profile = getRouteProfile(itinerary.slug);
+  if (!profile) notFound();
   const content = getItineraryGuideContent(itinerary.slug);
   const products = getProductsByIds(content?.relatedProductIds || []);
   const companionGuide = companionGuideByItinerary[itinerary.slug];
   const bookingReminders = content?.bookingReminders || itinerary.tips;
-  const updatedDate = formatDate(content?.lastUpdated || content?.lastVerified || "2026-07-08");
+  const updatedDate = formatDate("2026-12-29");
   const skipItems =
     content?.skipIfTired || [
       "Skip a second major attraction on arrival day if jet lag is heavy.",
@@ -145,6 +151,7 @@ export default async function ItineraryKitDetailPage({ params }: PageProps) {
           />
           <div className="absolute inset-0 bg-gradient-to-r from-ink/95 via-ink/72 to-ink/20" />
           <div className="relative mx-auto flex min-h-[464px] max-w-5xl flex-col justify-end">
+            <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap gap-2 text-sm text-white/90"><Link href="/" className="underline">Home</Link><span aria-hidden="true">/</span><Link href="/itinerary-kits" className="underline">Itineraries</Link><span aria-hidden="true">/</span><span>{itinerary.title}</span></nav>
             <p className="mb-3 text-sm font-bold uppercase text-mist">Itinerary Kit</p>
             <h1 className="text-4xl font-bold leading-tight text-white md:text-6xl">
               {itinerary.title} Kit
@@ -174,7 +181,7 @@ export default async function ItineraryKitDetailPage({ params }: PageProps) {
                 </p>
               </div>
               <div className="rounded-md bg-white/12 p-4 backdrop-blur-sm">
-                <p className="text-sm font-bold uppercase text-white/55">Last updated</p>
+                <p className="text-sm font-bold uppercase text-white/55">Planning tools updated</p>
                 <p className="mt-1 text-base font-semibold text-white">{updatedDate}</p>
               </div>
             </div>
@@ -190,7 +197,13 @@ export default async function ItineraryKitDetailPage({ params }: PageProps) {
           </section>
         ) : null}
 
-        <section className="px-4 py-12">
+        <nav aria-label="Jump to itinerary section" className="border-b border-ink/10 bg-paper px-4 py-3">
+          <div className="mx-auto flex max-w-5xl flex-wrap gap-x-5 gap-y-2 text-sm font-bold text-jade">
+            {[["route-overview","Route"],["transport","Transport"],["estimated-budget","Budget"],["day-plan","Daily plan"],["booking","Booking"],["trip-prep","Trip prep"]].map(([id,label])=><a key={id} href={"#"+id} className="inline-flex min-h-11 items-center hover:underline">{label}</a>)}
+            <Link href="/itinerary-kits#route-finder" className="inline-flex min-h-11 items-center hover:underline">Find another route</Link>
+          </div>
+        </nav>
+        <section className="px-4 py-8">
           <div className="mx-auto grid max-w-5xl gap-5">
             <Section title="Quick answer">
               <p>
@@ -239,18 +252,29 @@ export default async function ItineraryKitDetailPage({ params }: PageProps) {
               </Section>
             ) : null}
 
-            <Section title="Route overview">
-              <div className="mb-5 flex flex-wrap items-center gap-2 rounded-md bg-mist p-4" aria-label={`Route: ${itinerary.cities.join(" to ")}`}>
-                {itinerary.cities.map((cityName, index) => <div key={`${cityName}-${index}`} className="contents"><span className="rounded-full bg-paper px-4 py-2 text-sm font-bold text-jade shadow-sm">{cityName}</span>{index < itinerary.cities.length - 1 ? <span className="font-bold text-ember" aria-hidden="true">→</span> : null}</div>)}
+            <Section id="route-overview" title="Route overview">
+              <div className="mb-5 flex flex-wrap items-center gap-2 rounded-md bg-mist p-4" aria-label={"Route: "+profile.stops.map(s=>cityNames[s]).join(" to ")}>
+                {profile.stops.map((city,index)=><div key={city+"-"+index} className="contents"><Link href={"/city-kits/"+city} className="rounded-full bg-paper px-4 py-2 text-sm font-bold text-jade hover:underline">{cityNames[city]}</Link>{index<profile.stops.length-1 && <span className="font-bold text-ember" aria-hidden="true">→</span>}</div>)}
               </div>
-              <ul className="grid gap-3">
-                {(content?.routeSummary || [itinerary.summary]).map((item) => (
-                  <li key={item} className="border-l-2 border-ember/35 pl-3">
-                    {item}
-                  </li>
-                ))}
-              </ul>
+              <p><strong className="text-ink">Pace:</strong> {profile.pace}</p>
+              <p className="mt-2"><strong className="text-ink">Hotel bases:</strong> {profile.nights}</p>
+              <p className="mt-2"><strong className="text-ink">Best for:</strong> {profile.bestFor}</p>
+              <p className="mt-2"><strong className="text-ink">Trade-off:</strong> {profile.tradeoff}</p>
+              {profile.transitOnly && <p className="mt-4 border-l-2 border-ember pl-3">This is illustrative route planning, not a visa eligibility decision. <Link href="/visa-free-transit#route-check" className="font-bold text-jade underline">Check your exact route first.</Link></p>}
             </Section>
+            <Section id="transport" title="Transport between cities">
+              {profile.transfers.length ? <div className="grid gap-3">
+                <p className="text-sm">Approximate time on the train, not door-to-door. Station pairs are examples; confirm your exact train, date and station before booking.</p>
+                {profile.transfers.map(t=><div key={t.day+t.leg} className="rounded-md border border-ink/10 bg-sand p-4"><p className="text-sm font-bold text-ember">{t.day}</p><h3 className="mt-1 font-bold text-ink">{t.leg}</h3><p className="mt-1 text-sm">{t.stations}</p><p className="mt-1 font-semibold text-jade">{t.ride} in train</p><p className="mt-2 text-sm">{t.tip}</p></div>)}
+                <p className="text-sm">Use your passport details exactly as written and carry the same original travel document. Check the arrival station before planning hotel transport.</p>
+                <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold text-jade"><a href={railTimetable} target="_blank" rel="noopener noreferrer" className="underline">Check live trains on 12306</a><a href={railGuide} target="_blank" rel="noopener noreferrer" className="underline">12306 passport and ticket FAQ</a></div>
+              </div> : <p>Stay in one city. Use the metro or a taxi for local travel; verify your exact arrival and departure station or airport. For longer excursions, build in a separate return buffer.</p>}
+              <Link href="/guides/how-to-book-high-speed-trains-in-china" className="mt-4 inline-flex min-h-11 items-center font-bold text-jade hover:underline">China high-speed train booking guide</Link>
+            </Section>
+            <Section id="estimated-budget" title="Estimate your trip budget">
+              <ItineraryBudgetCalculator profile={profile} />
+            </Section>
+            <TripPreparationCTA slug={itinerary.slug} />
 
             <Section title="Step-by-step planning flow">
               <ol className="grid list-decimal gap-3 pl-5">
@@ -261,7 +285,7 @@ export default async function ItineraryKitDetailPage({ params }: PageProps) {
               </ol>
             </Section>
 
-            <Section title="Day-by-day plan">
+            <Section id="day-plan" title="Day-by-day plan">
               <div className="grid gap-5">
                 {itinerary.dayByDayPlan.map((day) => {
                   const dayImage =
@@ -310,6 +334,8 @@ export default async function ItineraryKitDetailPage({ params }: PageProps) {
                       <p>
                         <strong className="text-ink">Budget note:</strong> {day.budgetTip}
                       </p>
+                      <p className="border-l-2 border-jade pl-3"><strong className="text-ink">Practical tip:</strong> {day.notes}</p>
+                      {content?.dailyAdjustments?.[day.day] && <div className="rounded-md bg-paper p-3 text-sm"><p><strong>If tired:</strong> {content.dailyAdjustments[day.day].ifTired}</p><p className="mt-2"><strong>Rainy-day backup:</strong> {content.dailyAdjustments[day.day].rainyDayBackup}</p></div>}
                     </div>
                   </section>
                   );
@@ -317,39 +343,10 @@ export default async function ItineraryKitDetailPage({ params }: PageProps) {
               </div>
             </Section>
 
-            <Section title="Transport between cities">
-              <figure className="relative mb-5 aspect-[16/9] overflow-hidden rounded-md">
-                <Image
-                  src={itinerary.routeImages.at(-1)!.src}
-                  alt={itinerary.routeImages.at(-1)!.alt}
-                  fill
-                  loading="lazy"
-                  sizes="(min-width: 1024px) 860px, 100vw"
-                  style={{ objectPosition: itinerary.routeImages.at(-1)!.position }}
-                  className="object-cover"
-                />
-              </figure>
-              <ul className="grid gap-3">
-                {itinerary.dayByDayPlan.map((day) => (
-                  <li key={`${day.day}-transport`} className="border-l-2 border-ember/35 pl-3">
-                    <strong className="text-ink">Day {day.day}:</strong> {day.transport}
-                  </li>
-                ))}
-              </ul>
-            </Section>
-
-            <Section title="Estimated budget">
-              <p>{itinerary.estimatedCost}</p>
-            </Section>
-
-            <Section title="What to book in advance">
-              <ul className="grid gap-3">
-                {bookingReminders.map((item) => (
-                  <li key={item} className="border-l-2 border-ember/35 pl-3">
-                    {item}
-                  </li>
-                ))}
-              </ul>
+            <Section id="booking" title="What to book in advance">
+              <ol className="grid list-decimal gap-3 pl-5 font-medium text-ink">{profile.booking.map(item=><li key={item}>{item}</li>)}</ol>
+              {profile.stops.includes("beijing") && <a href={palaceTickets} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center font-bold text-jade hover:underline">Official Palace Museum ticket channel</a>}
+              <ul className="mt-4 grid gap-3">{bookingReminders.map(item=><li key={item} className="border-l-2 border-ember/35 pl-3">{item}</li>)}</ul>
             </Section>
 
             {content?.commonMistakes ? (
@@ -469,9 +466,9 @@ export default async function ItineraryKitDetailPage({ params }: PageProps) {
         </section>
       ) : null}
 
-      <ChecklistCTA />
       <FeedbackCTA sourceLabel={`itinerary-kit-${itinerary.slug}`} />
       <NewsletterSignup />
     </>
   );
 }
+

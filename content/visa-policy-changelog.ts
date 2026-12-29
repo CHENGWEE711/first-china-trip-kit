@@ -13,6 +13,20 @@ export type VisaPolicyChangelogEntry = {
 
 export const VISA_POLICY_CHANGELOG: VisaPolicyChangelogEntry[] = [
   {
+    effectiveDate: "2026-12-01",
+    title: "Unilateral visa exemption extended",
+    whatChanged: "The 30-day policy for 49 countries was extended through December 31, 2028. Brunei has no published end date. Check passport and purpose requirements.",
+    officialSourceUrl: VISA_OFFICIAL_SOURCE_URLS.unilateralExtension2026,
+    lastVerifiedAt: VISA_POLICY_LAST_VERIFIED_AT,
+  },
+  {
+    effectiveDate: "2026-08-20",
+    title: "Kyrgyzstan and Vietnam added to the transit list",
+    whatChanged: "The eligible nationality list grew from 55 to 57. The 65 entry ports and 24 permitted regions remain unchanged. The separate Hainan 30-day visa exemption expanded to 61 nationalities; this route checker does not assess Hainan-specific eligibility.",
+    officialSourceUrl: VISA_OFFICIAL_SOURCE_URLS.transitExpansion2026,
+    lastVerifiedAt: VISA_POLICY_LAST_VERIFIED_AT,
+  },
+  {
     effectiveDate: "2025-11-20",
     title: "Official online Arrival Card filling took effect",
     whatChanged:

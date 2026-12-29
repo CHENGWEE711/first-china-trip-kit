@@ -38,6 +38,10 @@ const configuredKlookCityUrls: Record<string, string> = {
   beijing: process.env.NEXT_PUBLIC_AFFILIATE_KLOOK_BEIJING_URL || "",
   xian: process.env.NEXT_PUBLIC_AFFILIATE_KLOOK_XIAN_URL || "",
   chengdu: process.env.NEXT_PUBLIC_AFFILIATE_KLOOK_CHENGDU_URL || "",
+  hangzhou: process.env.NEXT_PUBLIC_AFFILIATE_KLOOK_HANGZHOU_URL || "",
+  suzhou: process.env.NEXT_PUBLIC_AFFILIATE_KLOOK_SUZHOU_URL || "",
+  guangzhou: process.env.NEXT_PUBLIC_AFFILIATE_KLOOK_GUANGZHOU_URL || "",
+  shenzhen: process.env.NEXT_PUBLIC_AFFILIATE_KLOOK_SHENZHEN_URL || "",
 };
 
 export function isValidAffiliateUrl(value: string) {
@@ -140,3 +144,4 @@ export function getKlookCityAffiliateUrl(citySlug: string) {
   const candidate = configuredKlookCityUrls[citySlug]?.trim() || "";
   return isValidAffiliateUrl(candidate) ? candidate : undefined;
 }
+

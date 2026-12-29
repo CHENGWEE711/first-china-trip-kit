@@ -52,8 +52,8 @@ test("a typical A to Mainland China to B route returns the cautious 240-hour cat
   expect(result.resultCategory).toBe(
     "transit_240_conditions_appear_to_fit",
   );
-  expect(result.policyVersion).toBe("2026-07-19-v1");
-  expect(result.lastVerifiedAt).toBe("2026-07-19");
+  expect(result.policyVersion).toBe("2026-12-29-v1");
+  expect(result.lastVerifiedAt).toBe("2026-12-29");
   expect(result.reasons).toEqual(
     expect.arrayContaining([
       expect.stringMatching(/nationality appears/i),
@@ -78,7 +78,7 @@ test("A to Mainland China to A returns a third-country route issue", () => {
   expect(result.reasons.join(" ")).toMatch(/same country or region/i);
 });
 
-test("a nationality outside the current 55-country list gets its own category", () => {
+test("a nationality outside the current 57-country list gets its own category", () => {
   const result = evaluateTransitEligibility(
     validInput({ nationalityIso2: "IN" }),
   );
@@ -164,7 +164,7 @@ test("an arrival after the published unilateral period requests a policy-date ch
   const result = evaluateTransitEligibility(
     validInput({
       nationalityIso2: "FR",
-      expectedEntryDate: "2027-01-10",
+      expectedEntryDate: "2029-01-10",
       immediateOriginRegionId: "JP",
       immediateOnwardRegionId: "Japan",
     }),
@@ -172,7 +172,7 @@ test("an arrival after the published unilateral period requests a policy-date ch
 
   expect(result.outcome).toBe("policy-date-needs-verification");
   expect(result.resultCategory).toBe("policy_date_needs_verification");
-  expect(result.reasons.join(" ")).toMatch(/published through 2026-12-31/i);
+  expect(result.reasons.join(" ")).toMatch(/published through 2028-12-31/i);
 });
 
 test("incomplete information returns a cautious needs-more-information category", () => {
@@ -213,15 +213,13 @@ test("Hong Kong, Macao and Taiwan normalize as separate route regions", () => {
   expect(sameRegion.resultCategory).toBe("third_country_route_issue");
 });
 
-test("another valid international travel document is not automatically denied", () => {
+test("non-ordinary documents require individual review", () => {
   const result = evaluateTransitEligibility(
     validInput({ passportType: "other-valid" }),
   );
 
-  expect(result.outcome).toBe("likely-240-hour-transit");
-  expect(result.resultCategory).toBe(
-    "transit_240_conditions_appear_to_fit",
-  );
+  expect(result.outcome).toBe("manual-review");
+  expect(result.resultCategory).toBe("manual_official_verification_required");
 });
 
 test("through flights require official review while unknown answers request more information", () => {
@@ -270,7 +268,7 @@ test("analytics strips nationality, route, date, port and user input", () => {
     result_category: "transit_240_conditions_appear_to_fit",
     step_number: 5,
     interaction_type: "complete",
-    policy_version: "2026-07-19-v1",
+    policy_version: "2026-12-29-v1",
     nationality: "US",
     route: "JP-CN-SG",
     expected_entry_date: "2026-08-01",
@@ -282,7 +280,7 @@ test("analytics strips nationality, route, date, port and user input", () => {
     result_category: "transit_240_conditions_appear_to_fit",
     step_number: 5,
     interaction_type: "complete",
-    policy_version: "2026-07-19-v1",
+    policy_version: "2026-12-29-v1",
   });
   expect(Object.keys(safe).sort()).toEqual([
     "interaction_type",
@@ -290,4 +288,21 @@ test("analytics strips nationality, route, date, port and user input", () => {
     "result_category",
     "step_number",
   ]);
+});
+
+test("the August 20 expansion respects entry-date boundaries for both new countries", () => {
+  for (const nationalityIso2 of ["KG", "VN"]) {
+    const before = evaluateTransitEligibility(validInput({ nationalityIso2, expectedEntryDate: "2026-08-19" }));
+    expect(before.outcome).toBe("policy-date-needs-verification");
+    const after = evaluateTransitEligibility(validInput({ nationalityIso2, expectedEntryDate: "2026-08-20" }));
+    expect(after.outcome).toBe("likely-240-hour-transit");
+  }
+});
+
+test("new unilateral extension covers a 2028 visit", () => {
+  const result = evaluateTransitEligibility(validInput({
+    nationalityIso2: "FR", expectedEntryDate: "2028-12-31",
+    immediateOriginRegionId: "JP", immediateOnwardRegionId: "JP",
+  }));
+  expect(result.outcome).toBe("likely-unilateral-visa-free");
 });

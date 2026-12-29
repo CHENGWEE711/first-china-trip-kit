@@ -31,6 +31,7 @@ import { SEOJsonLd } from "@/components/SEOJsonLd";
 import { TrackedLink } from "@/components/TrackedLink";
 import { buildMetadata, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site";
+import { payhipUrls } from "@/lib/payhip";
 
 export const metadata: Metadata = buildMetadata({
   title: "China Payments & Essential Apps Hub | First Trip Setup",
@@ -162,11 +163,11 @@ const installationOrder = [
 ] as const;
 
 const arrivalSteps = [
-  ["00 min", "Land", "Keep passport and onward details accessible."],
-  ["10 min", "Immigration", "Follow the applicable entry process and official instructions."],
-  ["25 min", "Connect", "Activate the planned data route before leaving the terminal."],
-  ["35 min", "Payment test", "Open the wallet; make the first purchase only in a controlled setting."],
-  ["45 min", "Hotel", "Show the saved Chinese address and confirm the next transfer."],
+  ["First", "Land", "Keep passport and onward details accessible."],
+  ["At entry", "Immigration", "Follow the applicable entry process and official instructions."],
+  ["Once cleared", "Connect", "Activate the planned data route before leaving the terminal."],
+  ["When connected", "Payment test", "Open the wallet; make the first purchase only in a controlled setting."],
+  ["After transfer", "Hotel", "Show the saved Chinese address and confirm the next transfer."],
   ["Later", "Train", "Use the exact station name and saved confirmation."],
   ["Dinner", "Pay", "Use the tested wallet and keep cash or card accessible."],
 ] as const;
@@ -268,7 +269,7 @@ function HubSectionHeading({
 }
 
 export default function PaymentsAndAppsPage() {
-  const paymentGuideBuyUrl = process.env.NEXT_PUBLIC_PAYMENT_APPS_GUIDE_BUY_URL || "";
+  const paymentGuideBuyUrl = payhipUrls.paymentGuide;
   const faqSchema = faqJsonLd([...faqs], "/payments-and-apps");
   const pageSchema = {
     "@context": "https://schema.org",
@@ -552,8 +553,8 @@ export default function PaymentsAndAppsPage() {
           <div className="mx-auto max-w-7xl">
             <HubSectionHeading
               eyebrow="04 · Arrival day"
-              title="The First Hour in China"
-              description="Do not try to solve every trip problem in the arrivals hall. Connect first, get to a known base, then run a small payment test."
+              title="Your arrival-day sequence"
+              description="Go at your own pace: queue and transfer times vary. Follow entry instructions, connect, and run a small payment test when practical."
             />
             <div className="mt-12 grid h-[430px] grid-cols-3 overflow-hidden md:h-[520px]">
               <figure className="relative">
@@ -642,7 +643,7 @@ export default function PaymentsAndAppsPage() {
                     label="Buy securely on Payhip — $7"
                     productId="china-payment-apps-setup-guide"
                     placement="payment_hub_product"
-                    eventNames={["guide_buy_clicked", "payment_apps_guide_buy_clicked"]}
+                    eventNames={["guide_buy_clicked", "payment_apps_guide_buy_clicked", "payment_guide_buy_clicked"]}
                     analyticsParams={{ hub: "payments_and_apps" }}
                   />
                 ) : (

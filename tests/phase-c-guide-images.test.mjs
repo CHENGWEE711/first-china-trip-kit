@@ -41,6 +41,9 @@ const guideDetails = Function(
 const credits = JSON.parse(read("data/image-credits.json"));
 const creditById = new Map(credits.map((credit) => [credit.creditId, credit]));
 const slugs = guideEntries.map((guide) => guide.slug);
+const phaseCGuideVisuals = Object.fromEntries(
+  Object.entries(guideVisuals).filter(([slug]) => slugs.includes(slug)),
+);
 
 const heroKeywords = {
   "how-to-pay-in-china-as-a-foreigner": /QR|checkout|payment/i,
@@ -61,7 +64,7 @@ const heroKeywords = {
 
 test("Phase C gives every public Guide a distinct semantic Hero and Card", () => {
   assert.equal(slugs.length, 14);
-  assert.deepEqual(Object.keys(guideVisuals).sort(), [...slugs].sort());
+  assert.deepEqual(Object.keys(phaseCGuideVisuals).sort(), [...slugs].sort());
   const heroes = slugs.map((slug) => guideVisuals[slug].heroImage.src);
   const cards = slugs.map((slug) => guideVisuals[slug].featuredImage.src);
   assert.equal(new Set(heroes).size, slugs.length);
@@ -123,12 +126,13 @@ test("Time-sensitive Guide content uses current sources and cautious claims", ()
   const transit = guideDetails["china-240-hour-visa-free-transit-guide"];
   const esim = guideDetails["china-esim-guide-for-tourists"];
 
-  assert.equal(americans.lastVerified, "2026-07-19");
+  assert.equal(americans.lastVerified, "2026-12-29");
   assert.match(americans.quickAnswer, /U\.S\. passports are not included.*50-country unilateral 30-day visa-free list/i);
   assert.ok(americans.officialSourceLinks.some((link) => link.href.includes("t20250920_11712385")));
-  assert.ok(americans.officialSourceLinks.some((link) => link.href.includes("t20241224_11516392")));
-  assert.equal(transit.lastVerified, "2026-07-19");
-  assert.match(transit.quickAnswer, /55 eligible nationalities.*65 entry ports.*24 provincial-level regions/i);
+  assert.ok(americans.officialSourceLinks.some((link) => link.href === "https://cs.mfa.gov.cn/lh/lhqz_149493/cjwd/"));
+  assert.ok(americans.officialSourceLinks.some((link) => link.href === "https://en.nia.gov.cn/n147418/n147463/c183412/content.html"));
+  assert.equal(transit.lastVerified, "2026-12-29");
+  assert.match(transit.quickAnswer, /57 eligible nationalities.*65 entry ports.*24 provincial-level regions/i);
   assert.match(esim.importantNotice, /no provider, app or VPN is guaranteed/i);
   assert.doesNotMatch(detailsSource, /\b54 countries\b|\b60 (eligible )?ports\b/i);
   assert.doesNotMatch(detailsSource, /guaranteed (visa|entry)|always eligible/i);

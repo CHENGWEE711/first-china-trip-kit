@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/guides",
     "/tools",
     "/store",
+    "/products/china-arrival-setup-bundle",
     "/custom-itinerary",
     "/about",
     "/contact",
@@ -26,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/affiliate-disclosure",
   ].map((path) => ({
     url: absoluteUrl(path || "/"),
-    lastModified: new Date(),
+    ...(["", "/city-kits", "/itinerary-kits", "/store"].includes(path) ? { lastModified: "2026-12-29" } : {}),
     changeFrequency: "weekly" as const,
     priority: path === "" ? 1 : 0.8,
   }));
@@ -40,33 +41,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const cityKitRoutes = cityKitSlugs.map((slug) => ({
     url: absoluteUrl(`/city-kits/${slug}`),
-    lastModified: new Date(),
+    lastModified: "2026-12-29",
     changeFrequency: "weekly" as const,
     priority: 0.8,
   }));
 
   const itineraryKitRoutes = itineraryKitSlugs.map((slug) => ({
     url: absoluteUrl(`/itinerary-kits/${slug}`),
-    lastModified: new Date(),
+    lastModified: "2026-12-29",
     changeFrequency: "weekly" as const,
     priority: 0.8,
   }));
 
   const toolRoutes = toolKits.filter((tool) => tool.type !== "visa").map((tool) => ({
     url: absoluteUrl(`/tools/${tool.slug}`),
-    lastModified: new Date(),
     changeFrequency: "monthly" as const,
     priority: 0.65,
   }));
 
   const landingRoutes = landingPages.map((landing) => ({
     url: absoluteUrl(landing.path),
-    lastModified: new Date(),
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
 
-  return [
+  const routes = [
     ...staticRoutes,
     ...landingRoutes,
     ...cityKitRoutes,
@@ -74,4 +73,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...guideRoutes,
     ...toolRoutes,
   ];
+  return [...new Map(routes.map(route=>[route.url,route])).values()];
 }

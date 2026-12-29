@@ -1,3 +1,5 @@
+import { payhipUrls } from "@/lib/payhip";
+
 export type Product = {
   id: string;
   slug: string;
@@ -39,7 +41,7 @@ export const products: Product[] = [
     price: "$0+",
     status: "available",
     checkoutProvider: "payhip",
-    externalPurchaseUrl: process.env.NEXT_PUBLIC_PAYHIP_CHECKLIST_URL || "",
+    externalPurchaseUrl: payhipUrls.freeChecklist,
     localDownloadUrl: "/china-first-time-visitor-checklist.pdf",
     previewPdfUrl: "",
     refundNote:
@@ -72,12 +74,40 @@ export const products: Product[] = [
     price: "$7",
     status: "available",
     checkoutProvider: "payhip",
-    externalPurchaseUrl: process.env.NEXT_PUBLIC_PAYMENT_APPS_GUIDE_BUY_URL || "",
+    externalPurchaseUrl: payhipUrls.paymentGuide,
     previewPdfUrl: "",
     refundNote:
       "Digital delivery is handled by Payhip after purchase. Refunds may be limited after download.",
     updatedAt: "2026-07-09",
     isNextLaunch: true,
+  },
+  {
+    id: "china-arrival-setup-bundle",
+    slug: "china-arrival-setup-bundle",
+    title: "China Arrival Setup Bundle",
+    summary:
+      "A seven-file pre-arrival setup system with the complete $7 Payment & Apps Guide, internet planning, Chinese address tools, first-day routing and offline backups.",
+    structuredDataDescription:
+      "A practical seven-file PDF system for first-time visitors preparing payments, mobile data, hotel details, airport transfer, first-day actions and offline backups for China.",
+    bestFor:
+      "First-time visitors who want one printable, offline arrival plan after completing the free China Arrival Readiness Checker.",
+    includes: [
+      "15 / 30 / 60-minute Read Me First routes",
+      "30-page China Arrival Setup Guide",
+      "Complete $7 Payment & Apps Setup Guide",
+      "10 bilingual Mobile Quick Cards",
+      "Fillable My China Arrival Sheet",
+      "Five troubleshooting decision trees",
+      "Offline checklist, sources and update log",
+    ],
+    price: "$19",
+    status: "available",
+    checkoutProvider: "payhip",
+    externalPurchaseUrl: payhipUrls.arrivalBundle,
+    previewPdfUrl: "/products/previews/china-arrival-setup-bundle-preview.pdf",
+    refundNote:
+      "Digital delivery is handled by Payhip after purchase. Review the sample preview before buying; refunds may be limited after download.",
+    updatedAt: "2026-07-29",
   },
   {
     id: "shanghai-3-day-travel-kit",
