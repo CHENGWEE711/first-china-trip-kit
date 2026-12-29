@@ -1,6 +1,7 @@
 import {
   PERMITTED_STAY_AREA_GROUP_IDS,
   TRANSIT_ELIGIBLE_COUNTRIES,
+  TRANSIT_ELIGIBLE_COUNTRY_RECORDS,
   TRANSIT_POLICY_CLOCK_RULE,
   TRANSIT_PORTS,
   UNILATERAL_VISA_FREE_COUNTRIES,
@@ -100,13 +101,11 @@ type UnilateralPurpose =
   | "transit";
 
 const NIA_TRANSIT_POLICY_URL =
-  VISA_OFFICIAL_SOURCE_URLS.currentPolicyAnnouncement;
+  VISA_OFFICIAL_SOURCE_URLS.transitExpansion2026;
 const MFA_VISA_INFORMATION_URL = "https://www.mfa.gov.cn/eng/";
 const MFA_MUTUAL_VISA_EXEMPTION_URL =
   VISA_OFFICIAL_SOURCE_URLS.mutualVisaExemptionList;
-const transitEligibleCountryCodes = new Set<string>(
-  TRANSIT_ELIGIBLE_COUNTRIES,
-);
+const transitEligibleCountryCodes = new Set<string>(TRANSIT_ELIGIBLE_COUNTRIES);
 
 const manualReviewActions = [
   {
@@ -464,14 +463,11 @@ function evaluateTransitOnly(
     );
   }
 
-  if (
-    input.passportType !== "ordinary" &&
-    input.passportType !== "other-valid"
-  ) {
+  if (input.passportType !== "ordinary") {
     return result(
       "manual-review",
-      ["A temporary, emergency, diplomatic, service, or unconfirmed travel document needs an individual policy check."],
-      ["The 240-hour policy refers to a valid international travel document, but the exact document must be confirmed by the airline and immigration authority."],
+      ["A non-ordinary or unconfirmed passport or travel document needs an individual policy check."],
+      ["The current 240-hour guidance specifies ordinary passports. Confirm any other document with the airline and immigration authority."],
       manualReviewActions,
     );
   }
@@ -537,6 +533,17 @@ function evaluateTransitOnly(
         },
       ],
       "nationality_not_in_transit_list",
+    );
+  }
+
+  const nationalityRecord = TRANSIT_ELIGIBLE_COUNTRY_RECORDS.find((country) => country.iso2 === nationality);
+  if (nationalityRecord?.effectiveFrom && input.expectedEntryDate! < nationalityRecord.effectiveFrom) {
+    return result(
+      "policy-date-needs-verification",
+      [`The current transit eligibility for ${nationalityRecord.name} began on ${nationalityRecord.effectiveFrom}.`],
+      ["Confirm the policy applicable on the actual date of entry."],
+      manualReviewActions,
+      "policy_date_needs_verification",
     );
   }
 

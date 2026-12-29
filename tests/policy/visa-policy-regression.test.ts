@@ -44,15 +44,15 @@ function validTransitInput(
 }
 
 test("policy datasets retain the verified counts, unique keys, and official sources", () => {
-  expect(TRANSIT_ELIGIBLE_COUNTRIES).toHaveLength(55);
-  expect(new Set(TRANSIT_ELIGIBLE_COUNTRIES).size).toBe(55);
+  expect(TRANSIT_ELIGIBLE_COUNTRIES).toHaveLength(57);
+  expect(new Set(TRANSIT_ELIGIBLE_COUNTRIES).size).toBe(57);
   expect(TRANSIT_PORTS).toHaveLength(65);
   expect(new Set(TRANSIT_PORTS.map((port) => port.id)).size).toBe(65);
-  expect(VISA_POLICY_META.eligibleCountryCount).toBe(55);
+  expect(VISA_POLICY_META.eligibleCountryCount).toBe(57);
   expect(VISA_POLICY_META.eligiblePortCount).toBe(65);
   expect(VISA_POLICY_META.provinceLevelRegionCount).toBe(24);
-  expect(VISA_POLICY_META.policyVersion).toBe("2026-07-19-v1");
-  expect(VISA_POLICY_META.lastVerifiedAt).toBe("2026-07-19");
+  expect(VISA_POLICY_META.policyVersion).toBe("2026-12-29-v1");
+  expect(VISA_POLICY_META.lastVerifiedAt).toBe("2026-12-29");
   expect(VISA_POLICY_META.officialSourceUrls.length).toBeGreaterThan(0);
   expect(VISA_POLICY_META.officialSourceUrls.every((url) => /^https:\/\//.test(url))).toBe(true);
   expect(TRANSIT_PORTS.every((port) => /^https:\/\//.test(port.officialSourceUrl))).toBe(true);
@@ -248,7 +248,7 @@ test("analytics exposes only the four approved parameter keys", () => {
     result_category: "likely_240_hour_transit",
     step_number: 3,
     interaction_type: "complete",
-    policy_version: "2026-07-19-v1",
+    policy_version: "2026-12-29-v1",
     nationality: "US",
     nationalityIso2: "US",
     passport_type: "ordinary",
@@ -264,7 +264,7 @@ test("analytics exposes only the four approved parameter keys", () => {
     result_category: "likely_240_hour_transit",
     step_number: 3,
     interaction_type: "complete",
-    policy_version: "2026-07-19-v1",
+    policy_version: "2026-12-29-v1",
   });
   expect(Object.keys(safe).sort()).toEqual([
     "interaction_type",
@@ -292,7 +292,7 @@ test("policy wording retains timing and final-decision safeguards", () => {
     "utf8",
   );
 
-  expect(VISA_POLICY_META.eligibleCountryCount).toBe(55);
+  expect(VISA_POLICY_META.eligibleCountryCount).toBe(57);
   expect(VISA_POLICY_META.eligiblePortCount).toBe(65);
   expect(VISA_POLICY_META.provinceLevelRegionCount).toBe(24);
   expect(evaluatorSource).toMatch(/published three-month minimum/i);

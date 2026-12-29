@@ -841,7 +841,7 @@ export function TransitEligibilityChecker() {
                 {
                   value: "other-valid",
                   label: "Other valid international travel document",
-                  detail: "The 240-hour route may still apply, but the 30-day unilateral policy requires an ordinary passport.",
+                  detail: "The current screening guidance specifies ordinary passports. Confirm other documents with the airline and immigration authority.",
                 },
                 {
                   value: "temporary-emergency",

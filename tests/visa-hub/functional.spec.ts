@@ -331,7 +331,7 @@ test("the screener exposes manual-review and policy-date outcomes without treati
   await restartChecker(page);
   await completeChecker(page, {
     nationality: "FR",
-    expectedEntryDate: "2027-01-10",
+    expectedEntryDate: "2029-01-10",
     origin: "JP",
     onward: "JP",
   });

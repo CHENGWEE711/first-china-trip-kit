@@ -23,6 +23,7 @@ import { TransitTimeCalculator } from "@/components/visa/TransitTimeCalculator";
 import { VisaActionLink } from "@/components/visa/VisaActionLink";
 import { VisaDocumentsChecklist } from "@/components/visa/VisaDocumentsChecklist";
 import { VisaHashFocus } from "@/components/visa/VisaHashFocus";
+import { VisaPolicyReviewNotice } from "@/components/visa/VisaPolicyReviewNotice";
 import { VisaHubAnalytics } from "@/components/visa/VisaHubAnalytics";
 import { VisaPolicyChoiceLink } from "@/components/visa/VisaPolicyChoiceLink";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
@@ -317,6 +318,7 @@ export default function VisaFreeTransitHubPage() {
                   Official sources used
                 </VisaActionLink>
               </div>
+              <VisaPolicyReviewNotice />
               <p className="mt-5 max-w-2xl border-l-2 border-ink/20 pl-4 text-sm leading-relaxed text-ink/58">
                 Immigration policies can change. This tool is for trip planning and does not guarantee admission. Final decisions are made by immigration inspection authorities at the port of entry.
               </p>
