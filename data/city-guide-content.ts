@@ -1,9 +1,10 @@
 import type { FAQ, LinkItem } from "@/data/faqs";
-import { getCityBySlug } from "@/data/cities";
+import { firstVisitContent } from "./city-first-visit";
 
 export type DetailedAttraction = {
   name: string;
   recommendedTime: string;
+  chineseName?: string;
   description: string;
 };
 
@@ -41,24 +42,28 @@ export const cityGuideContent: Record<string, CityGuideContent> = {
     topAttractionsDetailed: [
       {
         name: "The Bund",
+        chineseName: "外滩",
         recommendedTime: "1.5-2 hours",
         description:
           "Go near sunset if the sky is clear. Walk the riverside promenade, then cross to Pudong or take a short river cruise only if you want a second skyline angle.",
       },
       {
         name: "Yu Garden and Old City",
+        chineseName: "豫园、老城厢",
         recommendedTime: "2-3 hours",
         description:
           "A compact introduction to old Shanghai architecture, garden design, snack streets, and souvenir lanes. Arrive early or late to avoid the densest crowds.",
       },
       {
         name: "Former French Concession",
+        chineseName: "原法租界街区",
         recommendedTime: "Half day",
         description:
           "Plan this as a walking neighborhood rather than one sight. Fuxing Park, Wukang Road, Anfu Road, and local cafes make a strong low-pressure afternoon.",
       },
       {
         name: "Shanghai Museum East or Shanghai Museum",
+        chineseName: "上海博物馆东馆 / 上海博物馆",
         recommendedTime: "2-3 hours",
         description:
           "A good cultural anchor for rainy days or jet-lag recovery. Check whether timed reservations are required before going.",
@@ -145,7 +150,12 @@ export const cityGuideContent: Record<string, CityGuideContent> = {
 };
 
 export function getCityGuideContent(slug: string): CityGuideContent | undefined {
-  return cityGuideContent[slug] || createDefaultCityGuideContent(slug);
+  if (cityGuideContent[slug]) return cityGuideContent[slug];
+  const content = firstVisitContent[slug];
+  if (!content) return undefined;
+  return { ...content, relatedGuideSlugs: [
+    "how-to-pay-in-china-as-a-foreigner", "best-apps-for-traveling-in-china", "how-to-book-high-speed-trains-in-china",
+  ], officialSourceLinks: cityOfficialResources[slug] };
 }
 
 const cityOfficialResources: Record<string, LinkItem[]> = {
@@ -235,74 +245,3 @@ const cityOfficialResources: Record<string, LinkItem[]> = {
   ],
 };
 
-function createDefaultCityGuideContent(slug: string): CityGuideContent | undefined {
-  const city = getCityBySlug(slug);
-
-  if (!city) {
-    return undefined;
-  }
-
-  return {
-    whyVisit: [
-      `${city.cityName} is a strong first-trip stop for travelers interested in ${city.bestFor.slice(0, 3).join(", ").toLowerCase()}.`,
-      `The city works best when you keep the first day practical: payment check, Chinese hotel address, one easy meal, and one simple neighborhood plan.`,
-      `It pairs well with nearby high-speed rail routes when you confirm the exact station names and leave transfer buffer.`,
-    ],
-    bestAreasToStay: city.whereToStay,
-    topAttractionsDetailed: city.topAttractions.slice(0, 5).map((name) => ({
-      name,
-      recommendedTime: "1.5-3 hours",
-      description:
-        "Keep this stop flexible around weather, ticket rules, crowds, and your hotel location.",
-    })),
-    localFoodsDetailed: city.localFoods.slice(0, 5).map((food) => ({
-      name: food,
-      chineseName: "",
-      description:
-        "Save the Chinese name or a menu screenshot before ordering if translation or dietary needs matter.",
-    })),
-    arrivalTips: [
-      "Save your hotel Chinese name, full Chinese address, phone number, and nearest metro station before leaving the airport or railway station.",
-      "Check your payment app, mobile data, and translation app before your first taxi, metro ride, or restaurant meal.",
-      "If you arrive after a long flight or train ride, choose one nearby dinner and one easy walk instead of crossing the city immediately.",
-      ...city.transportTips.slice(0, 2),
-    ],
-    bookInAdvance: [
-      "Popular attractions, museums, or timed-entry tickets during weekends, holidays, and school breaks.",
-      "High-speed train tickets if this city is part of a multi-city route.",
-      "Hotels in practical districts near metro lines or railway stations during peak travel periods.",
-      "Special restaurants, transfers, or day trips if your schedule is short.",
-    ],
-    faq: [
-      {
-        question: `Is ${city.cityName} good for a first China trip?`,
-        answer: `${city.cityName} can work well for first-time visitors if it matches your interests and you prepare payment, mobile data, Chinese addresses, and station names before arrival.`,
-      },
-      {
-        question: `How many days should I spend in ${city.cityName}?`,
-        answer: `${city.recommendedDays} is a realistic first-visit range. Add more time if you want day trips, slower food plans, or buffer for jet lag and weather.`,
-      },
-      {
-        question: `Where should I stay in ${city.cityName}?`,
-        answer: `Choose a hotel near a useful metro line, central food area, or the railway station you actually need. Good first choices include ${city.whereToStay.slice(0, 2).join(" and ")}.`,
-      },
-      {
-        question: `What should I save in Chinese before visiting ${city.cityName}?`,
-        answer:
-          "Save your hotel address, main attractions, railway station, airport or arrival point, and one backup restaurant area in Chinese so taxi drivers, hotel staff, and map apps can help faster.",
-      },
-    ],
-    relatedGuideSlugs: [
-      "how-to-pay-in-china-as-a-foreigner",
-      "best-apps-for-traveling-in-china",
-      "how-to-book-high-speed-trains-in-china",
-    ],
-    officialSourceLinks: cityOfficialResources[slug] || [
-      {
-        label: "China Railway 12306",
-        href: "https://www.12306.cn/en/",
-        note: "Use for current railway schedules and ticket information.",
-      },
-    ],
-  };
-}

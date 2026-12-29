@@ -334,11 +334,8 @@ export const guideVisuals: Record<string, GuideVisuals> = {
 
 const beijingStreet = image("/images/cities/details/beijing-hutong-street.webp", "Pedestrians, scooters and traditional buildings on a Beijing hutong street", "pexels-32067787");
 const beijingMarket = image("/images/cities/details/beijing-hutong-market.webp", "Local market stalls and shoppers in a Beijing hutong", "pexels-32664322");
-const xianFood = image("/images/cities/details/xian-night-market.webp", "Food stall at a lively Xi'an night market", "pexels-34650024");
-const chengduFood = image("/images/cities/details/chengdu-food-vendor.webp", "Street food vendor serving fried snacks in Chengdu", "pexels-5404035");
 const chengduStreet = image("/images/cities/details/chengdu-street-transport.webp", "Delivery rider and local shops on a Chengdu street", "pexels-5412818");
 const suzhouCanal = image("/images/cities/details/suzhou-canal-lanterns.webp", "Traditional houses and red lanterns beside a canal in Suzhou", "pexels-36466099");
-const suzhouFood = image("/images/cities/details/suzhou-street-food.webp", "Street food vendor serving customers in a Suzhou alley", "pexels-19954017");
 
 const phaseDGuangzhouHero = image(
   "/images/cities/phase-d/guangzhou-pearl-river-hero.webp",
@@ -381,13 +378,6 @@ const phaseDShenzhenCard = image(
   "phase-d-pexels-shenzhen-modern-architecture",
   "Contemporary public architecture reinforces Shenzhen's design-forward identity.",
   "center 48%",
-);
-const phaseDShenzhenFood = image(
-  "/images/cities/phase-d/shenzhen-chaoshan-hot-pot.webp",
-  "Beef and vegetables arranged around a Chaoshan-style hot pot",
-  "phase-d-unsplash-shenzhen-chaoshan-hot-pot",
-  "Chaoshan beef hot pot is one of the Greater Bay Area foods listed for Shenzhen.",
-  "center 52%",
 );
 const phaseDShenzhenTransport = image(
   "/images/cities/phase-d/shenzhen-metro.webp",
@@ -520,15 +510,23 @@ const transitZhujiajiao = image(
   "center 48%",
 );
 
+const shanghaiDishPhoto = image("/images/cities/phase-3/shanghai-xiaolongbao.webp", "Xiaolongbao soup dumplings served in a bamboo steamer", "phase-3-shanghai-xiaolongbao", "Xiaolongbao, illustrated by a photo of the dish taken in Taipei; not a Shanghai restaurant.");
+const beijingDishPhoto = image("/images/cities/phase-3/beijing-peking-duck.webp", "Sliced Peking duck and traditional condiments in Beijing", "phase-3-beijing-peking-duck", "Peking duck at Bianyifang, Beijing.");
+const xianDishPhoto = image("/images/cities/phase-3/xian-roujiamo.webp", "Roujiamo meat-filled flatbread in Xi'an", "phase-3-xian-roujiamo", "Roujiamo in Xi'an.");
+const hangzhouDishPhoto = image("/images/cities/phase-3/hangzhou-dongpo-pork.webp", "Dongpo pork, a traditional Hangzhou braised pork dish", "phase-3-hangzhou-dongpo-pork", "Dongpo pork, a traditional Hangzhou dish.");
+const suzhouDishPhoto = image("/images/cities/phase-3/suzhou-squirrel-fish.webp", "Squirrel-shaped mandarin fish served in a restaurant in Suzhou old town", "phase-3-suzhou-squirrel-fish", "Squirrel-shaped fish served in Suzhou old town.");
+const chengduDishPhoto = image("/images/cities/phase-3/chengdu-sichuan-hot-pot.webp", "Diners gathered around a table at a hot pot dinner in Chengdu", "phase-3-chengdu-sichuan-hot-pot", "A hot pot dinner in Chengdu, photographed in 2019.");
+const shenzhenDishPhoto = image("/images/cities/phase-3/shenzhen-chaoshan-beef-hot-pot.webp", "Chaoshan beef hot pot with thinly sliced meat and vegetables", "phase-3-shenzhen-chaoshan-beef-hot-pot", "Chaoshan beef hot pot, a regional dish widely available in Shenzhen; illustrative dish photo.");
+
 export const destinationVisuals: Record<string, DestinationVisuals> = {
-  shanghai: { cardImage: shanghaiStreet, heroImage: cityImages.shanghai, attractionImages: [easternChinaYuGarden, shanghaiStreet], foodImage: foodStall, transportImage: editorialImages.station },
-  beijing: { cardImage: beijingStreet, heroImage: beijingFourDayHero, attractionImages: [cityImages.beijing, beijingFourDaySummerPalace], foodImage: beijingMarket, transportImage: editorialImages.station },
-  xian: { cardImage: beijingXianFiveDayCard, heroImage: beijingXianFiveDayHero, attractionImages: [cityImages.xian, beijingXianFiveDayTerracottaPit], foodImage: xianFood, transportImage: editorialImages.transport },
-  chengdu: { cardImage: chengduStreet, heroImage: cityImages.chengdu, attractionImages: [cityImages.chengdu, chengduStreet], foodImage: chengduFood, transportImage: editorialImages.transport },
-  hangzhou: { cardImage: longjingTeaFields, heroImage: easternChinaSevenDayHero, attractionImages: [transitWestLake, longjingTeaFields], foodImage: longjingTeaFields, transportImage: editorialImages.transport },
-  suzhou: { cardImage: easternChinaSevenDayCard, heroImage: phaseDSuzhouHero, attractionImages: [suzhouCanal, cityImages.suzhou], foodImage: suzhouFood, transportImage: editorialImages.transport },
+  shanghai: { cardImage: shanghaiStreet, heroImage: cityImages.shanghai, attractionImages: [easternChinaYuGarden, shanghaiStreet, cityImages.shanghai], foodImage: shanghaiDishPhoto, transportImage: editorialImages.station },
+  beijing: { cardImage: beijingStreet, heroImage: beijingFourDayHero, attractionImages: [cityImages.beijing, classicChinaDay3, beijingFourDaySummerPalace], foodImage: beijingDishPhoto, transportImage: editorialImages.station },
+  xian: { cardImage: beijingXianFiveDayCard, heroImage: beijingXianFiveDayHero, attractionImages: [beijingXianFiveDayTerracottaPit, cityImages.xian, beijingXianFiveDayHero], foodImage: xianDishPhoto, transportImage: editorialImages.transport },
+  chengdu: { cardImage: chengduStreet, heroImage: cityImages.chengdu, attractionImages: [cityImages.chengdu, chengduStreet], foodImage: chengduDishPhoto, transportImage: editorialImages.transport },
+  hangzhou: { cardImage: longjingTeaFields, heroImage: easternChinaSevenDayHero, attractionImages: [transitWestLake, longjingTeaFields], foodImage: hangzhouDishPhoto, transportImage: editorialImages.transport },
+  suzhou: { cardImage: easternChinaSevenDayCard, heroImage: phaseDSuzhouHero, attractionImages: [suzhouCanal, cityImages.suzhou], foodImage: suzhouDishPhoto, transportImage: editorialImages.transport },
   guangzhou: { cardImage: phaseDGuangzhouCard, heroImage: phaseDGuangzhouHero, attractionImages: [phaseDGuangzhouHero, phaseDGuangzhouCard], foodImage: phaseDGuangzhouFood, transportImage: phaseDGuangzhouTransport },
-  shenzhen: { cardImage: phaseDShenzhenCard, heroImage: phaseDShenzhenHero, attractionImages: [phaseDShenzhenCard, cityImages.shenzhen], foodImage: phaseDShenzhenFood, transportImage: phaseDShenzhenTransport },
+  shenzhen: { cardImage: phaseDShenzhenCard, heroImage: phaseDShenzhenHero, attractionImages: [phaseDShenzhenCard, cityImages.shenzhen], foodImage: shenzhenDishPhoto, transportImage: phaseDShenzhenTransport },
 };
 
 export type HomeCitySlide = {
@@ -599,3 +597,4 @@ export const itineraryVisuals: Record<string, ItineraryVisuals> = {
     dailyImages: [airport, cityImages.shanghai, shanghaiStreet, train, longjingTeaFields, transitWestLake, suzhouCanal, transitPudongSkyline, transitZhujiajiao, classicChinaDay10],
   },
 };
+
