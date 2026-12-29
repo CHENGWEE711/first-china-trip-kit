@@ -1,8 +1,8 @@
 import { AffiliateCard } from "@/components/AffiliateCard";
 import { AffiliateDisclosureNote } from "@/components/AffiliateDisclosureNote";
-import { getAffiliatePartner, getKlookCityAffiliateUrl } from "@/config/affiliate";
+import { getAffiliatePartner, getKlookCityAffiliateUrl, resolveAffiliateUrl } from "@/config/affiliate";
 
-const supportedCities = new Set(["beijing", "shanghai", "xian", "chengdu"]);
+const supportedCities = new Set(["beijing", "shanghai", "xian", "chengdu", "hangzhou", "suzhou", "guangzhou", "shenzhen"]);
 
 export function CityPlanYourStay({ cityName, citySlug }: { cityName: string; citySlug: string }) {
   if (!supportedCities.has(citySlug)) return null;
@@ -10,9 +10,8 @@ export function CityPlanYourStay({ cityName, citySlug }: { cityName: string; cit
   const campaign = `${citySlug}_city_kit_planning`;
   const sourcePage = `/city-kits/${citySlug}`;
   const klookCityAffiliateUrl = getKlookCityAffiliateUrl(citySlug);
-  const hasEnabledPartner = ["booking", "klook", "airalo"].some((partner) =>
-    getAffiliatePartner(partner as "booking" | "klook" | "airalo").enabled,
-  );
+  const hasEnabledPartner = Boolean(resolveAffiliateUrl("klook", klookCityAffiliateUrl)) || getAffiliatePartner("booking").enabled || getAffiliatePartner("airalo").enabled;
+  if (!hasEnabledPartner) return null;
 
   return (
     <section className="bg-mist px-4 py-12">
@@ -28,7 +27,7 @@ export function CityPlanYourStay({ cityName, citySlug }: { cityName: string; cit
         {hasEnabledPartner ? (
           <AffiliateDisclosureNote className="mt-4 max-w-3xl" />
         ) : null}
-        <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           <AffiliateCard
             partner="booking"
             title={`Where to stay in ${cityName}`}
@@ -41,23 +40,11 @@ export function CityPlanYourStay({ cityName, citySlug }: { cityName: string; cit
           <AffiliateCard
             partner="klook"
             affiliateUrl={klookCityAffiliateUrl}
-            title="Tours & tickets"
-            label={`Browse ${cityName} Tours & Tickets`}
-            description="Compare attraction tickets and guided experiences that fit your daily route and booking requirements."
+            title="Tours, tickets & transfers"
+            label={klookCityAffiliateUrl ? "Browse "+cityName+" Options" : "Browse Klook Activities"}
+            description={"Compare attraction tickets, guided experiences and transfers for "+cityName+". "+(klookCityAffiliateUrl ? "Check the actual listing and cancellation terms." : "This opens Klook; search for your city and check the actual listing.")}
             offerType="attraction_tickets"
-            offerName={`${cityName} tours and attraction tickets`}
-            campaign={campaign}
-            placement="city_plan_your_stay"
-            sourcePage={sourcePage}
-          />
-          <AffiliateCard
-            partner="klook"
-            affiliateUrl={klookCityAffiliateUrl}
-            title="Airport transfers"
-            label="Check Airport Transfer Options"
-            description="Review pickup details, luggage limits, cancellation terms, and your exact arrival terminal before booking."
-            offerType="airport_transfer"
-            offerName={`${cityName} airport transfer options`}
+            offerName={cityName+" tours and transfers"}
             campaign={campaign}
             placement="city_plan_your_stay"
             sourcePage={sourcePage}
@@ -76,3 +63,4 @@ export function CityPlanYourStay({ cityName, citySlug }: { cityName: string; cit
     </section>
   );
 }
+
