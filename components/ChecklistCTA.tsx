@@ -1,5 +1,5 @@
 import { FileCheck2 } from "lucide-react";
-import { ButtonLink } from "@/components/ButtonLink";
+import { ProductActionButton } from "@/components/ProductActionButton";
 
 type ChecklistCTAProps = {
   eyebrow?: string;
@@ -33,12 +33,12 @@ export function ChecklistCTA({
             <li>Food basics and emergency phrases in one place</li>
           </ul>
           <div className="mt-5">
-            <ButtonLink href="/thank-you" variant="secondary">
-              Get the Free China First Trip Checklist
-            </ButtonLink>
+            <ProductActionButton canBuy download href="/china-first-time-visitor-checklist.pdf" productId="china-first-trip-checklist" placement="editorial_checklist_cta" eventNames={["checklist_download_clicked"]} label="Get the Free China First Trip Checklist" className="!bg-paper !text-ink hover:!bg-mist" />
+            <p className="mt-2 text-xs text-white/70">Free PDF. No email required.</p>
           </div>
         </div>
       </div>
     </section>
   );
 }
+

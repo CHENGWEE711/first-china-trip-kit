@@ -28,7 +28,7 @@ export function RouteMatcher() {
           trackEvent("itinerary_match_submitted", {days,interest,budget_band:budget,include_transit:includeTransit,route_count:matchRoutes(next).length});
         }}>
           <div className="grid gap-4 md:grid-cols-3">
-            <label className="text-sm font-bold text-ink">Days in China<select className={selectClass} value={days} onChange={e=>setDays(Number(e.target.value))}>{[1,2,3,4,5,7,10,14,21].map(d=><option key={d} value={d}>{d} days</option>)}</select></label>
+            <label className="text-sm font-bold text-ink">Days in China<select className={selectClass} value={days} onChange={e=>setDays(Number(e.target.value))}>{[1,2,3,4,5,7,10,14,21].map(d=><option key={d} value={d}>{d} {d === 1 ? "day" : "days"}</option>)}</select></label>
             <label className="text-sm font-bold text-ink">Main interest<select className={selectClass} value={interest} onChange={e=>setInterest(e.target.value as Interest)}>
               <option value="any">Open to anything</option><option value="history">History & landmarks</option><option value="food">Food & local life</option><option value="modern">Modern cities</option><option value="nature">Gardens & nature</option><option value="rail">High-speed rail</option><option value="relaxed">A more relaxed pace</option>
             </select></label>
@@ -43,7 +43,7 @@ export function RouteMatcher() {
           <h3 className="font-bold text-ink">{matches.length ? matches.length+" matching "+(matches.length===1?"route":"routes")+" · showing up to 3" : "No matching route yet"}</h3>
           {matches.length===0 ? <p className="mt-2 text-sm text-ink/75">Try more days, another interest or a higher budget. You can still compare all seven routes below.</p> : <div className="mt-3 grid gap-3">
             {matches.slice(0,3).map(p=><div key={p.slug} className="rounded-lg bg-paper p-4 sm:flex sm:items-center sm:gap-5">
-              <div className="flex-1"><p className="text-sm font-semibold text-jade">{p.days} days · {p.pace}</p><h4 className="mt-1 text-lg font-bold text-ink">{p.title}</h4><p className="mt-1 text-sm text-ink/70">{p.stops.map(s=>cityNames[s]).join(" → ")}</p><p className="mt-2 text-sm text-ink">{p.bestFor}</p><p className="mt-1 text-sm text-ink/70">{p.tradeoff}</p><p className="mt-2 font-semibold text-ink">{usd(p.range[0])}–{usd(p.range[1])} / person{selection.budget!==null && selection.budget<p.range[1] && <span className="ml-2 text-sm font-normal text-ember">May exceed your budget</span>}</p></div>
+              <div className="min-w-0 flex-1"><p className="text-sm font-semibold text-jade">{p.days} days · {p.pace}</p><h4 className="mt-1 text-lg font-bold text-ink">{p.title}</h4><p className="mt-1 text-sm text-ink/70">{p.stops.map(s=>cityNames[s]).join(" → ")}</p><p className="mt-2 text-sm text-ink">{p.bestFor}</p><p className="mt-1 text-sm text-ink/70">{p.tradeoff}</p><p className="mt-2 font-semibold text-ink">{usd(p.range[0])}–{usd(p.range[1])} / person{selection.budget!==null && selection.budget<p.range[1] && <span className="mt-1 block text-sm font-normal text-ember">May exceed your budget</span>}</p></div>
               <TrackedLink href={"/itinerary-kits/"+p.slug} eventName="itinerary_match_route_clicked" eventParams={{itinerary_slug:p.slug}} className="mt-4 inline-flex min-h-11 items-center gap-2 font-bold text-jade hover:underline sm:mt-0">View itinerary <ArrowRight size={16} aria-hidden="true"/></TrackedLink>
             </div>)}
           </div>}

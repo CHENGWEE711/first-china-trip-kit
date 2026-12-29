@@ -69,7 +69,7 @@ export default function CityKitsPage() {
           {kitCities.map((city, index) => { const image = city.cardImage; const meta = cityKitMeta[city.slug]; const profile = cityProfiles[city.slug]; return (
             <article key={city.id} className="group border-b border-ink/12 pb-9">
               <Link href={`/city-kits/${city.slug}`} className="block overflow-hidden rounded-lg"><div className="relative aspect-[3/2]"><Image src={image.src} alt={image.alt} fill priority={index === 0} loading={index === 0 ? "eager" : "lazy"} sizes="(min-width: 768px) 50vw, 100vw" style={{ objectPosition: image.position }} className="object-cover transition duration-500 group-hover:scale-[1.025]" /></div></Link>
-              <div className="mt-5 flex items-baseline justify-between gap-4 border-b border-ink/10 pb-4">
+              <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 border-b border-ink/10 pb-4">
                 <h2 className="text-3xl leading-tight md:text-4xl">{city.cityName} <span className="ml-1 text-lg text-ink/45">{city.chineseName}</span></h2>
                 <p className="shrink-0 text-sm font-bold text-ember">{city.recommendedDays}</p>
               </div>

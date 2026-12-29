@@ -19,8 +19,9 @@ export function TripPreparationCTA({slug}:{slug:string}) {
           <p className="mt-2 text-sm text-ink/70">Detailed printable setup cards, payment troubleshooting and practical offline backups.</p>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <TrackedLink href="/store#preview-pages" eventName="itinerary_paid_guide_preview_clicked" eventParams={{itinerary_slug:slug}} className="inline-flex min-h-11 items-center font-bold text-jade underline">Preview guide</TrackedLink>
-            {payhipUrls.paymentGuide && <ProductActionButton canBuy href={payhipUrls.paymentGuide} isExternal price="$7" productId="china-payment-apps-setup-guide" placement={placement} analyticsParams={{itinerary_slug:slug}} eventNames={["payment_apps_guide_buy_clicked"]} label="Get the $7 guide" className="inline-flex min-h-11 items-center rounded-md bg-ember px-4 py-2 font-bold text-white hover:bg-ember-hover"/>}
+            {payhipUrls.paymentGuide && <ProductActionButton canBuy href={payhipUrls.paymentGuide} isExternal price="$7" productId="china-payment-apps-setup-guide" placement={placement} analyticsParams={{itinerary_slug:slug}} eventNames={["payment_apps_guide_buy_clicked","payment_guide_buy_clicked"]} label="Get the $7 guide" className="inline-flex min-h-11 items-center rounded-md bg-ember px-4 py-2 font-bold text-white hover:bg-ember-hover"/>}
           </div>
+          {!payhipUrls.paymentGuide && <p className="mt-2 text-xs text-ink/65">Checkout is temporarily unavailable. The preview is still free.</p>}
         </div>
       </div>
     </section>
