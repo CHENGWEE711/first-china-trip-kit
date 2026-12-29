@@ -160,13 +160,13 @@ export default async function CityKitDetailPage({ params }: PageProps) {
       <article>
         <header className="relative isolate min-h-[460px] md:min-h-[560px] overflow-hidden bg-ink text-white">
           <Image src={city.heroImage.src} alt={city.heroImage.alt} fill priority loading="eager" sizes="100vw" style={{ objectPosition: city.heroImage.position }} className="object-cover" />
-          <div className="absolute inset-0 bg-ink/52" />
+          <div aria-hidden="true" className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(10,26,22,.86) 0%, rgba(10,26,22,.70) 48%, rgba(10,26,22,.25) 100%), linear-gradient(0deg, rgba(10,26,22,.58), transparent 75%)" }} />
           <div className="editorial-container relative flex min-h-[460px] md:min-h-[560px] items-end py-14">
             <div className="max-w-3xl">
-              <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-2 text-sm text-white/72"><Link href="/city-kits" className="underline decoration-white/30 underline-offset-4 hover:text-white">Destinations</Link><span aria-hidden="true">/</span><span>{city.cityName}</span></nav>
+              <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-2 text-sm text-white/90"><Link href="/city-kits" className="underline decoration-white/30 underline-offset-4 hover:text-white">Destinations</Link><span aria-hidden="true">/</span><span>{city.cityName}</span></nav>
               <p className="mb-3 text-sm font-bold uppercase tracking-widest text-mist">First-trip destination guide · {city.chineseName}</p>
               <h1 className="text-4xl leading-[1.06] sm:text-5xl text-white md:text-6xl">{meta.kitTitle}</h1>
-              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/82">{city.intro}</p>
+              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/90">{city.intro}</p>
               <a href="#city-itinerary" className="mt-7 inline-flex min-h-11 items-center justify-center rounded-md bg-ember px-5 py-3 font-bold text-white hover:bg-ember-hover">See the day-by-day plan</a>
               <a href="#city-videos" className="ml-0 mt-3 inline-flex min-h-11 items-center rounded-md border border-white/65 bg-ink/25 px-5 py-3 font-bold text-white hover:bg-ink/50 sm:ml-3">Watch real travel videos</a>
             </div>
@@ -219,7 +219,7 @@ export default async function CityKitDetailPage({ params }: PageProps) {
             </Section>
 
             <Section title="Top attractions" id="city-attractions">
-              <div className="mb-5 grid gap-3 sm:grid-cols-2">{city.attractionImages.map(image => <CityPhoto key={image.src} image={image} />)}</div>
+              <div className={`mb-5 grid gap-3 ${city.attractionImages.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>{city.attractionImages.map(image => <CityPhoto key={image.src} image={image} />)}</div>
               <ul className="grid gap-3">
                 {(content?.topAttractionsDetailed || city.topAttractions.map((name) => ({
                   name,
@@ -256,24 +256,27 @@ export default async function CityKitDetailPage({ params }: PageProps) {
               </ul>
             </CityStory> : null}
 
-            {city.transportImage ? <CityStory id="city-arrival" title="Where to stay & getting around" eyebrow="Sleep and move" image={city.transportImage} reverse>
-              <h3 className="text-lg font-bold text-ink">Best bases</h3>
-              <ul className="mt-3 grid gap-3">{(content?.bestAreasToStay || city.whereToStay).slice(0, 3).map((area) => <li key={area} className="border-l-2 border-ember/35 pl-3">{area}</li>)}</ul>
-              <h3 className="mt-6 text-lg font-bold text-ink">Transport</h3>
-              <ul className="mt-3 grid gap-3">{city.transportTips.slice(0, 3).map((tip) => <li key={tip} className="border-l-2 border-ember/35 pl-3">{tip}</li>)}</ul>
-            </CityStory> : null}
-
-            {content?.arrivalTips ? (
-              <Section title="Arrival and transfer troubleshooting">
-                <ul className="grid gap-3">
-                  {content.arrivalTips.map((tip) => (
-                    <li key={tip} className="border-l-2 border-ember/35 pl-3">
-                      {tip}
-                    </li>
-                  ))}
-                </ul>
-              </Section>
-            ) : null}
+            <Section title="Arrival, where to stay & getting around" id="city-arrival">
+              <div className="grid gap-5 md:grid-cols-2">
+                <div>
+                  <h3 className="text-lg font-bold text-ink">Best bases</h3>
+                  <ul className="mt-3 grid gap-3">{(content?.bestAreasToStay || city.whereToStay).slice(0, 3).map((area) => <li key={area} className="border-l-2 border-ember/35 pl-3">{area}</li>)}</ul>
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold text-ink">Getting around</h3>
+                  <ul className="mt-3 grid gap-3">{city.transportTips.slice(0, 3).map((tip) => <li key={tip} className="border-l-2 border-ember/35 pl-3">{tip}</li>)}</ul>
+                </div>
+              </div>
+              {content?.arrivalTips ? <div className="mt-5 rounded-lg bg-mist/60 p-4 sm:p-5">
+                <div className={city.transportImage && ["guangzhou", "shenzhen"].includes(city.slug) ? "grid gap-5 md:grid-cols-2" : ""}>
+                  <div>
+                    <h3 className="text-lg font-bold text-ink">From the airport or railway station</h3>
+                    <ul className="mt-3 grid gap-3">{content.arrivalTips.map(tip => <li key={tip} className="border-l-2 border-jade/40 pl-3">{tip}</li>)}</ul>
+                  </div>
+                  {city.transportImage && ["guangzhou", "shenzhen"].includes(city.slug) ? <CityPhoto image={city.transportImage} /> : null}
+                </div>
+              </div> : null}
+            </Section>
 
             {content?.bookInAdvance ? (
               <Section title="What to book in advance">
@@ -291,31 +294,19 @@ export default async function CityKitDetailPage({ params }: PageProps) {
 
             <Section title="Useful Chinese addresses" id="city-addresses">
               <p className="mb-4">Copy a Chinese destination into your map or ride-hailing app, or show it to your driver. Verify the exact entrance before travel.</p>
-              <div className="grid gap-3">
+              <div className="grid gap-3 sm:grid-cols-2">
                 {city.usefulChineseAddresses.map((address) => {
-                  const derivedChineseName =
-                    address.chineseName || address.chinese.split(" ").filter(Boolean).at(-1) || address.chinese;
-
+                  const chineseName = address.chineseName || address.chinese.split(" ").filter(Boolean).at(-1) || address.chinese;
                   return (
-                  <div key={address.label} className="rounded-md bg-sand p-4">
-                    <p className="text-sm font-bold uppercase text-ember">English name</p>
-                    <p className="font-bold text-ink">{address.englishName || address.label}</p>
-                    <p className="mt-3 text-sm font-bold uppercase text-ember">Chinese name</p>
-                    <p className="mt-1 text-lg font-semibold text-ink">
-                      {derivedChineseName}
-                    </p>
-                    <p className="mt-3 text-sm font-bold uppercase text-ember">Chinese address</p>
-                    <p className="mt-1 mb-3">{address.chineseAddress || address.chinese}</p>
-                    <CopyChineseAddress address={address.chineseAddress || address.chinese} label={address.label} />
-                    <p className="mt-3 text-sm font-bold uppercase text-ember">Best use case</p>
-                    <p className="mt-1">
-                      {address.bestUseCase || "Use this saved address for taxis, maps, or hotel staff when planning the day."}
-                    </p>
-                    <p className="mt-3 text-sm font-bold uppercase text-ember">Taxi or metro note</p>
-                    <p className="mt-1">
-                      {address.taxiOrMetroNote || address.english}
-                    </p>
-                  </div>
+                    <div key={address.label} className="flex min-w-0 flex-col rounded-md border border-ink/10 bg-sand p-4">
+                      <h3 className="font-bold text-ink">{address.englishName || address.label}</h3>
+                      <p className="mt-1 text-lg font-semibold text-ink" lang="zh-CN">{chineseName}</p>
+                      <p className="mt-2 text-sm text-ink/70" lang="zh-CN">{address.chineseAddress || address.chinese}</p>
+                      <p className="mt-1 text-xs text-ink/65">{address.english}</p>
+                      {address.bestUseCase ? <p className="mt-2 text-sm">{address.bestUseCase}</p> : null}
+                      {address.taxiOrMetroNote ? <p className="mt-1 text-sm">{address.taxiOrMetroNote}</p> : null}
+                      <div className="mt-auto pt-3"><CopyChineseAddress address={address.chineseAddress || address.chinese} label={address.label} /></div>
+                    </div>
                   );
                 })}
               </div>
@@ -391,7 +382,7 @@ export default async function CityKitDetailPage({ params }: PageProps) {
           <div>
             <p className="mb-2 text-sm font-bold uppercase text-mist">Printable setup help</p>
             <h2 className="text-3xl font-bold leading-tight">Need payment and app backup cards?</h2>
-            <p className="mt-3 max-w-3xl text-base leading-relaxed text-white/72">
+            <p className="mt-3 max-w-3xl text-base leading-relaxed text-white/90">
               The China Payment & Apps Setup Guide gives you printable checklists,
               payment failure backup steps, app stack notes, and taxi or checkout
               phrase cards before your first day in China.

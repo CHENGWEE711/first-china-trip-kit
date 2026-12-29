@@ -515,7 +515,7 @@ const beijingDishPhoto = image("/images/cities/phase-3/beijing-peking-duck.webp"
 const xianDishPhoto = image("/images/cities/phase-3/xian-roujiamo.webp", "Roujiamo meat-filled flatbread in Xi'an", "phase-3-xian-roujiamo", "Roujiamo in Xi'an.");
 const hangzhouDishPhoto = image("/images/cities/phase-3/hangzhou-dongpo-pork.webp", "Dongpo pork, a traditional Hangzhou braised pork dish", "phase-3-hangzhou-dongpo-pork", "Dongpo pork, a traditional Hangzhou dish.");
 const suzhouDishPhoto = image("/images/cities/phase-3/suzhou-squirrel-fish.webp", "Squirrel-shaped mandarin fish served in a restaurant in Suzhou old town", "phase-3-suzhou-squirrel-fish", "Squirrel-shaped fish served in Suzhou old town.");
-const chengduDishPhoto = image("/images/cities/phase-3/chengdu-sichuan-hot-pot.webp", "Sichuan hot pot meal with ingredients on the table in Chengdu", "phase-3-chengdu-sichuan-hot-pot", "A hot pot dinner in Chengdu, photographed in 2019.");
+const chengduDishPhoto = image("/images/cities/phase-3/chengdu-sichuan-hot-pot.webp", "Diners gathered around a table at a hot pot dinner in Chengdu", "phase-3-chengdu-sichuan-hot-pot", "A hot pot dinner in Chengdu, photographed in 2019.");
 const shenzhenDishPhoto = image("/images/cities/phase-3/shenzhen-chaoshan-beef-hot-pot.webp", "Chaoshan beef hot pot with thinly sliced meat and vegetables", "phase-3-shenzhen-chaoshan-beef-hot-pot", "Chaoshan beef hot pot, a regional dish widely available in Shenzhen; illustrative dish photo.");
 
 export const destinationVisuals: Record<string, DestinationVisuals> = {
