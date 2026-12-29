@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Clock3, Gauge, MapPin } from "lucide-react";
+import { ArrowRight, Clock3, Gauge, MapPin, Play } from "lucide-react";
 import { getCityBySlug } from "@/data/cities";
 import { cityKitMeta, cityKitSlugs } from "@/data/kits";
 import { buildMetadata } from "@/lib/seo";
@@ -49,10 +49,10 @@ export default function CityKitsPage() {
         <div className="editorial-container grid gap-8 py-14 lg:grid-cols-[1fr_0.72fr] lg:items-end lg:py-20">
           <div>
             <p className="text-sm font-bold uppercase tracking-widest text-ember">Eight distinct first-trip bases</p>
-            <h1 className="mt-3 max-w-4xl text-5xl leading-[1.04] md:text-6xl">Choose a China city by the trip you actually want</h1>
+            <h1 className="mt-3 max-w-4xl text-5xl leading-[1.04] md:text-6xl">Find your first China destination</h1>
           </div>
           <div className="border-l-2 border-ember pl-5">
-            <p className="text-lg leading-relaxed text-ink/68">Compare city character, realistic stay length and the one logistics issue to plan before you add a destination to your route.</p>
+            <p className="text-lg leading-relaxed text-ink/68">Compare eight cities by experience, stay length and transport needs. Watch real travel videos before deciding.</p>
             <Link href="/start-here#choose-your-cities" className="mt-4 inline-flex min-h-11 items-center gap-2 font-bold text-ember">See when city choice fits the planning sequence <ArrowRight aria-hidden="true" size={17} /></Link>
           </div>
         </div>
@@ -78,9 +78,10 @@ export default function CityKitsPage() {
                 <div><dt className="font-bold uppercase tracking-wide text-ink/45">Best use</dt><dd className="mt-1 text-ink/70">{profile.bestUse}</dd></div>
                 <div><dt className="font-bold uppercase tracking-wide text-ink/45">Plan around</dt><dd className="mt-1 text-ink/70">{profile.watchFor}</dd></div>
               </dl>
-              <div className="mt-5 flex items-center justify-between gap-4">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
                 <p className="text-sm font-semibold text-jade">{meta.difficultyLevel} first-trip logistics</p>
                 <Link href={`/city-kits/${city.slug}`} className="inline-flex min-h-11 items-center gap-2 font-bold text-ink transition group-hover:text-ember">Open {city.cityName} guide <ArrowRight aria-hidden="true" size={18} /></Link>
+                <Link href={`/city-kits/${city.slug}#city-videos`} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-jade hover:underline"><Play aria-hidden="true" size={16} /> Watch travel videos</Link>
               </div>
             </article>
           ); })}

@@ -69,7 +69,7 @@ export function Header() {
           />
           <span className="text-base sm:text-lg">{siteConfig.name}</span>
         </Link>
-        <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-1 xl:flex">
           {navItems.map((item) => {
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={`border-b-2 px-3 py-[21px] text-sm font-semibold transition ${active ? "border-ember text-ink" : "border-transparent text-ink/66 hover:border-ink/20 hover:text-ink"}`}>{item.label}</Link>;
@@ -80,19 +80,19 @@ export function Header() {
             href="/#free-checklist"
             eventName="checklist_opened"
             eventParams={{ item_name: "Free China First Trip Checklist", section: "header" }}
-            className="hidden min-h-11 items-center rounded-md bg-ember px-4 py-2 text-sm font-semibold text-white transition hover:bg-ember-hover xl:inline-flex"
+            className="hidden min-h-11 items-center rounded-md bg-ember px-4 py-2 text-sm font-semibold text-white transition hover:bg-ember-hover min-[1400px]:inline-flex"
           >
             Get the Free Checklist
           </TrackedLink>
-          <button ref={menuButtonRef} type="button" className="grid h-11 w-11 place-items-center rounded-md border border-ink/15 text-ink transition hover:border-ember/40 hover:text-ember focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 lg:hidden" aria-label={open ? "Close navigation menu" : "Open navigation menu"} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => open ? closeMenu() : setOpen(true)}>
+          <button ref={menuButtonRef} type="button" className="grid h-11 w-11 place-items-center rounded-md border border-ink/15 text-ink transition hover:border-ember/40 hover:text-ember focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 xl:hidden" aria-label={open ? "Close navigation menu" : "Open navigation menu"} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => open ? closeMenu() : setOpen(true)}>
             {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </button>
         </div>
       </div>
       {open ? (
         <>
-          <button type="button" aria-label="Close navigation menu overlay" onClick={() => closeMenu()} className="fixed inset-x-0 bottom-0 top-16 z-30 bg-ink/45 lg:hidden" />
-          <nav ref={mobileNavRef} id="mobile-navigation" aria-label="Mobile navigation" className="fixed inset-x-0 top-16 z-40 max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ink/10 bg-paper px-4 pb-[max(24px,env(safe-area-inset-bottom))] pt-4 shadow-editorial lg:hidden">
+          <button type="button" aria-label="Close navigation menu overlay" onClick={() => closeMenu()} className="fixed inset-x-0 bottom-0 top-16 z-30 bg-ink/45 xl:hidden" />
+          <nav ref={mobileNavRef} id="mobile-navigation" aria-label="Mobile navigation" className="fixed inset-x-0 top-16 z-40 max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ink/10 bg-paper px-4 pb-[max(24px,env(safe-area-inset-bottom))] pt-4 shadow-editorial xl:hidden">
           <div className="editorial-container grid gap-1">
             {navItems.map((item) => {
               const active = pathname === item.href || pathname.startsWith(`${item.href}/`);

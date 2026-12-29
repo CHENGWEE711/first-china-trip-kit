@@ -1,3 +1,4 @@
+import { CityVideoLinks } from "@/components/CityVideoLinks";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -145,6 +146,7 @@ export default async function CityKitDetailPage({ params }: PageProps) {
               <h1 className="text-5xl leading-[1.06] text-white md:text-6xl">{meta.kitTitle}</h1>
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/82">{city.intro}</p>
               <a href="#city-plan" className="mt-7 inline-flex min-h-11 items-center justify-center rounded-md bg-ember px-5 py-3 font-bold text-white hover:bg-ember-hover">Build your {city.cityName} plan</a>
+              <a href="#city-videos" className="ml-0 mt-3 inline-flex min-h-11 items-center rounded-md border border-white/65 bg-ink/25 px-5 py-3 font-bold text-white hover:bg-ink/50 sm:ml-3">Watch real travel videos</a>
             </div>
           </div>
         </header>
@@ -178,6 +180,8 @@ export default async function CityKitDetailPage({ params }: PageProps) {
               <p>{city.intro}</p>
               {content?.whyVisit ? <ul className="mt-4 grid gap-3">{content.whyVisit.slice(0, 3).map((reason) => <li key={reason} className="border-l-2 border-ember/35 pl-3">{reason}</li>)}</ul> : null}
             </CityStory>
+
+            <CityVideoLinks citySlug={city.slug} cityName={city.cityName} />
 
             <Section title="Step-by-step first-day setup">
               <ol className="grid list-decimal gap-3 pl-5">

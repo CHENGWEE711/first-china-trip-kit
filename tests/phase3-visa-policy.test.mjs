@@ -97,8 +97,8 @@ function validInput(overrides = {}) {
 }
 
 test("Phase 3 policy data and evaluator run in the npm unit-test gate", () => {
-  assert.equal(data.TRANSIT_ELIGIBLE_COUNTRIES.length, 55);
-  assert.equal(new Set(data.TRANSIT_ELIGIBLE_COUNTRIES).size, 55);
+  assert.equal(data.TRANSIT_ELIGIBLE_COUNTRIES.length, 57);
+  assert.equal(new Set(data.TRANSIT_ELIGIBLE_COUNTRIES).size, 57);
   assert.equal(data.TRANSIT_PORTS.length, 65);
   assert.equal(new Set(data.TRANSIT_PORTS.map((port) => port.id)).size, 65);
   assert.deepEqual(
@@ -106,8 +106,8 @@ test("Phase 3 policy data and evaluator run in the npm unit-test gate", () => {
     Array.from({ length: 65 }, (_, index) => index + 1),
   );
   assert.equal(data.VISA_POLICY_META.provinceLevelRegionCount, 24);
-  assert.equal(data.VISA_POLICY_META.policyVersion, "2026-07-19-v1");
-  assert.equal(data.VISA_POLICY_META.lastVerifiedAt, "2026-07-19");
+  assert.equal(data.VISA_POLICY_META.policyVersion, "2026-12-29-v1");
+  assert.equal(data.VISA_POLICY_META.lastVerifiedAt, "2026-12-29");
 
   const likely = evaluator.evaluateTransitEligibility(validInput());
   assert.equal(likely.outcome, "likely-240-hour-transit");
@@ -152,7 +152,7 @@ test("Phase 3 npm gate strips sensitive analytics fields at runtime", () => {
     result_category: "likely_240_hour_transit",
     step_number: 5,
     interaction_type: "complete",
-    policy_version: "2026-07-19-v1",
+    policy_version: "2026-12-29-v1",
     nationalityIso2: "US",
     passport_number: "private",
     immediate_origin: "JP",
@@ -165,7 +165,7 @@ test("Phase 3 npm gate strips sensitive analytics fields at runtime", () => {
     result_category: "likely_240_hour_transit",
     step_number: 5,
     interaction_type: "complete",
-    policy_version: "2026-07-19-v1",
+    policy_version: "2026-12-29-v1",
   });
 });
 

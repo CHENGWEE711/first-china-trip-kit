@@ -94,11 +94,7 @@ function getUnilateralPolicyEndDate(
     return null;
   }
 
-  if (iso2 === "RU") {
-    return "2027-12-31";
-  }
-
-  return "2026-12-31";
+  return "2028-12-31";
 }
 
 export const UNILATERAL_VISA_FREE_COUNTRIES: UnilateralVisaFreeCountry[] =
@@ -115,7 +111,7 @@ export const UNILATERAL_VISA_FREE_COUNTRIES: UnilateralVisaFreeCountry[] =
     // `validUntil`, which mirrors the terminology in the July 19 dataset.
     effectiveUntil: getUnilateralPolicyEndDate(iso2),
     officialSourceUrl:
-      VISA_OFFICIAL_SOURCE_URLS.unilateralVisaFreeCountries,
+      VISA_OFFICIAL_SOURCE_URLS.unilateralVisaFreeFaq,
     lastVerifiedAt: VISA_POLICY_LAST_VERIFIED_AT,
   }));
 

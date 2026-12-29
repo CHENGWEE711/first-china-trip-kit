@@ -17,6 +17,8 @@ export type VisaOfficialSource = {
 export const VISA_POLICY_LAST_VERIFIED_AT = VISA_POLICY_VERSION.verifiedAt;
 
 export const VISA_OFFICIAL_SOURCE_URLS = {
+  transitExpansion2026: "https://en.nia.gov.cn/n147418/n147468/c217849/content.html",
+  unilateralExtension2026: "https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202612/t20261201_12070696.html",
   currentPolicyAnnouncement:
     "https://en.nia.gov.cn/n147413/c187308/content.html",
   currentPolicyAnnouncementZh:
@@ -26,9 +28,9 @@ export const VISA_OFFICIAL_SOURCE_URLS = {
   currentTransitPolicyInterpretationZh:
     "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
   unilateralVisaFreeCountries:
-    "https://en.nia.gov.cn/n147418/n147463/c183390/content.html",
+    "https://en.nia.gov.cn/n147418/n147463/c243408/content.html",
   unilateralVisaFreeFaq:
-    "https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202511/t20251110_11749824.html",
+    "https://cs.mfa.gov.cn/lh/lhqz_149493/cjwd/",
   mutualVisaExemptionList: "https://cs.mfa.gov.cn/wgrlh/lhqz/mvel/",
   officialArrivalCard: "https://s.nia.gov.cn/ArrivalCardFillingPC/",
   indonesiaAddition:
@@ -41,6 +43,27 @@ export const VISA_OFFICIAL_SOURCE_URLS = {
 
 export const VISA_OFFICIAL_SOURCES = [
   {
+    id: "nia-2026-08-transit-expansion",
+    title: "Kyrgyzstan and Vietnam added to the 240-hour visa-free transit policy",
+    authority: "National Immigration Administration of China",
+    url: VISA_OFFICIAL_SOURCE_URLS.transitExpansion2026,
+    language: "en",
+    publishedAt: "2026-08-20",
+    effectiveFrom: "2026-08-20",
+    factsSupported: ["57 eligible nationalities", "Kyrgyzstan and Vietnam added", "ordinary passport and route conditions", "65 entry ports and 24 permitted regions"],
+    lastVerifiedAt: VISA_POLICY_LAST_VERIFIED_AT,
+  },
+  {
+    id: "mfa-2026-12-unilateral-extension",
+    title: "Extension of unilateral visa exemption",
+    authority: "Ministry of Foreign Affairs of the People's Republic of China",
+    url: VISA_OFFICIAL_SOURCE_URLS.unilateralExtension2026,
+    language: "zh",
+    publishedAt: "2026-12-01",
+    factsSupported: ["49 countries extended through December 31, 2028"],
+    lastVerifiedAt: VISA_POLICY_LAST_VERIFIED_AT,
+  },
+  {
     id: "nia-2025-11-current-policy",
     title:
       "Announcement on Implementing 10 New Measures to Support the Expansion of Opening-up and Serve High-quality Development",
@@ -50,7 +73,7 @@ export const VISA_OFFICIAL_SOURCES = [
     publishedAt: "2025-11-03",
     effectiveFrom: "2025-11-05",
     factsSupported: [
-      "55 eligible nationalities",
+      "55 eligible nationalities at the November 2025 expansion",
       "65 eligible entry ports",
       "24 province-level regions",
       "minimum three-month travel-document validity",
@@ -68,21 +91,22 @@ export const VISA_OFFICIAL_SOURCES = [
     authority: "National Immigration Administration of China",
     url: VISA_OFFICIAL_SOURCE_URLS.currentTransitPolicyInterpretation,
     language: "en",
-    publishedAt: "2025-07-04",
+    publishedAt: "2026-08-20",
     factsSupported: [
       "24-hour direct transit conditions",
-      "240-hour transit conditions",
+      "240-hour transit conditions, including ordinary passports",
+      "57 nationalities, 65 ports and 24 regions",
       "permitted and visa-required activities",
     ],
     lastVerifiedAt: VISA_POLICY_LAST_VERIFIED_AT,
   },
   {
-    id: "nia-2026-02-unilateral-list",
-    title: "List of Countries Covered by Unilateral Visa Exemption Policies",
+    id: "nia-2026-12-unilateral-list",
+    title: "Q&A on Unilateral Visa-Free Policy",
     authority: "National Immigration Administration of China",
     url: VISA_OFFICIAL_SOURCE_URLS.unilateralVisaFreeCountries,
     language: "en",
-    publishedAt: "2026-02-17",
+    publishedAt: "2026-12-03",
     factsSupported: [
       "50-country unilateral visa-free list",
       "ordinary-passport requirement",
@@ -96,7 +120,7 @@ export const VISA_OFFICIAL_SOURCES = [
     title: "FAQs on Visa-free Entry into China",
     authority: "Ministry of Foreign Affairs of the People's Republic of China",
     url: VISA_OFFICIAL_SOURCE_URLS.unilateralVisaFreeFaq,
-    language: "zh",
+    language: "en",
     factsSupported: [
       "unilateral visa-free policy end dates",
       "ordinary-passport and purpose requirements",
@@ -128,7 +152,7 @@ export const VISA_OFFICIAL_SOURCES = [
     effectiveFrom: "2025-06-12",
     factsSupported: [
       "Indonesia added to the transit policy",
-      "current 55-country transit total",
+      "55-country transit total at that update",
     ],
     lastVerifiedAt: VISA_POLICY_LAST_VERIFIED_AT,
   },

@@ -23,7 +23,7 @@ export function ProductCard({ product }: ProductCardProps) {
     ? Boolean(purchaseUrl || localDownloadUrl)
     : product.status === "available" && hasExternalPurchaseUrl;
   const checkoutUnavailable =
-    isPaymentAppsGuide && product.status === "available" && !hasExternalPurchaseUrl;
+    (isPaymentAppsGuide || isArrivalBundle) && product.status === "available" && !hasExternalPurchaseUrl;
 
   const hasProductPage = isArrivalBundle;
   if (!canBuy && !checkoutUnavailable && !hasProductPage) {

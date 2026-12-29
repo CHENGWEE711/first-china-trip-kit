@@ -394,20 +394,20 @@ const guideEntries: GuideWithoutVisuals[] = [
   {
     id: "guide-americans-travel-china-2026",
     slug: "can-americans-travel-to-china-in-2026",
-    title: "Can Americans Travel to China in 2026?",
+    title: "Can Americans Travel to China in 2027?",
     category: "Visa & Entry",
     summary:
-      "A practical planning guide for U.S. passport holders considering China travel in 2026, including visa planning, passport checks, flights, hotels, and official verification.",
+      "A practical planning guide for U.S. passport holders considering China travel in 2027, including visa planning, passport checks, flights, hotels, and official verification.",
     publishedAt: "2026-07-08",
-    updatedAt: "2026-07-19",
-    seoTitle: "Can Americans Travel to China in 2026? | First China Trip Kit",
+    updatedAt: "2026-12-29",
+    seoTitle: "Can Americans Travel to China in 2027? | First China Trip Kit",
     seoDescription:
-      "Can Americans travel to China in 2026? Learn the practical steps U.S. travelers should verify before booking, including visa requirements, passport validity, flights, hotels, and official sources.",
+      "Can Americans travel to China in 2027? Learn the practical steps U.S. travelers should verify before booking, including visa requirements, passport validity, flights, hotels, and official sources.",
     content: [
       {
         heading: "Short answer",
         body:
-          "Americans can plan travel to China in 2026, but most U.S. tourists should expect to verify visa requirements before booking. Entry rules, document requirements, and travel advisories can change, so treat this page as a planning checklist and confirm official requirements for your exact passport, purpose, and route.",
+          "Americans can plan travel to China in 2027, but most U.S. tourists should expect to verify visa requirements before booking. Entry rules, document requirements, and travel advisories can change, so treat this page as a planning checklist and confirm official requirements for your exact passport, purpose, and route.",
       },
       {
         heading: "What to verify first",
@@ -434,7 +434,7 @@ const guideEntries: GuideWithoutVisuals[] = [
     summary:
       "A cautious planning guide to China's 240-hour visa-free transit policy, including eligibility checks, onward tickets, permitted areas, ports, and common mistakes.",
     publishedAt: "2026-07-08",
-    updatedAt: "2026-07-19",
+    updatedAt: "2026-12-29",
     seoTitle: "China 240-Hour Visa-Free Transit Guide for First-Time Visitors",
     seoDescription:
       "A practical guide to China's 240-hour visa-free transit policy: who may be eligible, documents to prepare, third-country rule, ports, permitted areas, route examples, and official verification checklist.",
