@@ -15,6 +15,7 @@ export type Product = {
   payhipUrl?: string;
   externalPurchaseUrl?: string;
   localDownloadUrl?: string;
+  mobileDownloadUrl?: string;
   previewPdfUrl?: string;
   refundNote: string;
   structuredDataDescription?: string;
@@ -28,25 +29,26 @@ export const products: Product[] = [
     slug: "china-first-trip-checklist",
     title: "China First Trip Checklist",
     summary:
-      "A printable first-trip checklist for payment, apps, transport, hotel addresses, packing, and emergency phrases.",
+      "The 2027 bilingual travel toolkit: a five-page printable checklist and two mobile quick cards for preparing your first China trip.",
     bestFor: "Travelers who want a simple pre-flight checklist before arriving in China.",
     includes: [
-      "Pre-flight checklist",
-      "Arrival day checklist",
-      "Payment reminders",
-      "Essential apps",
-      "Hotel address card",
-      "Emergency phrases",
+      "2027 bilingual printable checklist (5 pages)",
+      "Entry eligibility and pre-flight preparation",
+      "Payment, apps, internet and transport",
+      "First 24 hours and emergency phrases",
+      "Seven city ideas, sample budgets and official links",
+      "Mobile offline checklist and emergency cards (2 pages)",
     ],
     price: "$0+",
     status: "available",
     checkoutProvider: "payhip",
     externalPurchaseUrl: payhipUrls.freeChecklist,
     localDownloadUrl: "/china-first-time-visitor-checklist.pdf",
+    mobileDownloadUrl: "/china-travel-mobile-cards-2027.pdf",
     previewPdfUrl: "",
     refundNote:
       "Free local download is available. Optional support is offered only through an active checkout link.",
-    updatedAt: "2026-07-08",
+    updatedAt: "2026-12-30",
   },
   {
     id: "china-payment-apps-setup-guide",

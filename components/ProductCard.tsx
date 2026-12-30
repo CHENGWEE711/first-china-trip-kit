@@ -29,7 +29,8 @@ export function ProductCard({ product }: ProductCardProps) {
   if (!canBuy && !checkoutUnavailable && !hasProductPage) {
     return null;
   }
-  const purchaseIsExternal = Boolean(purchaseUrl && /^https?:\/\//.test(purchaseUrl));
+  const useLocalChecklist = isChecklist && Boolean(localDownloadUrl);
+  const purchaseIsExternal = !useLocalChecklist && Boolean(purchaseUrl && /^https?:\/\//.test(purchaseUrl));
   const statusLabel = isChecklist
     ? "Free / Pay what you want"
     : checkoutUnavailable
@@ -42,20 +43,20 @@ export function ProductCard({ product }: ProductCardProps) {
     : product.status === "available"
       ? "bg-jade text-white"
       : "bg-mist text-ink/58";
-  const actionHref = purchaseUrl || localDownloadUrl || "/store";
+  const actionHref = (useLocalChecklist ? localDownloadUrl : purchaseUrl) || localDownloadUrl || "/store";
   const actionLabel = isChecklist
-    ? purchaseUrl
-      ? "Download / Support on Payhip"
-      : "Download Free Checklist"
+    ? useLocalChecklist
+      ? "Download Free Checklist"
+      : "Download / Support on Payhip"
     : isArrivalBundle
       ? "View Bundle details"
     : isPaymentAppsGuide && purchaseUrl
       ? "Buy on Payhip — $7"
       : `Buy now — ${product.price}`;
   const actionEventNames = isChecklist
-    ? purchaseUrl
-      ? ["checklist_download_clicked", "payhip_checklist_clicked"]
-      : ["checklist_download_clicked"]
+    ? useLocalChecklist
+      ? ["checklist_download_clicked"]
+      : ["checklist_download_clicked", "payhip_checklist_clicked"]
     : isPaymentAppsGuide
       ? ["payment_apps_guide_buy_clicked", "payment_guide_buy_clicked"]
       : undefined;
@@ -75,6 +76,18 @@ export function ProductCard({ product }: ProductCardProps) {
       </div>
       <h3 className="mt-4 text-2xl font-bold leading-tight text-ink">{product.title}</h3>
       <p className="mt-3 text-base text-ink/68">{product.summary}</p>
+      {isChecklist ? (
+        <a href={localDownloadUrl} className="mt-4 overflow-hidden rounded-md border border-ink/10 bg-sand shadow-soft transition hover:border-ember/35" aria-label="Open the 2027 China Travel Checklist PDF">
+          <Image
+            src="/products/previews/china-travel-checklist-2027-cover.png"
+            alt="2027 China Travel Checklist cover with Shanghai skyline at night"
+            width={715}
+            height={1011}
+            sizes="(min-width: 1024px) 30vw, 100vw"
+            className="mx-auto h-auto max-h-[420px] w-auto max-w-full object-contain"
+          />
+        </a>
+      ) : null}
       {isPaymentAppsGuide ? (
         <a
           href="/store#preview-pages"
@@ -158,7 +171,7 @@ export function ProductCard({ product }: ProductCardProps) {
           <ProductActionButton
             href={actionHref}
             className="mt-5"
-            download={isChecklist && !purchaseUrl}
+            download={useLocalChecklist}
             eventNames={actionEventNames}
             isExternal={purchaseIsExternal}
             canBuy
@@ -182,6 +195,12 @@ export function ProductCard({ product }: ProductCardProps) {
             </a>
           </div>
         )}
+        {isChecklist && product.mobileDownloadUrl ? (
+          <ProductActionButton canBuy download href={product.mobileDownloadUrl} label="Download Free Mobile Cards" productId={product.id} placement="store_product_card_mobile" eventNames={["checklist_download_clicked"]} analyticsParams={{ format: "mobile_cards" }} className="mt-3 border border-ink/12 !bg-paper !text-ink hover:!bg-mist" />
+        ) : null}
+        {useLocalChecklist && purchaseUrl ? (
+          <ProductActionButton canBuy isExternal href={purchaseUrl} label="Optional support on Payhip" productId={product.id} placement="store_product_card_support" eventNames={["payhip_checklist_clicked"]} className="mt-3 !min-h-0 !w-auto !bg-transparent !p-0 !text-ink/68 !shadow-none underline underline-offset-4 hover:!bg-transparent hover:!text-ember" />
+        ) : null}
       </div>
     </article>
   );

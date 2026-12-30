@@ -196,6 +196,10 @@ export default function StorePage() {
                 </Link>
               )}
             </div>
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink/68">
+              <span>2027 edition · 5 bilingual printable pages</span>
+              <ProductActionButton canBuy download href="/china-travel-mobile-cards-2027.pdf" label="Free mobile cards (2 pages)" productId="china-first-trip-checklist" placement="store_hero_mobile" eventNames={["checklist_download_clicked"]} analyticsParams={{ format: "mobile_cards" }} className="!min-h-0 !w-auto !rounded-none !bg-transparent !p-0 !text-jade !shadow-none underline underline-offset-4 hover:!bg-transparent hover:!text-ember" />
+            </div>
             <div className="mt-4 flex flex-col gap-1 sm:flex-row sm:gap-5">
               <Link
                 href="/payments-and-apps"
