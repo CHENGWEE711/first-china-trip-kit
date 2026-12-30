@@ -11,14 +11,13 @@ import { GuideTableOfContents, MobileGuideTableOfContents } from "@/components/G
 import { Container } from "@/components/Container";
 import { GuideAffiliateRecommendations } from "@/components/GuideAffiliateRecommendations";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
-import { ProductActionButton } from "@/components/ProductActionButton";
+import { paymentKit } from "@/data/products";
 import { ProductCard } from "@/components/ProductCard";
 import { TrackedLink } from "@/components/TrackedLink";
 import type { Guide } from "@/data/guides";
 import type { GuideDetailContent } from "@/data/guide-detail-content";
 import type { Product } from "@/data/products";
 import { createSectionId } from "@/lib/section-id";
-import { payhipUrls } from "@/lib/payhip";
 
 type GuideTemplateProps = {
   guide: Guide;
@@ -319,72 +318,6 @@ function PaymentClusterRail({ currentSlug }: { currentSlug: string }) {
   );
 }
 
-function PaymentAppsGuideCta({ guideSlug }: { guideSlug: string }) {
-  const paymentAppsGuideBuyUrl = payhipUrls.paymentGuide;
-  const isAvailable = Boolean(paymentAppsGuideBuyUrl);
-
-  if (!isAvailable) {
-    return null;
-  }
-
-  return (
-    <section className="bg-ink px-4 py-12 text-white">
-      <div className="mx-auto max-w-5xl">
-        <p className="mb-2 text-sm font-bold uppercase text-mist">Printable setup guide</p>
-        <h2 className="text-3xl font-bold leading-tight">
-          Want the printable setup version?
-        </h2>
-        <p className="mt-3 max-w-3xl text-base leading-relaxed text-white/72">
-          Get the China Payment & Apps Setup Guide with checklists, offline cards,
-          and troubleshooting tables for your first days in China.
-        </p>
-        <ul className="mt-5 grid gap-2 text-base text-white/76 sm:grid-cols-2">
-          {[
-            "Alipay and WeChat Pay setup checklists",
-            "Payment backup decision tree",
-            "Essential apps stack",
-            "Taxi and checkout phrase cards",
-            "First-day payment test",
-          ].map((item) => (
-            <li key={item} className="border-l-2 border-mist/60 pl-3">
-              {item}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <ProductActionButton
-            href={paymentAppsGuideBuyUrl}
-            className="mt-0"
-            isExternal={isAvailable}
-            canBuy={isAvailable}
-            eventNames={
-              isAvailable
-                ? ["guide_paid_cta_clicked", "payment_apps_guide_buy_clicked", "payment_guide_buy_clicked"]
-                : ["store_waitlist_clicked"]
-            }
-            label="Buy the $7 Guide"
-            productId="china-payment-apps-setup-guide"
-            placement="guide_bottom_paid_cta"
-            analyticsParams={{ guide_slug: guideSlug }}
-          />
-          <TrackedLink
-            href="/store#inside-the-guide"
-            eventName="store_inside_guide_clicked"
-            eventParams={{
-              source_page: `/guides/${guideSlug}`,
-              guide_slug: guideSlug,
-              placement: "guide_bottom_paid_cta",
-            }}
-            className="inline-flex min-h-11 items-center justify-center rounded-md px-2 py-2 text-base font-semibold text-mist underline-offset-4 transition hover:text-white hover:underline sm:w-auto"
-          >
-            View what&apos;s inside
-          </TrackedLink>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function GuideQuestionCta({ guideSlug }: { guideSlug: string }) {
   return (
     <section className="bg-paper px-4 py-10">
@@ -675,7 +608,7 @@ export function GuideTemplate({ guide, detail, relatedGuides, products }: GuideT
 
       <GuideAffiliateRecommendations guideSlug={guide.slug} />
 
-      {showPaymentAppsGuideCta ? <PaymentAppsGuideCta guideSlug={guide.slug} /> : null}
+      {showPaymentAppsGuideCta ? <section className="mx-auto max-w-4xl px-4 py-10"><ProductCard product={paymentKit} /></section> : null}
 
       {useCoreGuideBottomCta ? <GuideQuestionCta guideSlug={guide.slug} /> : null}
 

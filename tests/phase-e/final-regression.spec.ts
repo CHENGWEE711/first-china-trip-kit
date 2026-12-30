@@ -252,18 +252,14 @@ test("Store exposes only working commercial actions and an honest paid-product s
     await expect(freeChecklist).toHaveAttribute("target", "_blank");
     await expect(freeChecklist).toHaveAttribute("rel", /noopener/);
   } else {
-    expect(freeHref).toBe("/thank-you");
+    expect(freeHref).toBe("/china-first-time-visitor-checklist.pdf");
+    await expect(freeChecklist).toHaveAttribute("download", "");
   }
 
-  const paidAction = page.getByRole("link", { name: "Buy Payment & Apps Guide — $7", exact: true }).first();
-  if (await paidAction.count()) {
-    await expect(paidAction).toHaveAttribute("href", /^https:\/\//);
-    await expect(paidAction).toHaveAttribute("target", "_blank");
-    await expect(paidAction).toHaveAttribute("rel", /noopener/);
-  } else {
-    await expect(page.getByText("Paid checkout is temporarily unavailable; previews remain open.")).toBeVisible();
-    await expect(page.getByRole("link", { name: "Preview the $7 guide", exact: true })).toHaveAttribute("href", "#preview-pages");
+  for (const [name, slug] of [["Kit", "china-payment-apps-kit"], ["Bundle", "china-arrival-setup-bundle"]]) {
+    await expect(page.getByRole("link", { name: "Explore the " + name + " →" })).toHaveAttribute("href", "/products/" + slug);
   }
+  await expect(page.getByRole("button", { name: "Open the 5-page preview" })).toBeVisible();
 
   const payhipLinks = page.locator('a[href^="https://payhip.com"]');
   for (let index = 0; index < await payhipLinks.count(); index += 1) {
@@ -310,4 +306,23 @@ test("tracked interactions emit each required event once", { tag: "@chromium-des
   for (const checkbox of await page.locator('input[type="checkbox"]').all()) await checkbox.check();
   events = await analyticsEvents(page);
   expect(events.filter((event) => event === "visa_free_checker_completed")).toHaveLength(1);
+});
+
+test("2027 product pages link to the original Payhip listings", async ({ page }) => {
+  for (const [slug, id, price] of [
+    ["china-payment-apps-kit", "Gu2XB", "$9.99"],
+    ["china-arrival-setup-bundle", "aHw81", "$24.99"],
+  ]) {
+    for (const width of [390, 1366]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto("/products/" + slug);
+      const buy = page.getByRole("link", {name: "Buy on Payhip · " + price});
+      await expect(buy).toBeVisible();
+      const url = new URL((await buy.getAttribute("href"))!);
+      expect(url.origin + url.pathname).toBe("https://payhip.com/b/" + id);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      await expect(page.locator('img[alt$="2027 cover"]').first()).toHaveJSProperty("complete", true);
+      expect(await page.locator('img[alt$="2027 cover"]').first().evaluate(e => (e as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    }
+  }
 });

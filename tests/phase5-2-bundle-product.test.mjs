@@ -13,20 +13,23 @@ const bundleFiles = [
   "06_OFFLINE_CHECKLIST_AND_SOURCES.pdf",
 ];
 
-test("Phase 5.2 keeps the $19 Bundle structurally distinct and includes the complete $7 guide", async () => {
+test("2027 editions distinguish the three-file Kit from the single PDF Bundle", async () => {
   const [products, landing, comparison, readiness] = await Promise.all([
     readFile(new URL("data/products.ts", root), "utf8"),
-    readFile(new URL("app/products/china-arrival-setup-bundle/page.tsx", root), "utf8"),
+    readFile(new URL("components/TravelKit.tsx", root), "utf8"),
     readFile(new URL("components/ProductLadderComparison.tsx", root), "utf8"),
     readFile(new URL("components/ArrivalReadinessChecker.tsx", root), "utf8"),
   ]);
 
-  assert.match(products, /Complete \$7 Payment & Apps Setup Guide/);
-  assert.match(landing, /includes the complete \$7 Payment & Apps Guide/);
-  assert.match(landing, /Seven focused files/);
-  assert.match(landing, /Real inner-page previews/);
-  assert.match(comparison, /The \$19 Bundle includes the complete \$7 Payment/);
-  assert.match(comparison, /Fillable Arrival Sheet/);
+  assert.match(products, /China Payment & Apps Kit",\s*price: "\$9\.99"/);
+  assert.match(products, /China Arrival Setup Bundle",\s*price: "\$24\.99"/);
+  assert.match(products, /81-page bilingual PDF/);
+  assert.match(landing, /pages 41–81/);
+  assert.match(comparison, /3 PDFs · 54 pages/);
+  assert.match(comparison, /1 PDF · 81 pages/);
+  for (const name of ["payment-2027", "arrival-skylight-2027", "payment-4", "payment-22", "payment-29", "payment-37", "arrival-3", "arrival-12", "arrival-22"]) {
+    assert.ok((await stat(new URL(`public/products/2027/${name}.png`, root))).size > 1000);
+  }
   assert.match(readiness, /Targeted Bundle modules/);
   assert.match(readiness, /china-first-time-visitor-checklist\.pdf/);
   assert.doesNotMatch(readiness, /products\/china-arrival-setup-bundle\.pdf/);
@@ -52,7 +55,7 @@ test("Phase 5.2 delivery manifest and its public previews have the expected stab
   }
 });
 
-test("Phase 5.2 generator validates privacy, links, form fields and the $7 sync rule", async () => {
+test("Archived Phase 5.2 generator validates privacy, links, form fields and the $7 sync rule", async () => {
   const source = await readFile(new URL("scripts/generate-arrival-setup-bundle-package.py", root), "utf8");
   assert.match(source, /PRODUCT_VERSION = "2\.0"/);
   assert.match(source, /get_fields\(\)/);

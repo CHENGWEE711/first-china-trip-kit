@@ -49,21 +49,22 @@ test("China Arrival Readiness Checker maps payment, internet, address, transport
 
   const scenarios = [
     { missing: [] as number[], expected: [] as string[] },
-    { missing: [2, 3], expected: ["Payment & Apps Setup Guide plus the payment decision tree"] },
-    { missing: [4, 5], expected: ["internet setup plan plus the No Mobile Internet flowchart"] },
-    { missing: [8], expected: ["Mobile Address Card plus the fillable Arrival Sheet"] },
-    { missing: [6, 7], expected: ["airport-or-station-to-hotel setup plus the station confusion flowchart"] },
-    { missing: Array.from({ length: 12 }, (_, index) => index), expected: ["complete 60-minute Bundle setup route"] },
+    { missing: [2, 3], expected: ["Payment & Apps guide and payment failure decision tree"] },
+    { missing: [4, 5], expected: ["connectivity and network troubleshooting"] },
+    { missing: [8], expected: ["fillable arrival information worksheet"] },
+    { missing: [6, 7], expected: ["airport transfers and rail travel"] },
+    { missing: Array.from({ length: 12 }, (_, index) => index), expected: ["before-you-fly checklist"] },
   ];
 
   for (const scenario of scenarios) {
-    await page.goto(route, { waitUntil: "domcontentloaded" });
+    await page.goto(route, { waitUntil: "networkidle" });
     const questions = page.locator('[data-testid="arrival-readiness-checker"] fieldset > div');
     await expect(questions).toHaveCount(12);
     for (let index = 0; index < 12; index += 1) {
       await questions.nth(index).getByRole("button", { name: scenario.missing.includes(index) ? "Not ready yet" : "Yes, this is ready" }).click();
     }
 
+    await expect(page.getByTestId("arrival-readiness-result")).toBeVisible();
     const recommendation = page.getByText("Targeted Bundle modules").locator("..");
     if (scenario.expected.length === 0) {
       await expect(page.getByText("Targeted Bundle modules")).toHaveCount(0);
@@ -109,7 +110,7 @@ test("bundle view and custom-itinerary review events use the approved privacy-sa
     window.dataLayer = [];
   });
   await page.goto("/products/china-arrival-setup-bundle");
-  await expect(page.getByRole("heading", { name: "Arrive in China with payments, internet, addresses and your first ride already sorted." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "China Arrival Setup Bundle" })).toBeVisible();
   await expect.poll(async () => page.evaluate(() =>
     (window.dataLayer || []).some((entry) => {
       if (entry && typeof entry === "object" && "event" in entry) return entry.event === "arrival_bundle_viewed";

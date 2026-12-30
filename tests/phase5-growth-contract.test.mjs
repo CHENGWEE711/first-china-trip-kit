@@ -30,7 +30,7 @@ test("Phase 5 publishes nine distinct high-intent guides with source, date and c
 
 test("Phase 5 bundle, measurement and sitemap contracts keep conversion and reporting honest", async () => {
   const [bundlePage, productActions, products, payhip, sitemap, dashboard] = await Promise.all([
-    readFile(new URL("app/products/china-arrival-setup-bundle/page.tsx", root), "utf8"),
+    readFile(new URL("components/TravelKit.tsx", root), "utf8"),
     readFile(new URL("components/ProductActionButton.tsx", root), "utf8"),
     readFile(new URL("data/products.ts", root), "utf8"),
     readFile(new URL("lib/payhip.ts", root), "utf8"),
@@ -43,9 +43,9 @@ test("Phase 5 bundle, measurement and sitemap contracts keep conversion and repo
   assert.match(payhip, /NEXT_PUBLIC_PAYHIP_FREE_CHECKLIST_URL/);
   assert.match(payhip, /NEXT_PUBLIC_PAYHIP_PAYMENT_GUIDE_URL/);
   assert.match(payhip, /NEXT_PUBLIC_PAYHIP_ARRIVAL_BUNDLE_URL/);
-  assert.match(bundlePage, /Open the real PDF preview/);
+  assert.match(bundlePage, /See sample pages/);
   assert.match(products, /China Arrival Setup Bundle/);
-  assert.match(products, /price: "\$19"/);
+  assert.match(products, /price: "\$24\.99"/);
   assert.match(products, /checkoutProvider: "payhip"/);
   assert.match(productActions, /destination_type: isExternal \? "payhip" : "internal"/);
   assert.match(productActions, /China Arrival Setup Bundle/);

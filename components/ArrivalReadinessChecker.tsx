@@ -38,12 +38,12 @@ export function ArrivalReadinessChecker() {
   const bundleModules = useMemo(() => {
     const missing = new Set(result.todos.map((item) => item.id));
     const modules: string[] = [];
-    if (result.todos.length >= 6) modules.push("complete 60-minute Bundle setup route");
-    if (missing.has("primary-payment") || missing.has("payment-backup")) modules.push("Payment & Apps Setup Guide plus the payment decision tree");
-    if (missing.has("data-plan") || missing.has("arrival-apps") || missing.has("arrival-power")) modules.push("internet setup plan plus the No Mobile Internet flowchart");
-    if (missing.has("hotel-address")) modules.push("Mobile Address Card plus the fillable Arrival Sheet");
-    if (missing.has("airport-transfer") || missing.has("train-details")) modules.push("airport-or-station-to-hotel setup plus the station confusion flowchart");
-    if (missing.has("first-day-test") || missing.has("emergency-plan")) modules.push("first-24-hours timeline plus offline quick cards");
+    if (result.todos.length >= 6) modules.push("before-you-fly checklist");
+    if (missing.has("primary-payment") || missing.has("payment-backup")) modules.push("Payment & Apps guide and payment failure decision tree");
+    if (missing.has("data-plan") || missing.has("arrival-apps") || missing.has("arrival-power")) modules.push("connectivity and network troubleshooting");
+    if (missing.has("hotel-address")) modules.push("fillable arrival information worksheet");
+    if (missing.has("airport-transfer") || missing.has("train-details")) modules.push("airport transfers and rail travel");
+    if (missing.has("first-day-test") || missing.has("emergency-plan")) modules.push("first-day plan and emergency phrases");
     return modules;
   }, [result.todos]);
 
@@ -214,7 +214,7 @@ export function ArrivalReadinessChecker() {
             <section className="mt-6 rounded-lg border border-jade/30 bg-mist p-5">
               <p className="text-sm font-bold uppercase tracking-wide text-jade">Targeted Bundle modules</p>
               <h3 className="mt-2 text-2xl font-bold leading-tight text-ink">Your result shows gaps the Bundle is built to close.</h3>
-              <p className="mt-2 text-base leading-relaxed text-ink/68">The $19 Bundle includes the complete $7 Payment &amp; Apps Guide plus the offline tools for these areas. It is a planning aid, not a payment, entry or transport guarantee.</p>
+              <p className="mt-2 text-base leading-relaxed text-ink/68">The $24.99 China Arrival Setup Bundle includes the 41-page Payment &amp; Apps guide plus the offline tools for these areas. It is a planning aid, not a payment, entry or transport guarantee.</p>
               <ul className="mt-4 grid gap-2 text-sm leading-relaxed text-ink/74">
                 {bundleModules.map((module) => <li key={module} className="border-l-2 border-jade/45 pl-3">{module}</li>)}
               </ul>

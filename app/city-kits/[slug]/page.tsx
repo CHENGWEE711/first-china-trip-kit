@@ -378,13 +378,13 @@ export default async function CityKitDetailPage({ params }: PageProps) {
             <p className="mb-2 text-sm font-bold uppercase text-mist">Printable setup help</p>
             <h2 className="text-3xl font-bold leading-tight">Need payment and app backup cards?</h2>
             <p className="mt-3 max-w-3xl text-base leading-relaxed text-white/90">
-              The China Payment & Apps Setup Guide gives you printable checklists,
+              The China Payment & Apps Kit gives you printable checklists,
               payment failure backup steps, app stack notes, and taxi or checkout
               phrase cards before your first day in China.
             </p>
           </div>
-          <TrackedLink href="/store#preview-pages" eventName="guide_paid_cta_clicked" eventParams={{city_slug:city.slug,placement:"city_kit_paid_guide"}} className="inline-flex min-h-12 items-center justify-center rounded-md bg-ember px-5 py-3 text-center font-bold text-white hover:bg-ember-hover">
-            Preview the $7 guide
+          <TrackedLink href="/products/china-payment-apps-kit" eventName="guide_paid_cta_clicked" eventParams={{city_slug:city.slug,placement:"city_kit_paid_guide"}} className="inline-flex min-h-12 items-center justify-center rounded-md bg-ember px-5 py-3 text-center font-bold text-white hover:bg-ember-hover">
+            Preview the $9.99 Kit
           </TrackedLink>
         </div>
       </section>

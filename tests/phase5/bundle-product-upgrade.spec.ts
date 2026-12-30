@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 const bundleRoute = "/products/china-arrival-setup-bundle";
 const viewports = [390, 768, 1440, 1920] as const;
 
-test("Phase 5.2 Bundle presents a distinct seven-file product without layout regressions", { tag: "@chromium-desktop-only" }, async ({ page }, testInfo) => {
+test("2027 Bundle presents a single PDF without layout regressions", { tag: "@chromium-desktop-only" }, async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "chromium-desktop", "The explicit viewport matrix runs once in Chromium");
 
   const severeErrors: string[] = [];
@@ -15,11 +15,11 @@ test("Phase 5.2 Bundle presents a distinct seven-file product without layout reg
     await page.setViewportSize({ width, height: 1000 });
     await page.goto(bundleRoute, { waitUntil: "domcontentloaded" });
 
-    await expect(page.getByRole("heading", { name: "Arrive in China with payments, internet, addresses and your first ride already sorted." })).toBeVisible();
-    await expect(page.getByText("The $19 Bundle includes the complete $7 Payment & Apps Guide.")).toBeVisible();
-    await expect(page.getByText("Seven focused files", { exact: true })).toBeVisible();
-    await expect(page.getByRole("img", { name: "Payment troubleshooting decision tree preview" })).toBeVisible();
-    await expect(page.getByRole("img", { name: "Fillable China Arrival Sheet preview" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "China Arrival Setup Bundle", exact: true })).toBeVisible();
+    await expect(page.getByText("$24.99 USD")).toBeVisible();
+    await expect(page.getByText(/one 81-page bilingual PDF/)).toBeVisible();
+    await expect(page.getByRole("img", { name: "Airport transfers" })).toBeVisible();
+    await expect(page.getByRole("img", { name: "Your first 24 hours" })).toBeVisible();
 
     const quality = await page.evaluate(() => ({
       overflow: document.documentElement.scrollWidth > window.innerWidth,
@@ -37,7 +37,7 @@ test("Phase 5.2 Bundle presents a distinct seven-file product without layout reg
 
   await page.goto("/store", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { name: "China Arrival Setup Bundle" })).toBeVisible();
-  const detailLink = page.getByRole("link", { name: "View Bundle details" });
+  const detailLink = page.getByRole("link", { name: "Explore the Bundle →" });
   await expect(detailLink).toHaveCount(1);
   await expect(detailLink).toHaveAttribute("href", "/products/china-arrival-setup-bundle");
   expect(severeErrors).toEqual([]);

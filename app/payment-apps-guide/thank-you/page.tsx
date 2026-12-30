@@ -10,9 +10,9 @@ import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   ...buildMetadata({
-    title: "Payment & Apps Setup Guide Thank You | First China Trip Kit",
+    title: "Payment & Apps Kit Thank You | First China Trip Kit",
     description:
-      "Payhip access help and next planning steps for the China Payment & Apps Setup Guide.",
+      "Payhip access help and next planning steps for the China Payment & Apps Kit.",
     path: "/payment-apps-guide/thank-you",
   }),
   robots: {
@@ -31,14 +31,14 @@ export default function PaymentAppsGuideThankYouPage() {
       <PageIntro
         eyebrow="Thank you"
         title="Thanks for supporting First China Trip Kit"
-        description="Your Payment & Apps Setup Guide should be available from Payhip or your confirmation email."
+        description="Your Payment & Apps Kit should be available from Payhip or your confirmation email."
       />
       <section className="px-4 py-12">
         <div className="mx-auto grid max-w-5xl gap-5 md:grid-cols-[1.1fr_0.9fr]">
           <section className="rounded-lg border border-ink/10 bg-paper p-5 shadow-soft">
             <h2 className="text-2xl font-bold leading-tight text-ink">Need help?</h2>
             <p className="mt-3 text-base leading-relaxed text-ink/68">
-              Your Payment & Apps Setup Guide should be available from Payhip or
+              Your Payment & Apps Kit should be available from Payhip or
               your confirmation email. If you have trouble accessing it, contact{" "}
               <a href={`mailto:${siteConfig.contactEmail}`} className="font-semibold text-ember">
                 {siteConfig.contactEmail}

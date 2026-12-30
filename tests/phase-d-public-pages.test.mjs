@@ -127,14 +127,13 @@ test("Start Here preserves the exact eight-step action path and browser-only pro
   assert.match(start, /saved only in this browser/i);
 });
 
-test("Store separates free and $7 products and never exposes an inactive paid checkout", () => {
+test("Store separates free and 2027 products and never exposes an inactive paid checkout", () => {
   const store = read("app/store/page.tsx");
-  const card = read("components/ProductCard.tsx");
+  const card = read("components/TravelKit.tsx");
   assert.match(store, /Download Free Checklist/);
-  assert.match(store, /Payment & Apps Guide — \$7/);
-  assert.match(store, /paymentGuideBuyUrl \?/);
-  assert.match(card, /checkoutUnavailable/);
-  assert.match(card, /Secure checkout is temporarily unavailable/);
+  assert.match(store, /<KitPair/);
+  assert.match(card, /kit.status === "available" && kit.externalPurchaseUrl/);
+  assert.match(card, /Checkout for the 2027 edition is not open yet/);
   assert.doesNotMatch(store, /countdown|limited-time discount|verified review/i);
 });
 

@@ -744,10 +744,10 @@ function AppsTool() {
           Read the full Apps Guide
         </Link>
         <Link
-          href="/store#inside-the-guide"
+          href="/products/china-payment-apps-kit"
           className="inline-flex min-h-11 items-center justify-center rounded-md border border-ink/12 bg-paper px-4 py-2 text-center text-base font-semibold text-ink transition hover:border-ember/35 hover:text-ember"
         >
-          Get the printable setup guide
+          Explore the China Payment &amp; Apps Kit
         </Link>
       </div>
 

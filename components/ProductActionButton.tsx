@@ -58,7 +58,7 @@ export function ProductActionButton({
       onClick={() => {
         const product =
           productId === "china-payment-apps-setup-guide"
-            ? "China Payment & Apps Setup Guide"
+            ? "China Payment & Apps Kit"
             : productId === "china-first-trip-checklist"
               ? "China First Trip Checklist"
               : productId === "china-arrival-setup-bundle"
@@ -72,7 +72,7 @@ export function ProductActionButton({
             placement,
             product_id: productId,
             product,
-            ...(price ? { price } : productId === "china-payment-apps-setup-guide" ? { price: "7" } : {}),
+            ...(price ? { price } : productId === "china-payment-apps-setup-guide" ? { price: "9.99" } : {}),
             ...getStoredUtmAttribution(),
             ...analyticsParams,
           }),

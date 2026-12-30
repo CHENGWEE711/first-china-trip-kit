@@ -16,6 +16,7 @@ export type Product = {
   externalPurchaseUrl?: string;
   localDownloadUrl?: string;
   mobileDownloadUrl?: string;
+  cover?: string;
   previewPdfUrl?: string;
   refundNote: string;
   structuredDataDescription?: string;
@@ -52,64 +53,41 @@ export const products: Product[] = [
   },
   {
     id: "china-payment-apps-setup-guide",
-    slug: "china-payment-apps-setup-guide",
-    title: "China Payment & Apps Setup Guide",
-    summary:
-      "A printable setup pack for Alipay, WeChat Pay, essential apps, payment backups, and first-day troubleshooting.",
-    structuredDataDescription:
-      "A step-by-step pre-arrival setup pack for Alipay, WeChat Pay, maps, translation, ride-hailing, and payment backups.",
-    bestFor:
-      "First-time visitors who feel anxious about mobile payments, Chinese apps, taxis, and what to do if something fails on arrival day.",
+    slug: "china-payment-apps-kit",
+    title: "China Payment & Apps Kit",
+    price: "$9.99",
+    cover: "/products/2027/payment-2027.png",
+    summary: "Set up Alipay and WeChat Pay, link an international card and plan what to do if a payment fails.",
+    bestFor: "You want help paying, getting online and using everyday apps in China.",
     includes: [
-      "Alipay setup checklist",
-      "WeChat Pay backup checklist",
-      "Payment backup decision tree",
-      "Essential China apps stack",
-      "First-day payment test plan",
-      "Payment failure troubleshooting table",
-      "Taxi and checkout Chinese phrase cards",
-      "Hotel address card template",
-      "Payment backup card",
-      "Before-you-fly checklist",
-      "Official verification reminders",
+      "41-page bilingual guide with illustrated steps and QR codes for official resources",
+      "10 pages of mobile cards for quick reference offline",
+      "3 pages of fillable worksheets with 18 fields",
     ],
-    price: "$7",
     status: "available",
     checkoutProvider: "payhip",
     externalPurchaseUrl: payhipUrls.paymentGuide,
-    previewPdfUrl: "",
-    refundNote:
-      "Digital delivery is handled by Payhip after purchase. Refunds may be limited after download.",
-    updatedAt: "2026-07-09",
-    isNextLaunch: true,
+    refundNote: "Review the sample pages before buying. Refunds may be limited after download.",
+    updatedAt: "2026-12-30",
   },
   {
     id: "china-arrival-setup-bundle",
     slug: "china-arrival-setup-bundle",
     title: "China Arrival Setup Bundle",
-    summary:
-      "A seven-file pre-arrival setup system with the complete $7 Payment & Apps Guide, internet planning, Chinese address tools, first-day routing and offline backups.",
-    structuredDataDescription:
-      "A practical seven-file PDF system for first-time visitors preparing payments, mobile data, hotel details, airport transfer, first-day actions and offline backups for China.",
-    bestFor:
-      "First-time visitors who want one printable, offline arrival plan after completing the free China Arrival Readiness Checker.",
+    price: "$24.99",
+    cover: "/products/2027/arrival-skylight-2027.png",
+    summary: "Plan your first 24 hours from the airport to your hotel, with transfers for seven cities and the full payment guide in one 81-page bilingual PDF.",
+    bestFor: "You want a step-by-step arrival plan as well as help with payments and apps.",
     includes: [
-      "15 / 30 / 60-minute Read Me First routes",
-      "30-page China Arrival Setup Guide",
-      "Complete $7 Payment & Apps Setup Guide",
-      "10 bilingual Mobile Quick Cards",
-      "Fillable My China Arrival Sheet",
-      "Five troubleshooting decision trees",
-      "Offline checklist, sources and update log",
+      "Airport transfers for Shanghai, Beijing, Guangzhou, Shenzhen, Chengdu, Xi’an and Hangzhou",
+      "Hotel check-in, rail travel, emergency phrases and fillable arrival worksheets",
+      "The 41-page Payment & Apps guide in Part II, adapted for a single PDF",
     ],
-    price: "$19",
     status: "available",
     checkoutProvider: "payhip",
     externalPurchaseUrl: payhipUrls.arrivalBundle,
-    previewPdfUrl: "/products/previews/china-arrival-setup-bundle-preview.pdf",
-    refundNote:
-      "Digital delivery is handled by Payhip after purchase. Review the sample preview before buying; refunds may be limited after download.",
-    updatedAt: "2026-07-29",
+    refundNote: "Review the sample pages before buying. Refunds may be limited after download.",
+    updatedAt: "2026-12-30",
   },
   {
     id: "shanghai-3-day-travel-kit",
@@ -168,3 +146,6 @@ export function getProductById(id: string) {
 export function getProductsByIds(ids: string[]) {
   return ids.map(getProductById).filter((product): product is Product => Boolean(product));
 }
+
+export const paymentKit = getProductById("china-payment-apps-setup-guide")!;
+export const arrivalBundle = getProductById("china-arrival-setup-bundle")!;

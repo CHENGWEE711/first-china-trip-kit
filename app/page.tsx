@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import {
   ArrowRight,
-  BadgeCheck,
-  BookOpen,
   Building2,
   CheckCircle2,
   Clock3,
@@ -24,7 +22,7 @@ import { buttonClassName } from "@/components/Button";
 import { Container } from "@/components/Container";
 import { GuideCard } from "@/components/GuideCard";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
-import { ProductActionButton } from "@/components/ProductActionButton";
+import { KitPair } from "@/components/TravelKit";
 import { Section } from "@/components/Section";
 import { SectionHeader } from "@/components/SectionHeader";
 import { SEOJsonLd } from "@/components/SEOJsonLd";
@@ -37,7 +35,6 @@ import { CityPhotoCarousel } from "@/components/CityPhotoCarousel";
 import { itineraries } from "@/data/itineraries";
 import { buildMetadata } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site";
-import { payhipUrls } from "@/lib/payhip";
 
 export const metadata: Metadata = buildMetadata({
   title: "First China Trip Kit | Visas, Payments, Apps & Itineraries",
@@ -186,7 +183,6 @@ const experienceLinks = [
 ] as const;
 
 export default function HomePage() {
-  const paymentGuideBuyUrl = payhipUrls.paymentGuide;
   const featuredGuides = featuredGuideSlugs.flatMap((slug) =>
     guides.filter((guide) => guide.slug === slug),
   );
@@ -469,111 +465,9 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <Section
-        id="home-product"
-        variant="warm"
-        containerClassName="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center"
-      >
-        <TrackedLink
-          href="/store#inside-the-guide"
-          eventName="homepage_product_preview_clicked"
-          eventParams={{
-            item_name: "China Payment & Apps Setup Guide",
-            section: "homepage_product_visual",
-          }}
-          className="group block"
-        >
-          <div
-            data-testid="product-preview"
-            className="grid min-h-[430px] grid-cols-[1.12fr_0.88fr] gap-3 rounded-lg bg-jade p-4 shadow-editorial sm:min-h-[520px] sm:gap-4 sm:p-6"
-          >
-            <div className="relative row-span-3 overflow-hidden rounded-md border-4 border-paper bg-paper shadow-editorial transition duration-500 group-hover:-translate-y-1">
-              <Image
-                src="/products/previews/payment-apps-guide-cover.png"
-                alt="Cover of the China Payment and Apps Setup Guide"
-                fill
-                sizes="(min-width: 1024px) 30vw, 56vw"
-                className="object-cover object-top"
-              />
-            </div>
-            {[
-              {
-                src: "/products/previews/payment-apps-guide-decision-tree.png",
-                alt: "Payment backup decision tree preview",
-              },
-              {
-                src: "/products/previews/payment-apps-guide-app-stack.png",
-                alt: "Essential China travel apps stack preview",
-              },
-              {
-                src: "/products/previews/payment-apps-guide-hotel-card.png",
-                alt: "Offline hotel address card preview",
-              },
-            ].map((preview) => (
-              <div
-                key={preview.src}
-                className="relative overflow-hidden rounded-md border-2 border-paper bg-paper shadow-soft"
-              >
-                <Image
-                  src={preview.src}
-                  alt={preview.alt}
-                  fill
-                  sizes="(min-width: 1024px) 17vw, 40vw"
-                  className="object-cover object-top"
-                />
-              </div>
-            ))}
-          </div>
-        </TrackedLink>
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ember">
-            Printable PDF · immediate digital access · $7
-          </p>
-          <h2 className="mt-4 text-4xl leading-tight text-ink md:text-5xl">Set Up China Before You Land</h2>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink/68">
-            The China Payment &amp; Apps Setup Guide turns the most common first-day problems into a
-            compact pre-arrival setup plan.
-          </p>
-          <ul className="mt-8 grid gap-4">
-            {[
-              "Set up Alipay and WeChat Pay",
-              "Install essential China travel apps",
-              "Save practical arrival-day backups",
-            ].map((item) => (
-              <li key={item} className="flex items-start gap-3 text-ink/78">
-                <BadgeCheck aria-hidden="true" className="mt-1 shrink-0 text-jade" size={20} />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <TrackedLink
-              href="/store#inside-the-guide"
-              eventName="homepage_product_preview_clicked"
-              eventParams={{
-                item_name: "China Payment & Apps Setup Guide",
-                section: "homepage_product_cta",
-              }}
-              className={`${buttonClassName("secondary", "bg-surface")} w-full sm:w-fit`}
-            >
-              <BookOpen aria-hidden="true" size={18} />
-              <span>Preview the Guide</span>
-            </TrackedLink>
-            <ProductActionButton
-              canBuy={Boolean(paymentGuideBuyUrl)}
-              href={paymentGuideBuyUrl}
-              isExternal
-              label="Buy securely on Payhip — $7"
-              productId="china-payment-apps-setup-guide"
-              placement="home_product"
-              eventNames={["payment_apps_guide_buy_clicked", "payment_guide_buy_clicked"]}
-              analyticsParams={{
-                item_name: "China Payment & Apps Setup Guide",
-                section: "homepage_product",
-              }}
-            />
-          </div>
-        </div>
+      <Section id="home-product" variant="warm">
+        <SectionHeader eyebrow="2027 editions" title="Travel kits for your first day in China" actionHref="/store#free-vs-paid" actionLabel="Compare the kits" />
+        <KitPair />
       </Section>
 
       <Section id="home-guides" variant="light">

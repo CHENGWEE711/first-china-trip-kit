@@ -234,7 +234,7 @@ export const guideDetailContent: Record<string, GuideDetailContent> = {
       {
         label: "Compare Free vs Paid Setup Help",
         href: "/store#free-vs-paid",
-        note: "See what the free checklist covers and what the $7 Payment & Apps Setup Guide adds.",
+        note: "See what the free checklist covers and what the $9.99 Payment & Apps Kit adds.",
       },
     ],
     relatedGuideSlugs: [
@@ -415,7 +415,7 @@ export const guideDetailContent: Record<string, GuideDetailContent> = {
       {
         label: "View Upcoming Travel Kits",
         href: "/store",
-        note: "See the upcoming Payment & Apps Setup Guide for a printable app setup workflow.",
+        note: "See the 2027 Payment & Apps Kit for a printable app setup workflow.",
       },
     ],
     relatedGuideSlugs: [
@@ -1445,14 +1445,14 @@ export const guideDetailContent: Record<string, GuideDetailContent> = {
     ],
     ctaLinks: [
       {
-        label: "View the Payment & Apps Setup Guide",
-        href: "/store#inside-the-guide",
+        label: "View the Payment & Apps Kit",
+        href: "/products/china-payment-apps-kit",
         note: "Get printable Alipay, WeChat Pay, payment backup, and phrase card pages.",
       },
       {
         label: "Compare Free vs Paid",
         href: "/store#free-vs-paid",
-        note: "See what is included in the free checklist and the $7 setup guide.",
+        note: "See what is included in the free checklist and the $9.99 Payment & Apps Kit.",
       },
     ],
     relatedGuideSlugs: [
@@ -1595,8 +1595,8 @@ export const guideDetailContent: Record<string, GuideDetailContent> = {
     ],
     ctaLinks: [
       {
-        label: "View the Payment & Apps Setup Guide",
-        href: "/store#inside-the-guide",
+        label: "View the Payment & Apps Kit",
+        href: "/products/china-payment-apps-kit",
         note: "Get printable WeChat Pay backup, Alipay primary setup, troubleshooting, and phrase card pages.",
       },
       {

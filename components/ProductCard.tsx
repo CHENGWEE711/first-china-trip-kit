@@ -1,3 +1,4 @@
+import { KitCard } from "@/components/TravelKit";
 import Image from "next/image";
 import Link from "next/link";
 import { ShoppingBag } from "lucide-react";
@@ -9,6 +10,7 @@ type ProductCardProps = {
 };
 
 export function ProductCard({ product }: ProductCardProps) {
+  if (product.cover) return <KitCard product={product} />;
   const purchaseUrl =
     product.externalPurchaseUrl ||
     product.checkoutUrl ||
@@ -51,7 +53,7 @@ export function ProductCard({ product }: ProductCardProps) {
     : isArrivalBundle
       ? "View Bundle details"
     : isPaymentAppsGuide && purchaseUrl
-      ? "Buy on Payhip — $7"
+      ? "Buy on Payhip — $9.99"
       : `Buy now — ${product.price}`;
   const actionEventNames = isChecklist
     ? useLocalChecklist
@@ -95,7 +97,7 @@ export function ProductCard({ product }: ProductCardProps) {
         >
           <Image
             src="/products/previews/payment-apps-guide-store-cover.png"
-            alt="Product cover for the China Payment and Apps Setup Guide"
+            alt="Product cover for the China Payment & Apps Kit"
             width={1200}
             height={800}
             sizes="(min-width: 1024px) 45vw, 100vw"

@@ -548,11 +548,11 @@ export function InteractiveChecklist() {
 }
 
 const previewPages = [
-  ["/products/previews/payment-apps-guide-cover.png", "Guide cover and three ways to use the setup guide"],
-  ["/products/previews/payment-apps-guide-decision-tree.png", "Payment backup decision tree preview page"],
-  ["/products/previews/payment-apps-guide-app-stack.png", "Essential China app stack preview page"],
-  ["/products/previews/payment-apps-guide-hotel-card.png", "Printable hotel address card preview page"],
-  ["/products/previews/payment-apps-guide-phrase-card.png", "Printable checkout phrase card preview page"],
+  ["/products/2027/payment-2027.png", "China Payment & Apps Kit cover"],
+  ["/products/2027/payment-4.png", "Your first 30 minutes"],
+  ["/products/2027/payment-22.png", "Payment failure decision tree"],
+  ["/products/2027/payment-29.png", "Essential apps"],
+  ["/products/2027/payment-37.png", "Offline phrases"],
 ] as const;
 
 export function GuidePreview() {

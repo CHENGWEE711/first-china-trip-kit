@@ -1,14 +1,9 @@
 const rows = [
-  ["Basic preparation checklist", "Yes", "Yes", "Yes"],
-  ["Full payment setup", "No", "Yes", "Yes - complete $7 guide included"],
-  ["App setup", "Basic", "Full", "Full"],
-  ["Payment troubleshooting", "No", "Yes", "Yes"],
-  ["Internet planning", "Basic", "Basic", "Full"],
-  ["First 24-hour plan", "No", "Short", "Full"],
-  ["Mobile quick cards", "No", "No", "10 bilingual cards"],
-  ["Fillable Arrival Sheet", "No", "No", "Yes"],
-  ["Troubleshooting flowcharts", "No", "Partial", "5 full flows"],
-  ["Offline printable pack", "Basic", "Partial", "Full 7-file pack"],
+  ["Format", "Checklist", "3 PDFs · 54 pages", "1 PDF · 81 pages"],
+  ["Payment and apps", "Preparation reminders", "41-page guide", "41-page guide in Part II"],
+  ["Offline tools", "Packing list", "Mobile cards and fillable templates", "Arrival worksheets and phrase cards"],
+  ["Airport transfers", "Preparation reminders", "Ride-hailing basics", "Seven city guides"],
+  ["First day", "Checklist", "First payment and app setup", "Airport, hotel and first 24 hours"],
 ] as const;
 
 type ProductLadderComparisonProps = {
@@ -26,7 +21,7 @@ export function ProductLadderComparison({
         <p className="text-sm font-bold uppercase tracking-wide text-ember">Compare before you buy</p>
         <h2 className="mt-2 max-w-3xl text-3xl font-bold leading-tight text-ink">{title}</h2>
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-ink/68">
-          The $19 Bundle includes the complete $7 Payment &amp; Apps Guide. You never need to buy both for payment and app setup.
+          The Bundle includes the payment guide. Choose the Kit for separate mobile cards and templates, or the Bundle for an arrival plan in one PDF.
         </p>
 
         <div className="mt-6 grid gap-3 md:hidden">
@@ -35,8 +30,8 @@ export function ProductLadderComparison({
               <h3 className="text-base font-bold leading-tight text-ink">{feature}</h3>
               <dl className="mt-3 grid grid-cols-3 gap-2 text-xs leading-relaxed text-ink/70">
                 <div><dt className="font-bold uppercase text-ink/48">Free</dt><dd className="mt-1">{free}</dd></div>
-                <div><dt className="font-bold uppercase text-ink/48">$7 guide</dt><dd className="mt-1">{guide}</dd></div>
-                <div><dt className="font-bold uppercase text-ember">$19 bundle</dt><dd className="mt-1 font-semibold text-ink">{bundle}</dd></div>
+                <div><dt className="font-bold uppercase text-ink/48">$9.99 Kit</dt><dd className="mt-1">{guide}</dd></div>
+                <div><dt className="font-bold uppercase text-ember">$24.99 Bundle</dt><dd className="mt-1 font-semibold text-ink">{bundle}</dd></div>
               </dl>
             </article>
           ))}
@@ -48,8 +43,8 @@ export function ProductLadderComparison({
               <tr>
                 <th scope="col" className="px-4 py-3 font-bold">Feature</th>
                 <th scope="col" className="px-4 py-3 font-bold">Free Checklist</th>
-                <th scope="col" className="px-4 py-3 font-bold">$7 Guide</th>
-                <th scope="col" className="px-4 py-3 font-bold">$19 Bundle</th>
+                <th scope="col" className="px-4 py-3 font-bold">$9.99 Kit</th>
+                <th scope="col" className="px-4 py-3 font-bold">$24.99 Bundle</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-ink/10">
@@ -64,7 +59,7 @@ export function ProductLadderComparison({
             </tbody>
           </table>
         </div>
-        <p className="mt-4 text-sm leading-relaxed text-ink/58">Already own the $7 guide? Contact us before purchasing the Bundle. An automatic upgrade discount is not currently offered.</p>
+        <p className="mt-4 text-sm leading-relaxed text-ink/58">Already own the $9.99 Kit? Contact us before purchasing the Bundle. We can help you compare the contents.</p>
       </div>
     </section>
   );

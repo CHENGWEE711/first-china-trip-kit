@@ -26,12 +26,11 @@ import {
   PaymentHubView,
   PaymentReadinessChecker,
 } from "@/components/PaymentHubInteractive";
-import { ProductActionButton } from "@/components/ProductActionButton";
+import { paymentKit } from "@/data/products";
 import { SEOJsonLd } from "@/components/SEOJsonLd";
 import { TrackedLink } from "@/components/TrackedLink";
 import { buildMetadata, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site";
-import { payhipUrls } from "@/lib/payhip";
 
 export const metadata: Metadata = buildMetadata({
   title: "China Payments & Essential Apps Hub | First Trip Setup",
@@ -269,7 +268,6 @@ function HubSectionHeading({
 }
 
 export default function PaymentsAndAppsPage() {
-  const paymentGuideBuyUrl = payhipUrls.paymentGuide;
   const faqSchema = faqJsonLd([...faqs], "/payments-and-apps");
   const pageSchema = {
     "@context": "https://schema.org",
@@ -341,7 +339,7 @@ export default function PaymentsAndAppsPage() {
                   eventParams={{ step: "setup_guide", placement: "payment_hub_hero" }}
                   className={`${buttonClassName("secondary", "bg-surface")} w-full sm:w-fit`}
                 >
-                  See the $7 Setup Guide
+                  See the {paymentKit.price} kit
                   <ArrowDown aria-hidden="true" size={18} />
                 </TrackedLink>
               </div>
@@ -613,55 +611,13 @@ export default function PaymentsAndAppsPage() {
         <section id="setup-guide" className="scroll-mt-24 bg-paper px-4 py-16 md:py-24">
           <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[0.82fr_1.18fr] lg:items-center">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.15em] text-ember">Printable setup guide · $7</p>
-              <h2 className="mt-4 text-4xl leading-[1.08] text-ink md:text-5xl">Take the full backup system offline</h2>
-              <p className="mt-5 text-lg leading-relaxed text-ink/65">
-                The China Payment &amp; Apps Setup Guide turns the hub into printable decision trees,
-                app tables, Chinese address cards, payment phrases, and arrival-day checks.
-              </p>
-              <ul className="mt-7 grid gap-3 text-base text-ink/70 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-                {[
-                  "Payment setup flow",
-                  "Backup decision tree",
-                  "Essential app stack",
-                  "Hotel address card",
-                  "Checkout phrase card",
-                  "Phone-friendly offline pages",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-3">
-                    <CheckCircle2 aria-hidden="true" size={19} className="mt-1 shrink-0 text-jade" />
-                    <span>{item}</span>
-                  </li>
-                ))}
+              <p className="text-sm font-bold uppercase text-ember">2027 edition · {paymentKit.price}</p>
+              <h2 className="mt-4 text-4xl text-ink">{paymentKit.title}</h2>
+              <p className="my-5 text-lg text-ink/70">{paymentKit.summary}</p>
+              <ul className="grid gap-3">
+                {paymentKit.includes.map(item => <li key={item} className="flex gap-2"><CheckCircle2 size={18} className="mt-1 shrink-0 text-jade"/>{item}</li>)}
               </ul>
-              <div className="mt-8">
-                {paymentGuideBuyUrl ? (
-                  <ProductActionButton
-                    canBuy
-                    href={paymentGuideBuyUrl}
-                    isExternal
-                    label="Buy securely on Payhip — $7"
-                    productId="china-payment-apps-setup-guide"
-                    placement="payment_hub_product"
-                    eventNames={["guide_buy_clicked", "payment_apps_guide_buy_clicked", "payment_guide_buy_clicked"]}
-                    analyticsParams={{ hub: "payments_and_apps" }}
-                  />
-                ) : (
-                  <TrackedLink
-                    href="/store#inside-the-guide"
-                    eventName="guide_purchase_options_clicked"
-                    eventParams={{ source_page: "/payments-and-apps", product_id: "china-payment-apps-setup-guide" }}
-                    className={buttonClassName("primary")}
-                  >
-                    View purchase options — $7
-                    <ArrowRight aria-hidden="true" size={18} />
-                  </TrackedLink>
-                )}
-              </div>
-              <p className="mt-4 text-xs leading-relaxed text-ink/48">
-                Secure checkout and instant digital delivery through Payhip. Review
-                the preview and current checkout details before purchase.
-              </p>
+              <Link href={`/products/${paymentKit.slug}`} className="mt-6 inline-block font-bold text-ember underline">Explore the kit →</Link>
             </div>
             <GuidePreview />
           </div>
