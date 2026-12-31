@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ButtonLink";
 
 export const metadata: Metadata = {
-  title: "Page Not Found | First China Trip Kit",
-  description: "This First China Trip Kit page is not available.",
+  title: "Page Not Found | China Trip Kit",
+  description: "This China Trip Kit page is not available.",
   robots: {
     index: false,
     follow: true,

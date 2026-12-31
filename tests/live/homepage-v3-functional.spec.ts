@@ -128,7 +128,7 @@ test("Homepage 3.0 checklist, newsletter and product checkout states remain hone
 
 test("Homepage 3.0 keeps policy, SEO, Header and Footer safeguards", async ({ page }) => {
   await page.goto("/");
-  await expect(page).toHaveTitle(/First China Trip Kit/);
+  await expect(page).toHaveTitle(/China Trip Kit/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
     /^https:\/\/www\.firstchinatripkit\.com\/?$/,

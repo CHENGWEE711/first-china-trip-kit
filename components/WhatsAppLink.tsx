@@ -32,7 +32,7 @@ export function WhatsAppLink({
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Open WhatsApp to contact First China Trip Kit"
+      aria-label="Open WhatsApp to contact China Trip Kit"
       onClick={() =>
         trackEvent("whatsapp_contact_clicked", {
           source_page: sourcePage,

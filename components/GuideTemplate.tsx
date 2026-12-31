@@ -384,7 +384,7 @@ function GuideSupportCta({ guideSlug }: { guideSlug: string }) {
         <p className="mb-2 text-sm font-bold uppercase text-ember">Support this guide</p>
         <h2 className="text-2xl font-bold leading-tight text-ink">Was this guide helpful?</h2>
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-ink/68">
-          First China Trip Kit is free to read. If this guide helped you prepare for
+          China Trip Kit is free to read. If this guide helped you prepare for
           China, you can support future updates with a small coffee tip.
         </p>
         <div className="mt-5">

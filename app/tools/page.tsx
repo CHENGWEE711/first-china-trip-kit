@@ -6,7 +6,7 @@ import { toolKits } from "@/data/kits";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "China Travel Planning Tools | First China Trip Kit",
+  title: "China Travel Planning Tools | China Trip Kit",
   description:
     "Use simple China trip planning tools for visa-free transit checks, trip duration planning, essential apps, and first-route picking.",
   path: "/tools",

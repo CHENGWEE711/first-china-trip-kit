@@ -4,9 +4,9 @@ import { buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Digital Delivery and Refund Policy | First China Trip Kit",
+  title: "Digital Delivery and Refund Policy | China Trip Kit",
   description:
-    "Learn how First China Trip Kit digital products are delivered through Payhip and how refund requests are reviewed.",
+    "Learn how China Trip Kit digital products are delivered through Payhip and how refund requests are reviewed.",
   path: "/refund-policy",
 });
 

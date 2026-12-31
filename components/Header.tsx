@@ -60,14 +60,13 @@ export function Header() {
       <div className="editorial-wide-container flex h-16 items-center justify-between gap-3 lg:px-5">
         <Link href="/" className="flex items-center gap-2.5 font-bold text-white" aria-label={`${siteConfig.name} home`}>
           <Image
-            src="/brand/first-china-trip-kit-logo.svg"
+            src="/brand/ctk-lockup-white.svg"
             alt=""
             aria-hidden="true"
-            width={40}
-            height={40}
-            className="h-9 w-9 shrink-0"
+            width={175}
+            height={37}
+            className="h-auto w-[148px] shrink-0 sm:w-[175px]"
           />
-          <span className="font-editorial text-base sm:text-xl">{siteConfig.name}</span>
         </Link>
         <nav aria-label="Primary navigation" className="hidden items-center gap-0 xl:flex">
           {navItems.map((item) => {

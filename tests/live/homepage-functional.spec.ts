@@ -62,7 +62,7 @@ test("product, contact, WhatsApp and footer links expose only configured targets
 test("homepage SEO and analytics hooks remain intact", async ({ page }) => {
   await page.goto("/");
 
-  await expect(page).toHaveTitle(/First China Trip Kit/);
+  await expect(page).toHaveTitle(/China Trip Kit/);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /China/i);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /^https:\/\/www\.firstchinatripkit\.com\/?$/);
   await expect(page.locator('meta[property="og:title"]')).toHaveCount(1);

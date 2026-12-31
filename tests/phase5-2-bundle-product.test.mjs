@@ -27,8 +27,12 @@ test("2027 editions distinguish the three-file Kit from the single PDF Bundle", 
   assert.match(landing, /pages 41–81/);
   assert.match(comparison, /3 PDFs · 54 pages/);
   assert.match(comparison, /1 PDF · 81 pages/);
-  for (const name of ["payment-2027", "arrival-skylight-2027", "payment-4", "payment-22", "payment-29", "payment-37", "arrival-3", "arrival-12", "arrival-22"]) {
+  for (const name of ["payment-2027", "payment-4", "payment-22", "payment-29", "payment-37", "arrival-3", "arrival-12", "arrival-22"]) {
     assert.ok((await stat(new URL(`public/products/2027/${name}.png`, root))).size > 1000);
+  }
+  assert.match(products, /arrival-airport-2027\.jpg/);
+  for (const name of ["arrival-airport-2027", "arrival-3-final", "arrival-12-final", "arrival-22-final", "arrival-26-final", "arrival-30-final", "arrival-32-final"]) {
+    assert.ok((await stat(new URL(`public/products/2027/${name}.jpg`, root))).size > 1000);
   }
   assert.match(readiness, /Targeted Bundle modules/);
   assert.match(readiness, /china-first-time-visitor-checklist\.pdf/);

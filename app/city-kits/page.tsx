@@ -8,7 +8,7 @@ import { buildMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
-  title: "China Destinations for First-Time Visitors | First China Trip Kit",
+  title: "China Destinations for First-Time Visitors | China Trip Kit",
   description: "Compare practical China destination guides for Shanghai, Beijing, Xi'an, Chengdu, Hangzhou, Suzhou, Guangzhou, and Shenzhen.",
   path: "/city-kits",
 });

@@ -10,7 +10,7 @@ import { buildMetadata } from "@/lib/seo";
 const path = "/tools/china-arrival-readiness-checker";
 
 export const metadata: Metadata = buildMetadata({
-  title: "China Arrival Readiness Checker | First China Trip Kit",
+  title: "China Arrival Readiness Checker | China Trip Kit",
   description: "Answer 12 practical China arrival checks for entry, payments, apps, mobile data, transport, hotel details and emergency backups. Get a 0-100 readiness score and a personal to-do list.",
   path,
 });

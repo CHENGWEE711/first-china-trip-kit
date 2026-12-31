@@ -168,7 +168,7 @@ test("Header and Footer use consistent public names and the approved brand logo"
   for (const label of ["Start Here", "Destinations", "Plan Your Trip", "Guides", "Tools", "Store"]) {
     assert.match(`${site}\n${footer}`, new RegExp(label));
   }
-  assert.match(header, /first-china-trip-kit-logo\.svg/);
+  assert.match(header, /ctk-lockup-white\.svg/);
   assert.doesNotMatch(footer, /Travel Guides|Planning Tools/);
 });
 

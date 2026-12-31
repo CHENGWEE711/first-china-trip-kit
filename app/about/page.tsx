@@ -6,9 +6,9 @@ import { siteConfig } from "@/lib/site";
 import { editorialImages } from "@/data/images";
 
 export const metadata: Metadata = buildMetadata({
-  title: "About First China Trip Kit",
+  title: "About China Trip Kit",
   description:
-    "First China Trip Kit helps foreign visitors plan their first China trip with clear English city guides, itineraries, payment tips, transport help, and useful phrases.",
+    "China Trip Kit helps foreign visitors plan their first China trip with clear English city guides, itineraries, payment tips, transport help, and useful phrases.",
   path: "/about",
 });
 
@@ -30,7 +30,7 @@ const credibilityBlocks = [
   {
     title: "Built from a China-based perspective",
     body:
-      "First China Trip Kit is written around the practical friction travelers meet on the ground in China: mobile payment, Chinese addresses, railway stations, hotel registration, QR menus, local apps, and first-day arrival stress.",
+      "China Trip Kit is written around the practical friction travelers meet on the ground in China: mobile payment, Chinese addresses, railway stations, hotel registration, QR menus, local apps, and first-day arrival stress.",
   },
   {
     title: "How we research and update guides",
@@ -74,7 +74,7 @@ export default function AboutPage() {
               they want to see.
             </p>
             <p className="mt-4 text-base text-ink/70">
-              First China Trip Kit is designed as a calm English planning layer:
+              China Trip Kit is designed as a calm English planning layer:
               enough context to make good decisions, enough structure to build a
               route, and enough practical detail to avoid common first-day stress.
             </p>
@@ -99,7 +99,7 @@ export default function AboutPage() {
               Practical advice, with official checks where they matter
             </h2>
             <p className="mt-3 text-base text-ink/68">
-              First China Trip Kit is not a visa office, travel agency, or legal
+              China Trip Kit is not a visa office, travel agency, or legal
               adviser. It is a planning layer built to help first-time visitors
               ask better questions, avoid common mistakes, and verify the details
               that can change before booking.

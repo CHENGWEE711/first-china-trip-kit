@@ -12,7 +12,7 @@ import { hasWhatsAppContact } from "@/lib/whatsapp";
 import { siteConfig } from "@/lib/site";
 
 export const metadata = buildMetadata({
-  title: "China Travel Kits | First China Trip Kit",
+  title: "China Travel Kits | China Trip Kit",
   description: `Compare the free checklist, ${paymentKit.title} (${paymentKit.price}) and ${arrivalBundle.title} (${arrivalBundle.price}).`,
   path: "/store",
 });
@@ -96,7 +96,7 @@ export default function StorePage() {
               Important travel disclaimer
             </h2>
             <p className="mt-3 text-base text-ink/68">
-              First China Trip Kit provides travel planning information only. We do
+              China Trip Kit provides travel planning information only. We do
               not provide legal, immigration, visa, financial, or official government
               advice. Visa rules, payment app support, transport policies, and attraction
               booking requirements may change. Always verify current official requirements

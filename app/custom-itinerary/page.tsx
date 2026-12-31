@@ -5,7 +5,7 @@ import { PageIntro } from "@/components/PageIntro";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Custom China Itinerary Request | First China Trip Kit",
+  title: "Custom China Itinerary Request | China Trip Kit",
   description:
     "Request a custom China itinerary plan for first-time travel, visa-free routes, family trips, food-focused routes, and city combinations.",
   path: "/custom-itinerary",
@@ -24,7 +24,7 @@ export default function CustomItineraryPage() {
       <PageIntro
         eyebrow="Custom itinerary"
         title="Request a custom China itinerary"
-        description="Share your dates, arrival city, budget style, and travel pace, and First China Trip Kit can help shape a practical route outline."
+        description="Share your dates, arrival city, budget style, and travel pace, and China Trip Kit can help shape a practical route outline."
       />
       <section className="px-4 py-12">
         <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[1fr_0.85fr]">

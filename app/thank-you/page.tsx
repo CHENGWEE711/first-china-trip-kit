@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   ...buildMetadata({
     title: "Thank You | China First-Time Visitor Checklist",
     description:
-      "Download or review the China First-Time Visitor Checklist from First China Trip Kit.",
+      "Download or review the China First-Time Visitor Checklist from China Trip Kit.",
     path: "/thank-you",
   }),
   robots: {
