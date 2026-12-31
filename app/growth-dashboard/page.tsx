@@ -4,7 +4,7 @@ import { latestGrowthWeek, previousGrowthWeek, safeRate, weekChange, type Growth
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  ...buildMetadata({ title: "Weekly Growth Dashboard | First China Trip Kit", description: "Internal weekly growth dashboard for verified acquisition, lead, product and affiliate metrics.", path: "/growth-dashboard" }),
+  ...buildMetadata({ title: "Weekly Growth Dashboard | China Trip Kit", description: "Internal weekly growth dashboard for verified acquisition, lead, product and affiliate metrics.", path: "/growth-dashboard" }),
   robots: { index: false, follow: false },
 };
 

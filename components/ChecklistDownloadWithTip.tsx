@@ -80,10 +80,10 @@ export function ChecklistDownloadWithTip({
 
   const supportMessage =
     coffeeTipUrl && payhipChecklistUrl
-      ? "The checklist is free. If it saved you time, you can buy us a coffee or support the guide on Payhip to help keep First China Trip Kit updated."
+      ? "The checklist is free. If it saved you time, you can buy us a coffee or support the guide on Payhip to help keep China Trip Kit updated."
       : coffeeTipUrl
-        ? "The checklist is free. If it saved you time, you can buy us a coffee to help keep First China Trip Kit updated."
-        : "The checklist is free. If it saved you time, you can support the guide on Payhip to help keep First China Trip Kit updated.";
+        ? "The checklist is free. If it saved you time, you can buy us a coffee to help keep China Trip Kit updated."
+        : "The checklist is free. If it saved you time, you can support the guide on Payhip to help keep China Trip Kit updated.";
 
   return (
     <>

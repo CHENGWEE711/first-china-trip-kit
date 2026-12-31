@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return buildMetadata({
-    title: `${tool.title} | First China Trip Kit`,
+    title: `${tool.title} | China Trip Kit`,
     description: tool.summary,
     path: `/tools/${tool.slug}`,
   });

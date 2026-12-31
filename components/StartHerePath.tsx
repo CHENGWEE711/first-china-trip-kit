@@ -169,7 +169,7 @@ export function StartHerePath() {
           );
         })}
       </ol>
-      <p className="mx-auto max-w-5xl px-4 pb-12 text-sm leading-relaxed text-ink/55">Progress is saved only in this browser. No passport, route or checklist answers are sent to First China Trip Kit.</p>
+      <p className="mx-auto max-w-5xl px-4 pb-12 text-sm leading-relaxed text-ink/55">Progress is saved only in this browser. No passport, route or checklist answers are sent to China Trip Kit.</p>
     </div>
   );
 }

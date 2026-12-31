@@ -86,7 +86,7 @@ export function Footer() {
       </Container>
       <div className="border-t border-white/10">
         <Container className="flex flex-col gap-2 py-4 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 First China Trip Kit. All rights reserved.</p>
+          <p>© 2026 China Trip Kit. All rights reserved.</p>
           <p>Travel requirements change. Verify official sources before booking.</p>
         </Container>
       </div>

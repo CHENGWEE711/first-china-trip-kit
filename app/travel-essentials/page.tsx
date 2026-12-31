@@ -17,7 +17,7 @@ import { editorialImages } from "@/data/images";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "China Travel Essentials for Foreign Visitors | First China Trip Kit",
+  title: "China Travel Essentials for Foreign Visitors | China Trip Kit",
   description:
     "Practical China travel essentials covering visa and entry, payment, transport, internet, hotels, food, safety, travel apps, and basic Chinese.",
   path: "/travel-essentials",

@@ -9,7 +9,7 @@ import { guides } from "@/data/guides";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "China Travel Blog and Practical Guides | First China Trip Kit",
+  title: "China Travel Blog and Practical Guides | China Trip Kit",
   description:
     "Read practical China travel articles about payment, apps, high-speed trains, internet, food ordering, packing, and basic Chinese phrases.",
   path: "/guides",

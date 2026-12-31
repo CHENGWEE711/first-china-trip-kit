@@ -125,7 +125,7 @@ export function PaymentReadinessChecker() {
   }
 
   async function shareScore() {
-    const text = `My China payment readiness score is ${score}%. ${summary} First China Trip Kit`;
+    const text = `My China payment readiness score is ${score}%. ${summary} China Trip Kit`;
     try {
       if (navigator.share) {
         await navigator.share({ title: "China payment readiness", text });

@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const rows = [
   ["Format", "Checklist", "3 PDFs · 54 pages", "1 PDF · 81 pages"],
   ["Payment and apps", "Preparation reminders", "41-page guide", "41-page guide in Part II"],
@@ -59,7 +61,7 @@ export function ProductLadderComparison({
             </tbody>
           </table>
         </div>
-        <p className="mt-4 text-sm leading-relaxed text-ink/58">Already own the $9.99 Kit? Contact us before purchasing the Bundle. We can help you compare the contents.</p>
+        <p className="mt-4 text-sm leading-relaxed text-ink/58">Already own the $9.99 Kit? <Link href="/contact" className="font-semibold text-jade underline">Contact us</Link> before purchasing the Bundle. We can help you compare the contents.</p>
       </div>
     </section>
   );

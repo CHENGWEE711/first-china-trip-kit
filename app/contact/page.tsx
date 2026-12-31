@@ -10,9 +10,9 @@ import { hasWhatsAppContact } from "@/lib/whatsapp";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Ask a China Trip Question | First China Trip Kit",
+  title: "Ask a China Trip Question | China Trip Kit",
   description:
-    "Ask First China Trip Kit a China travel planning question, request a correction, or ask about partnerships and future custom itinerary help.",
+    "Ask China Trip Kit a China travel planning question, request a correction, or ask about partnerships and future custom itinerary help.",
   path: "/contact",
 });
 
@@ -65,7 +65,7 @@ export default function ContactPage() {
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-ink/58">
                   WhatsApp is for general trip-planning and digital-product support
-                  questions. First China Trip Kit does not provide legal,
+                  questions. China Trip Kit does not provide legal,
                   immigration, visa, financial, or official government advice.
                 </p>
               </section>

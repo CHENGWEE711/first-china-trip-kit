@@ -4,9 +4,9 @@ import { buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Privacy Policy | First China Trip Kit",
+  title: "Privacy Policy | China Trip Kit",
   description:
-    "Privacy policy for First China Trip Kit, including newsletter data, analytics, and contact information.",
+    "Privacy policy for China Trip Kit, including newsletter data, analytics, and contact information.",
   path: "/privacy",
 });
 
@@ -16,7 +16,7 @@ export default function PrivacyPage() {
       <PageIntro
         eyebrow="Privacy"
         title="Privacy Policy"
-        description="How First China Trip Kit handles newsletter emails, analytics events, and contact messages."
+        description="How China Trip Kit handles newsletter emails, analytics events, and contact messages."
       />
       <section className="px-4 py-12">
         <div className="content-prose mx-auto max-w-4xl rounded-lg border border-ink/10 bg-paper p-5 shadow-soft">

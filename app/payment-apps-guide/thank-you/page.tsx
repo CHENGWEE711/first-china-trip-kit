@@ -10,7 +10,7 @@ import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   ...buildMetadata({
-    title: "Payment & Apps Kit Thank You | First China Trip Kit",
+    title: "Payment & Apps Kit Thank You | China Trip Kit",
     description:
       "Payhip access help and next planning steps for the China Payment & Apps Kit.",
     path: "/payment-apps-guide/thank-you",
@@ -30,7 +30,7 @@ export default function PaymentAppsGuideThankYouPage() {
       <ProductSuccessPageView />
       <PageIntro
         eyebrow="Thank you"
-        title="Thanks for supporting First China Trip Kit"
+        title="Thanks for supporting China Trip Kit"
         description="Your Payment & Apps Kit should be available from Payhip or your confirmation email."
       />
       <section className="px-4 py-12">
@@ -45,7 +45,7 @@ export default function PaymentAppsGuideThankYouPage() {
               </a>.
             </p>
             <p className="mt-4 rounded-md border border-ink/10 bg-sand p-4 text-sm leading-relaxed text-ink/62">
-              First China Trip Kit provides travel planning information only. We
+              China Trip Kit provides travel planning information only. We
               do not provide legal, immigration, visa, financial, or official
               government advice. Always verify current official requirements
               before booking or traveling.

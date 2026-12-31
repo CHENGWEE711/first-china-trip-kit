@@ -53,13 +53,20 @@ test("city Klook links support safe overrides with a generic fallback", async ()
 });
 
 test("WhatsApp username and official short links render safely", async () => {
-  const { isValidWhatsAppContactUrl } = await import(
+  const { isValidWhatsAppContactUrl, resolveWhatsAppUrl } = await import(
     new URL("../lib/whatsapp.ts", import.meta.url)
   );
 
   assert.equal(isValidWhatsAppContactUrl("https://wa.me/firstchinatripkit"), true);
   assert.equal(isValidWhatsAppContactUrl("https://wa.me/message/ABC123"), true);
   assert.equal(isValidWhatsAppContactUrl("https://example.com/contact"), false);
+  assert.equal(isValidWhatsAppContactUrl("https://wa.me/8618752039879"), true);
+  assert.equal(isValidWhatsAppContactUrl("https://wa.me/message/FN6F7WQZTTX3P1"), false);
+  for (const stale of ["", "https://wa.me/message/FN6F7WQZTTX3P1/", "https://example.com", "https://user@wa.me/8618752039879"]) {
+    assert.equal(resolveWhatsAppUrl(stale), "https://wa.me/8618752039879");
+  }
+  assert.equal(resolveWhatsAppUrl("https://wa.me/message/ABC123"), "https://wa.me/8618752039879");
+  assert.equal(resolveWhatsAppUrl("https://wa.me/8618752039879?text=Hello"), "https://wa.me/8618752039879?text=Hello");
 });
 
 test("public affiliate routes are included in the sitemap and footer", async () => {

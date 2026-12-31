@@ -5,9 +5,9 @@ import { SEOJsonLd } from "@/components/SEOJsonLd";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Affiliate Disclosure | First China Trip Kit",
+  title: "Affiliate Disclosure | China Trip Kit",
   description:
-    "Learn how affiliate links support First China Trip Kit and how we keep travel recommendations practical, independent, and transparent.",
+    "Learn how affiliate links support China Trip Kit and how we keep travel recommendations practical, independent, and transparent.",
   path: "/affiliate-disclosure",
 });
 
@@ -30,7 +30,7 @@ export default function AffiliateDisclosurePage() {
           <h2>How affiliate links work</h2>
           <p>
             Some pages may contain affiliate links. If you use one of these links and
-            make a purchase, First China Trip Kit may earn a commission. This does not
+            make a purchase, China Trip Kit may earn a commission. This does not
             add an extra charge to your purchase.
           </p>
 

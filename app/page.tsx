@@ -37,7 +37,7 @@ import { buildMetadata } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
-  title: "First China Trip Kit | Visas, Payments, Apps & Itineraries",
+  title: "China Trip Kit | Visas, Payments, Apps & Itineraries",
   description:
     "Plan a first China trip with practical help for visa-free entry checks, payments, apps, cities, transport and realistic itineraries.",
   path: "/",

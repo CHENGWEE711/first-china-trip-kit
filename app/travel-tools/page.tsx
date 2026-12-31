@@ -8,7 +8,7 @@ import { affiliatePartnerOrder, getAffiliatePartner } from "@/config/affiliate";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Essential China Travel Tools | First China Trip Kit",
+  title: "Essential China Travel Tools | China Trip Kit",
   description:
     "Compare practical China travel tools for eSIMs, hotels, tours, tickets, airport transfers, and travel insurance before your first trip.",
   path: "/travel-tools",

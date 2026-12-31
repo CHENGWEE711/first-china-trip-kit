@@ -14,6 +14,7 @@ const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
+  icons: { icon: "/brand/ctk-icon-ink.svg" },
   title: {
     default: `${siteConfig.name} | First-Time China Travel Guides`,
     template: `%s`,
